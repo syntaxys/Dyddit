@@ -1,0 +1,246 @@
+:root {
+    --color-bg: #f4f6f9;
+    --color-surface: #ffffff;
+    --color-text: #222222;
+    --color-muted: #666666;
+    --color-border: #d1d5db;
+    --color-border-light: #e2e8f0;
+    --color-primary: #0077cc;
+    --color-primary-hover: #005fa3;
+    --color-secondary: #64748b;
+    --color-secondary-hover: #475569;
+    --color-danger: #cf222e;
+    --color-error-bg: #fee2e2;
+    --color-error-text: #b91c1c;
+    --color-success-bg: #dcfce7;
+    --color-success-text: #166534;
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+    line-height: 1.5;
+}
+
+h1 {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* Brand Logo */
+.brand {
+    margin-top: 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.brand sup {
+    font-size: 0.55em;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-left: 2px;
+}
+
+/* Typography & Hints */
+.hint {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.hint--flush {
+    margin-bottom: 0;
+}
+
+.hint--compact {
+    margin-top: 0.5rem;
+    margin-bottom: 0;
+    font-size: 0.85rem;
+}
+
+small.hint {
+    display: block;
+    margin-top: 0.35rem;
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    margin: 1.75rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.section-title--flush {
+    margin-top: 0;
+}
+
+.subsection-title {
+    font-size: 1.05rem;
+    margin: 0 0 0.35rem;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group--flush {
+    margin-bottom: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="password"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font: inherit;
+    background-color: var(--color-surface);
+    color: inherit;
+}
+
+.select--compact {
+    width: auto;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.85rem;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.2rem;
+    background: var(--color-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--color-primary-hover);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn--full {
+    width: 100%;
+}
+
+.btn--small {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.88rem;
+}
+
+.btn--xs {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.85rem;
+}
+
+.btn--secondary {
+    background: var(--color-secondary);
+}
+
+.btn--secondary:hover {
+    background: var(--color-secondary-hover);
+}
+
+.btn--danger-text {
+    color: var(--color-danger);
+    background: #f8fafc;
+    border: 1px solid #d0d7de;
+}
+
+.btn--danger-text:hover {
+    background: #ffebe9;
+}
+
+/* Alerts */
+.alert-error {
+    background: var(--color-error-bg);
+    color: var(--color-error-text);
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    display: none;
+}
+
+.alert-error.is-visible {
+    display: block;
+}
+
+.alert-success {
+    background: var(--color-success-bg);
+    color: var(--color-success-text);
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.25rem;
+    font-size: 0.92rem;
+}

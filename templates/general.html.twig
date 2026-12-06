@@ -1,0 +1,7 @@
+<select id="preferred_locale" name="preferred_locale">
+    {% for code, label in available_locales %}
+        <option value="{{ code }}" {{ user.preferredLocale == code ? 'selected' : '' }}>
+            {{ label }} ({{ code|upper }})
+        </option>
+    {% endfor %}
+</select>

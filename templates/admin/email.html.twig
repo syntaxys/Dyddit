@@ -1,0 +1,119 @@
+{% extends 'app_layout.html.twig' %}
+
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'admin.email.title'|trans }}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h1>{{ 'admin.email.title'|trans }}</h1>
+        <p class="hint">{{ 'admin.email.description'|trans }}</p>
+
+        <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_email_save') }}">
+            <input type="hidden" name="_action" value="save">
+
+            <div class="form-group">
+                <label for="smtp_host">{{ 'admin.email.host_label'|trans }}</label>
+                <input type="text" id="smtp_host" name="smtp_host" required
+                       value="{{ smtp['smtp.host'] }}" placeholder="smtp.example.org">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label for="smtp_port">{{ 'admin.email.port_label'|trans }}</label>
+                    <input type="number" id="smtp_port" name="smtp_port" min="1" max="65535" required
+                           value="{{ smtp['smtp.port'] }}">
+                </div>
+
+                <div class="form-group">
+                    <label for="smtp_encryption">{{ 'admin.email.encryption_label'|trans }}</label>
+                    <select id="smtp_encryption" name="smtp_encryption">
+                        <option value="tls" {{ smtp['smtp.encryption'] == 'tls' ? 'selected' : '' }}>
+                            {{ 'admin.email.encryption_tls'|trans }}
+                        </option>
+                        <option value="ssl" {{ smtp['smtp.encryption'] == 'ssl' ? 'selected' : '' }}>
+                            {{ 'admin.email.encryption_ssl'|trans }}
+                        </option>
+                        <option value="none" {{ smtp['smtp.encryption'] == 'none' ? 'selected' : '' }}>
+                            {{ 'admin.email.encryption_none'|trans }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="smtp_username">{{ 'admin.email.username_label'|trans }}</label>
+                <input type="text" id="smtp_username" name="smtp_username" autocomplete="off"
+                       value="{{ smtp['smtp.username'] }}" placeholder="noreply@example.org">
+            </div>
+
+            <div class="form-group">
+                <label for="smtp_password">{{ 'admin.email.password_label'|trans }}</label>
+                <input type="password" id="smtp_password" name="smtp_password" autocomplete="new-password"
+                       placeholder="{{ has_password ? '••••••••••••' : '' }}">
+                {% if has_password %}
+                    <small class="hint">{{ 'admin.email.password_keep_hint'|trans }}</small>
+                {% endif %}
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label for="smtp_from_name">{{ 'admin.email.from_name_label'|trans }}</label>
+                    <input type="text" id="smtp_from_name" name="smtp_from_name"
+                           value="{{ smtp['smtp.from_name'] }}" placeholder="Dyddit">
+                </div>
+
+                <div class="form-group">
+                    <label for="smtp_from_email">{{ 'admin.email.from_email_label'|trans }}</label>
+                    <input type="email" id="smtp_from_email" name="smtp_from_email" required
+                           value="{{ smtp['smtp.from_email'] }}" placeholder="noreply@example.org">
+                </div>
+            </div>
+
+            <hr style="border: none; border-top: 1px solid var(--border, #e5e7eb); margin: 1.5rem 0;">
+
+            <h2>{{ 'admin.email.signatures_title'|trans }}</h2>
+            <p class="hint">{{ 'admin.email.signatures_description'|trans }}</p>
+
+            <div class="form-group">
+                <label for="smtp_signature_text">{{ 'admin.email.signature_text_label'|trans }}</label>
+                <textarea id="smtp_signature_text" name="smtp_signature_text" rows="4"
+                          placeholder="{{ 'admin.email.signature_text_placeholder'|trans }}">{{ smtp['smtp.signature_text'] }}</textarea>
+                <small class="hint">{{ 'admin.email.signature_text_hint'|trans }}</small>
+            </div>
+
+            <div class="form-group">
+                <label for="smtp_signature_html">{{ 'admin.email.signature_html_label'|trans }}</label>
+                <textarea id="smtp_signature_html" name="smtp_signature_html" rows="5"
+                          style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.875rem;"
+                          placeholder="{{ 'admin.email.signature_html_placeholder'|trans }}">{{ smtp['smtp.signature_html'] }}</textarea>
+                <small class="hint">{{ 'admin.email.signature_html_hint'|trans }}</small>
+            </div>
+
+            <button type="submit" class="btn">{{ 'admin.email.submit'|trans }}</button>
+        </form>
+    </div>
+
+    <div class="card" style="margin-top: 1.5rem;">
+        <h2>{{ 'admin.email.test_title'|trans }}</h2>
+        <p class="hint">{{ 'admin.email.test_description'|trans }}</p>
+
+        <form method="post" style="display: flex; gap: 0.75rem; align-items: flex-end; flex-wrap: wrap;">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_email_test') }}">
+            <input type="hidden" name="_action" value="test">
+
+            <div class="form-group" style="flex: 1; min-width: 240px; margin-bottom: 0;">
+                <label for="test_recipient">{{ 'admin.email.test_recipient_label'|trans }}</label>
+                <input type="email" id="test_recipient" name="test_recipient" required
+                       value="{{ default_test_recipient }}">
+            </div>
+
+            <button type="submit" class="btn btn--secondary" {{ not is_configured ? 'disabled' : '' }}>
+                {{ 'admin.email.test_submit'|trans }}
+            </button>
+        </form>
+    </div>
+{% endblock %}
+
+{% block aside %}
+    <p>{{ 'admin.email.aside_help'|trans }}</p>
+{% endblock %}

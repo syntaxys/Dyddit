@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block body_class %}app-layout{% endblock %}
+
+{% block body %}
+<div class="card">
+    <h1 class="brand">{{ 'app.name'|trans }}<sup><em>{{ 'app.edition'|trans }}</em></sup></h1>
+    <p>{{ 'dashboard.welcome'|trans({'%name%': user.name, '%email%': user.email}) }}</p>
+    <p>{{ 'dashboard.role_label'|trans }}: <strong>{{ (user.isAdmin ? 'dashboard.role_admin' : 'dashboard.role_user')|trans }}</strong></p>
+    <p><a href="{{ path('app_logout') }}" class="btn">{{ 'app.logout'|trans }}</a></p>
+</div>
+{% endblock %}

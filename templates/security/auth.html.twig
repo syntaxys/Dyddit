@@ -1,0 +1,195 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ 'app.name'|trans }} {{ 'app.edition'|trans }} –
+    {% if mode == 'setup' %}
+        {{ 'auth.setup.title'|trans }}
+    {% elseif mode == 'recovery' %}
+        {{ 'auth.recovery.title'|trans }}
+    {% elseif mode == 'invite' or mode == 'invite_already_logged_in' %}
+        {{ 'auth.invite.title'|trans }}
+    {% elseif mode == 'forgot_password' or mode == 'reset_password' %}
+        {{ 'auth.reset.title'|trans }}
+    {% else %}
+        {{ 'auth.login.title'|trans }}
+    {% endif %}
+{% endblock %}
+
+{% block body_class %}auth-layout{% endblock %}
+
+{% block body %}
+<div
+    id="auth-container"
+    class="card card--narrow"
+    data-creation-options-url="{{ path('webauthn.controller.security.main.creation.options') }}"
+    data-creation-result-url="{{ path('webauthn.controller.security.main.creation.result') }}"
+    data-request-options-url="{{ path('webauthn.controller.security.main.request.options') }}"
+    data-request-result-url="{{ path('webauthn.controller.security.main.request.result') }}"
+    data-dashboard-url="{{ path('app_dashboard') }}"
+    data-user-email="{{ invited_user is defined ? invited_user.email : (recovery_user is defined ? recovery_user.email : '') }}"
+    data-user-display-name="{{ invited_user is defined ? invited_user.displayName : (recovery_user is defined ? recovery_user.displayName : '') }}"
+    data-msg-options-failed="{{ 'auth.error.options_failed'|trans }}"
+    data-msg-register-failed="{{ 'auth.error.register_failed'|trans }}"
+    data-msg-register-aborted="{{ 'auth.error.register_aborted'|trans }}"
+    data-msg-login-options-failed="{{ 'auth.error.login_options_failed'|trans }}"
+    data-msg-login-failed="{{ 'auth.error.login_failed'|trans }}"
+    data-msg-login-aborted="{{ 'auth.error.login_aborted'|trans }}"
+>
+    <h1 class="brand">{{ 'app.name'|trans }}<sup><em>{{ 'app.edition'|trans }}</em></sup></h1>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert-success" role="status">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert-error is-visible" role="alert">{{ message }}</div>
+    {% endfor %}
+
+    <div id="error-box" class="alert-error {{ login_error is defined and login_error ? 'is-visible' : '' }}" role="alert">
+        {% if login_error is defined and login_error %}
+            {{ login_error.messageKey|trans(login_error.messageData, 'security') }}
+        {% endif %}
+    </div>
+
+    {% if mode == 'setup' %}
+        <p class="hint">{{ 'auth.setup.description'|trans }}</p>
+        <form id="setup-form">
+            <div class="form-group">
+                <label for="name">{{ 'auth.setup.name_label'|trans }}</label>
+                <input type="text" id="name" required placeholder="{{ 'auth.setup.name_placeholder'|trans }}">
+            </div>
+
+            <div class="form-group">
+                <label for="email">{{ 'auth.setup.email_label'|trans }}</label>
+                <input type="email" id="email" required placeholder="{{ 'auth.setup.email_placeholder'|trans }}">
+            </div>
+
+            <button type="submit" class="btn btn--full">{{ 'auth.setup.submit'|trans }}</button>
+        </form>
+    {% elseif mode == 'recovery' %}
+        <p class="hint">{{ 'auth.recovery.description'|trans({'%name%': recovery_user.displayName}) }}</p>
+        <form id="recovery-form">
+            <div class="form-group">
+                <label for="recovery_email">{{ 'auth.setup.email_label'|trans }}</label>
+                <input type="email" id="recovery_email" required value="{{ recovery_user.email }}">
+            </div>
+
+            <button type="submit" class="btn btn--full">{{ 'auth.recovery.submit'|trans }}</button>
+        </form>
+    {% elseif mode == 'invite_already_logged_in' %}
+        <p class="hint">
+            {{ 'auth.invite.already_logged_in'|trans({
+                '%current_name%': app.user.displayName,
+                '%current_email%': app.user.email,
+                '%invited_email%': invited_user.email
+            }) }}
+        </p>
+
+        <form method="post" action="{{ path('app_invite_switch_account', {token: invite_token}) }}" class="stack-sm">
+            <input type="hidden" name="_token" value="{{ csrf_token('invite_switch_' ~ invite_token) }}">
+            <button type="submit" class="btn btn--full">{{ 'auth.invite.logout_and_accept_btn'|trans }}</button>
+        </form>
+
+        <a href="{{ path('app_dashboard') }}" class="btn btn--secondary btn--full">{{ 'auth.invite.stay_logged_in_btn'|trans }}</a>
+    {% elseif mode == 'invite' %}
+        <p class="hint">{{ 'auth.invite.description'|trans({'%email%': invited_user.email}) }}</p>
+        <form id="invite-form">
+            <div class="form-group">
+                <label for="invite_name">{{ 'auth.setup.name_label'|trans }}</label>
+                <input type="text" id="invite_name" name="name" value="{{ invited_user.name }}" required>
+            </div>
+
+            <button type="submit" class="btn btn--full">{{ 'auth.invite.submit'|trans }}</button>
+        </form>
+
+        <div class="auth-divider">
+            <span>{{ 'auth.login.or_password'|trans }}</span>
+        </div>
+
+        <p class="hint">{{ 'auth.invite.or_password_description'|trans }}</p>
+        <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('invite_password_' ~ invite_token) }}">
+            <input type="hidden" id="invite_password_name" name="name" value="{{ invited_user.name }}">
+
+            <div class="form-group">
+                <label for="invite_password">{{ 'auth.reset.new_password_label'|trans }}</label>
+                <input type="password" id="invite_password" name="password" required minlength="10" autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label for="invite_password_confirm">{{ 'auth.reset.confirm_password_label'|trans }}</label>
+                <input type="password" id="invite_password_confirm" name="password_confirm" required minlength="10" autocomplete="new-password">
+            </div>
+
+            <button type="submit" class="btn btn--secondary btn--full">{{ 'auth.invite.password_submit'|trans }}</button>
+        </form>
+    {% elseif mode == 'forgot_password' %}
+        <p class="hint">{{ 'auth.reset.forgot_description'|trans }}</p>
+        <form method="post" action="{{ path('app_forgot_password') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('forgot_password') }}">
+            <div class="form-group">
+                <label for="reset_email">{{ 'auth.setup.email_label'|trans }}</label>
+                <input type="email" id="reset_email" name="email" required autocomplete="email">
+            </div>
+            <button type="submit" class="btn btn--full">{{ 'auth.reset.forgot_submit'|trans }}</button>
+        </form>
+        <div class="auth-back-link">
+            <a href="{{ path('app_login') }}" class="muted-link">{{ 'auth.login.back_to_login'|trans }}</a>
+        </div>
+    {% elseif mode == 'reset_password' %}
+        <p class="hint">{{ 'auth.reset.new_password_description'|trans({'%name%': reset_user.displayName}) }}</p>
+        <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('reset_password_confirm') }}">
+            <div class="form-group">
+                <label for="new_password">{{ 'auth.reset.new_password_label'|trans }}</label>
+                <input type="password" id="new_password" name="password" required minlength="10" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">{{ 'auth.reset.confirm_password_label'|trans }}</label>
+                <input type="password" id="confirm_password" name="password_confirm" required minlength="10" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn btn--full">{{ 'auth.reset.save_submit'|trans }}</button>
+        </form>
+    {% else %}
+        <p class="hint">{{ 'auth.login.description'|trans }}</p>
+        <button id="login-btn" type="button" class="btn btn--full">{{ 'auth.login.submit'|trans }}</button>
+
+        <div class="auth-divider">
+            <span>{{ 'auth.login.or_password'|trans }}</span>
+        </div>
+
+        <form method="post" action="{{ path('app_login') }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <div class="form-group">
+                <label for="login_email">{{ 'auth.setup.email_label'|trans }}</label>
+                <input type="email" id="login_email" name="email" required autocomplete="username"
+                       value="{{ last_username|default('') }}">
+            </div>
+
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="login_password">{{ 'auth.login.password_label'|trans }}</label>
+                    {% if mailer_configured|default(false) %}
+                        <a href="{{ path('app_forgot_password') }}" class="muted-link">
+                            {{ 'auth.login.forgot_password'|trans }}
+                        </a>
+                    {% endif %}
+                </div>
+                <input type="password" id="login_password" name="password" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn btn--secondary btn--full">{{ 'auth.login.password_submit'|trans }}</button>
+        </form>
+    {% endif %}
+
+    <div class="auth-footer-link">
+            <a href="https://github.com/syntaxys/Dyddit" class="muted-link" target="_blank" rel="noopener noreferrer">{{ 'footer.github'|trans }}</a>
+            <br>
+            <a href="https://github.com/sponsors/syntaxys" class="muted-link" target="_blank" rel="noopener noreferrer">{{ 'footer.donate'|trans }}</a>
+            <br>
+            <a href="{{ path('app_docs') }}" class="muted-link" target="_blank" rel="noopener noreferrer">{{ 'auth.docs_link'|trans }}</a>
+    </div>
+</div>
+
+<script src="{{ asset('js/auth.js') }}" defer></script>
+{% endblock %}

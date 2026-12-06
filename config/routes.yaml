@@ -1,0 +1,5 @@
+controllers:
+    resource:
+        path: ../src/StandardEdition/Controller/
+        namespace: Syntaxys\Dyddit\StandardEdition\Controller
+    type: attribute

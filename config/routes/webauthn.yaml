@@ -1,0 +1,2 @@
+webauthn:
+    resource: '@WebauthnBundle/Resources/config/routing.php'

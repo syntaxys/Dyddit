@@ -1,0 +1,300 @@
+{% extends 'app_layout.html.twig' %}
+
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ task.name }}{% endblock %}
+
+{% block content %}
+    <div class="card card--spaced">
+        <div class="entity-item__header">
+            <div class="entity-item__main">
+                <div class="entity-item__title-row">
+                    <h1>{{ task.name }}</h1>
+                    <span class="badge badge--info">{{ task.project.customer.name }} › {{ task.project.name }}</span>
+                    {% if task.isCompleted %}
+                        <span class="badge badge--success">{{ 'tt.status_completed'|trans }}</span>
+                    {% endif %}
+                    {% if is_admin_view and budget.has_budget and budget.state == 'over' %}
+                        <span class="badge badge--danger">{{ 'tt.budget.over_warning'|trans({'%percent%': budget.percent}) }}</span>
+                    {% elseif is_admin_view and budget.has_budget and budget.state == 'warn' %}
+                        <span class="badge badge--warning">{{ 'tt.budget.warn_label'|trans({'%percent%': budget.percent}) }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="entity-item__meta">
+                    {{ dyddit_labels.level1_singular }}: <strong>{{ task.project.customer.name }}</strong>
+                    · {{ dyddit_labels.level2_singular }}: <strong>{{ task.project.name }}</strong>
+                    · {{ 'tt.entries.total_duration'|trans }}: <strong>{{ total_duration_formatted }}</strong>
+                    {% if is_admin_view and conditions.rate is not null %}
+                        · {{ conditions.rate|number_format(2, ',', '.') }} {{ conditions.currency }}/h
+                    {% endif %}
+                </div>
+
+                {% if is_admin_view and budget.has_budget %}
+                    <div class="entity-item__meta">
+                        {{ 'tt.budget.label'|trans }}:
+                        {% if budget.type == 'hours' %}
+                            {{ budget.used|number_format(2, ',', '.') }} / {{ budget.target|number_format(2, ',', '.') }} h ({{ budget.percent }}%)
+                        {% else %}
+                            {{ budget.used|number_format(2, ',', '.') }} / {{ budget.target|number_format(2, ',', '.') }} {{ budget.currency }} ({{ budget.percent }}%)
+                        {% endif %}
+                    </div>
+                    <progress class="budget-progress budget-progress--{{ budget.state }}" max="100" value="{{ budget.bar_width }}"></progress>
+                {% endif %}
+
+                {% if task.description %}
+                    <div class="entity-item__description">{{ task.description }}</div>
+                {% endif %}
+            </div>
+
+            <div class="entity-item__actions">
+                <a href="{{ path('app_tt_tasks') }}" class="btn btn--secondary btn--xs">
+                    {{ 'tt.entries.back_to_tasks'|trans({'%level3%': dyddit_labels.level3_plural}) }}
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="toolbar-row">
+            <div class="action-bar">
+                {% if can_write and task.isOpen %}
+                    <button type="button" class="btn btn--small" data-open-modal="modal-add-entry">
+                        {{ 'tt.entries.add_plus_btn'|trans }}
+                    </button>
+                {% endif %}
+            </div>
+
+            <div class="action-bar">
+                <button type="button" class="btn btn--secondary btn--xs" disabled title="{{ 'tt.coming_soon'|trans }}">
+                    {{ 'tt.entries.export_btn'|trans }}
+                </button>
+                <button type="button" class="btn btn--secondary btn--xs" disabled title="{{ 'tt.coming_soon'|trans }}">
+                    {{ 'tt.entries.report_btn'|trans }}
+                </button>
+            </div>
+        </div>
+
+        {% if entries is empty %}
+            <p class="hint hint--flush">{{ 'tt.entries.empty'|trans }}</p>
+        {% else %}
+            <div class="entry-sublist">
+                {% for entry in entries %}
+                    <div class="entry-row">
+                        <div class="entry-row__info">
+                            <strong>{{ entry.workDate|date(conditions.date_format) }}</strong>
+							{% if time_ranges[entry.id] ?? null %} · {{ time_ranges[entry.id] }}{% endif %}
+                            · {{ formatted_durations[entry.id] }}
+                            {% if is_admin_view %}
+                                · {{ entry.user.displayName }}
+                                {% if entry.appliedHourlyRate is not null and entry.billable %}
+                                    · {{ entry.calculatedAmount|number_format(2, ',', '.') }} {{ entry.appliedCurrency }}
+                                {% endif %}
+                                {% if entry.isCustomerBilled %}
+                                    <span class="badge badge--success">{{ 'tt.entries.billed_badge'|trans }}</span>
+                                {% endif %}
+                            {% else %}
+                                {% if entry.isMemberPaid %}
+                                    <span class="badge badge--success">{{ 'tt.entries.paid_badge'|trans }}</span>
+                                {% endif %}
+                            {% endif %}
+                            <div class="entity-item__meta">{{ entry.description }}</div>
+                        </div>
+                        {% if can_write %}
+                            <div class="entity-item__actions">
+                                {% if movable_tasks|length > 1 %}
+                                    <form method="post" class="inline-flex-form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('tt_task_entries_' ~ task.id) }}">
+                                        <input type="hidden" name="_action" value="move_entry">
+                                        <input type="hidden" name="entry_id" value="{{ entry.id }}">
+                                        <select name="target_task_id" class="select--compact" aria-label="{{ 'tt.entries.move_label'|trans }}" onchange="this.form.submit()">
+                                            {% for mt in movable_tasks %}
+                                                <option value="{{ mt.id }}" {{ mt.id == task.id ? 'selected' : '' }}>
+                                                    {{ mt.project.customer.name }} › {{ mt.project.name }} › {{ mt.name }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </form>
+                                {% endif %}
+
+                                {% if is_admin_view or task.isOpen %}
+                                    <button
+                                        type="button"
+                                        class="btn btn--secondary btn--xs"
+                                        data-open-modal="modal-edit-entry"
+                                        data-entry-id="{{ entry.id }}"
+                                        data-entry-date="{{ entry.workDate|date('Y-m-d') }}"
+                                        data-entry-start="{{ entry.startTime ?? '' }}"
+                                        data-entry-end="{{ end_times[entry.id] ?? '' }}"
+                                        data-entry-duration="{{ hhmm_durations[entry.id] ?? '' }}"
+                                        data-entry-description="{{ entry.description }}"
+                                        data-entry-billable="{{ entry.billable ? '1' : '0' }}"
+                                    >
+                                        {{ 'tt.edit_btn'|trans }}
+                                    </button>
+                                {% endif %}
+                                {% if is_admin_view %}
+                                    <form method="post" class="inline-form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('tt_task_entries_' ~ task.id) }}">
+                                        <input type="hidden" name="_action" value="toggle_billed">
+                                        <input type="hidden" name="entry_id" value="{{ entry.id }}">
+                                        <button type="submit" class="btn btn--secondary btn--xs">
+                                            {{ entry.isCustomerBilled ? 'tt.entries.unmark_billed_btn'|trans : 'tt.entries.mark_billed_btn'|trans }}
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <form method="post" class="inline-form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('tt_task_entries_' ~ task.id) }}">
+                                        <input type="hidden" name="_action" value="toggle_member_paid">
+                                        <input type="hidden" name="entry_id" value="{{ entry.id }}">
+                                        <button type="submit" class="btn btn--secondary btn--xs">
+                                            {{ entry.isMemberPaid ? 'tt.entries.unmark_paid_btn'|trans : 'tt.entries.mark_paid_btn'|trans }}
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="toolbar-row toolbar-row--bottom">
+            <div class="action-bar">
+                {% if can_write and task.isOpen %}
+                    <button type="button" class="btn btn--small" data-open-modal="modal-add-entry">
+                        {{ 'tt.entries.add_plus_btn'|trans }}
+                    </button>
+                {% endif %}
+            </div>
+
+            <div class="action-bar">
+                <button type="button" class="btn btn--secondary btn--xs" data-open-modal="modal-export-entries">
+                    {{ 'tt.entries.export_btn'|trans }}
+                </button>
+                <button type="button" class="btn btn--secondary btn--xs" data-open-modal="modal-report-entries">
+                    {{ 'tt.entries.report_btn'|trans }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {% if can_write and (is_admin_view or task.isOpen) %}
+        <dialog id="modal-edit-entry" class="dyddit-modal" data-default-rounding="{{ conditions.rounding_minutes }}">
+            <div class="dyddit-modal__inner">
+                <div class="dyddit-modal__header">
+                    <div>
+                        <h2 class="dyddit-modal__title">{{ 'tt.entries.edit_modal_title'|trans }}</h2>
+                        <p class="modal-subtitle">{{ task.project.customer.name }} › {{ task.project.name }} › {{ task.name }}</p>
+                    </div>
+                    <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+                </div>
+
+                <div class="dyddit-modal__body">
+                    <form method="post" id="edit-entry-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token('tt_task_entries_' ~ task.id) }}">
+                        <input type="hidden" name="_action" value="update_entry">
+                        <input type="hidden" name="entry_id" value="" data-entry-id>
+
+                        {% include 'time_tracking/_entry_modal_fields.html.twig' with {prefix: 'edit_detail'} %}
+
+                        <div class="dyddit-modal__footer">
+                            <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
+                            <button type="submit" class="btn btn--small">{{ 'tt.save_changes_btn'|trans }}</button>
+                        </div>
+                    </form>
+
+                    <form method="post" class="inline-form" onsubmit="return confirm('{{ 'tt.entries.delete_confirm'|trans|e('js') }}');">
+                        <input type="hidden" name="_token" value="{{ csrf_token('tt_task_entries_' ~ task.id) }}">
+                        <input type="hidden" name="_action" value="delete_entry">
+                        <input type="hidden" name="entry_id" value="" data-delete-entry-id>
+                        <button type="submit" class="btn btn--danger-text btn--xs">
+                            {{ 'tt.entries.delete_btn'|trans }}
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+    {% endif %}
+    <dialog id="modal-export-entries" class="dyddit-modal">
+        <div class="dyddit-modal__inner">
+            <div class="dyddit-modal__header">
+                <div>
+                    <h2 class="dyddit-modal__title">{{ 'tt.report.export_modal_title'|trans }}</h2>
+                    <p class="modal-subtitle">{{ task.project.customer.name }} › {{ task.project.name }} › {{ task.name }}</p>
+                </div>
+                <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+            </div>
+
+            <form method="get" action="{{ path('app_tt_task_report', {id: task.id}) }}" class="dyddit-modal__body">
+                <div class="form-group">
+                    <label for="export_format">{{ 'tt.report.format_label'|trans }}</label>
+                    <select id="export_format" name="format">
+                        <option value="xlsx">{{ 'tt.report.format_xlsx'|trans }}</option>
+                        <option value="ods">{{ 'tt.report.format_ods'|trans }}</option>
+                    </select>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="export_from">{{ 'tt.report.from_label'|trans }}</label>
+                        <input type="date" id="export_from" name="from">
+                    </div>
+                    <div class="form-group">
+                        <label for="export_to">{{ 'tt.report.to_label'|trans }}</label>
+                        <input type="date" id="export_to" name="to">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="only_open" value="1">
+                        <span>{{ is_admin_view ? 'tt.report.only_unbilled_label'|trans : 'tt.report.only_unpaid_label'|trans }}</span>
+                    </label>
+                </div>
+
+                <div class="dyddit-modal__footer">
+                    <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
+                    <button type="submit" class="btn btn--small">{{ 'tt.report.download_btn'|trans }}</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="modal-report-entries" class="dyddit-modal">
+        <div class="dyddit-modal__inner">
+            <div class="dyddit-modal__header">
+                <div>
+                    <h2 class="dyddit-modal__title">{{ 'tt.report.pdf_modal_title'|trans }}</h2>
+                    <p class="modal-subtitle">{{ task.project.customer.name }} › {{ task.project.name }} › {{ task.name }}</p>
+                </div>
+                <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+            </div>
+
+            <form method="get" action="{{ path('app_tt_task_report', {id: task.id}) }}" class="dyddit-modal__body">
+                <input type="hidden" name="format" value="pdf">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="report_from">{{ 'tt.report.from_label'|trans }}</label>
+                        <input type="date" id="report_from" name="from">
+                    </div>
+                    <div class="form-group">
+                        <label for="report_to">{{ 'tt.report.to_label'|trans }}</label>
+                        <input type="date" id="report_to" name="to">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="only_open" value="1">
+                        <span>{{ is_admin_view ? 'tt.report.only_unbilled_label'|trans : 'tt.report.only_unpaid_label'|trans }}</span>
+                    </label>
+                </div>
+
+                <div class="dyddit-modal__footer">
+                    <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
+                    <button type="submit" class="btn btn--small">{{ 'tt.report.create_pdf_btn'|trans }}</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+{% endblock %}

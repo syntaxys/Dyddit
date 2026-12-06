@@ -1,0 +1,346 @@
+{% extends 'app_layout.html.twig' %}
+
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ dyddit_labels.level3_plural }}{% endblock %}
+
+{% block content %}
+    <div class="card-header-row">
+        <div>
+            <h1>{{ dyddit_labels.level3_plural }}</h1>
+            <p class="hint hint--flush">
+                {{ is_admin_view
+                    ? 'tt.tasks.description'|trans({'%label_plural%': dyddit_labels.level3_plural, '%level2%': dyddit_labels.level2_plural})
+                    : 'tt.tasks.member_description'|trans({'%label_plural%': dyddit_labels.level3_plural})
+                }}
+            </p>
+        </div>
+
+        {% if is_admin_view and writable_projects is not empty %}
+            <button type="button" class="btn btn--small" data-open-modal="modal-create-task">
+                {{ 'tt.tasks.open_create_modal_btn'|trans({'%label%': dyddit_labels.level3_singular}) }}
+            </button>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-header-row">
+            <h2 class="section-title section-title--flush">
+                {{ 'tt.tasks.list_title'|trans({'%label_plural%': dyddit_labels.level3_plural}) }}
+            </h2>
+
+            {% if is_admin_view and accessible_projects is not empty %}
+                <form method="get" class="inline-flex-form">
+                    <select name="project" class="select--compact" aria-label="{{ dyddit_labels.level2_singular }}" onchange="this.form.submit()">
+                        <option value="0">{{ 'tt.tasks.filter_all_projects'|trans({'%level2%': dyddit_labels.level2_plural}) }}</option>
+                        {% for ap in accessible_projects %}
+                            <option value="{{ ap.id }}" {{ filter_project_id == ap.id ? 'selected' : '' }}>
+                                {{ ap.customer.name }} › {{ ap.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </form>
+            {% endif %}
+        </div>
+
+        {% if tasks is empty %}
+            <p class="hint hint--flush">
+                {{ is_admin_view
+                    ? 'tt.tasks.empty'|trans({'%label_plural%': dyddit_labels.level3_plural})
+                    : 'tt.tasks.member_empty'|trans({'%label_plural%': dyddit_labels.level3_plural})
+                }}
+            </p>
+        {% else %}
+            <div class="entity-list">
+                {% for t in tasks %}
+                    {% set can_write = can_write_map[t.id] ?? false %}
+                    {% set cond = conditions_map[t.id] %}
+                    {% set budget = budget_map[t.id] ?? {'has_budget': false} %}
+                    {% set entry_count = entry_counts[t.id] ?? 0 %}
+
+                    <div class="entity-item {{ t.isCompleted ? 'entity-item--muted' : '' }}">
+                        <div class="entity-item__header">
+                            <div class="entity-item__main">
+                                <div class="entity-item__title-row">
+                                    <strong>{{ t.name }}</strong>
+                                    <span class="badge badge--info">{{ t.project.customer.name }} › {{ t.project.name }}</span>
+                                    {% if t.isCompleted %}
+                                        <span class="badge badge--success">{{ 'tt.status_completed'|trans }}</span>
+                                    {% endif %}
+                                    {% if is_admin_view and budget.has_budget and budget.state == 'over' %}
+                                        <span class="badge badge--danger">{{ 'tt.budget.over_warning'|trans({'%percent%': budget.percent}) }}</span>
+                                    {% elseif is_admin_view and budget.has_budget and budget.state == 'warn' %}
+                                        <span class="badge badge--warning">{{ 'tt.budget.warn_label'|trans({'%percent%': budget.percent}) }}</span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="entity-item__meta">
+                                    {% if is_admin_view %}
+                                        {% if cond.rate is not null %}
+                                            {{ cond.rate|number_format(2, ',', '.') }} {{ cond.currency }}/h
+                                            {% if cond.inherited %}({{ 'tt.inherited_label'|trans }}){% endif %}
+                                        {% else %}
+                                            {{ 'tt.no_rate_set'|trans }} ({{ cond.currency }})
+                                        {% endif %}
+
+                                        {% if budget.has_budget %}
+                                            · {{ 'tt.budget.label'|trans }}:
+                                            {% if budget.type == 'hours' %}
+                                                {{ budget.used|number_format(2, ',', '.') }} / {{ budget.target|number_format(2, ',', '.') }} h ({{ budget.percent }}%)
+                                            {% else %}
+                                                {{ budget.used|number_format(2, ',', '.') }} / {{ budget.target|number_format(2, ',', '.') }} {{ budget.currency }} ({{ budget.percent }}%)
+                                            {% endif %}
+                                        {% endif %}
+                                    {% else %}
+                                        {{ 'tt.tasks.assigned_by_label'|trans({'%name%': assigned_by_map[t.id] ?? ''}) }}
+                                    {% endif %}
+                                </div>
+
+                                {% if is_admin_view and budget.has_budget %}
+                                    <progress class="budget-progress budget-progress--{{ budget.state }}" max="100" value="{{ budget.bar_width }}"></progress>
+                                {% endif %}
+
+                                {% if t.description %}
+                                    <div class="entity-item__description">{{ t.description }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="entity-item__actions">
+                                {% if can_write and t.isOpen %}
+                                    <button
+                                        type="button"
+                                        class="btn btn--xs"
+                                        data-open-modal="modal-add-entry"
+                                        data-preset-task="{{ t.id }}"
+                                        data-preset-title="{{ t.project.customer.name }} › {{ t.project.name }} › {{ t.name }}"
+                                    >
+                                        {{ 'tt.entries.add_plus_btn'|trans }}
+                                    </button>
+                                {% endif %}
+
+                                <a href="{{ path('app_tt_task_entries', {id: t.id}) }}" class="btn btn--secondary btn--xs">
+                                    {{ 'tt.entries.view_list_btn'|trans({'%count%': entry_count}) }}
+                                </a>
+
+                                {% if is_admin_view and can_write %}
+                                    <a href="{{ path('app_tt_tasks', {edit: edit_id == t.id ? 0 : t.id, project: filter_project_id}) }}" class="btn btn--secondary btn--xs">
+                                        {{ edit_id == t.id ? 'tt.cancel_btn'|trans : 'tt.edit_btn'|trans }}
+                                    </a>
+
+                                    <form method="post" action="{{ path('app_tt_tasks', {project: filter_project_id}) }}" class="inline-form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('tt_tasks') }}">
+                                        <input type="hidden" name="_action" value="toggle_status">
+                                        <input type="hidden" name="task_id" value="{{ t.id }}">
+                                        <button type="submit" class="btn btn--secondary btn--xs">
+                                            {{ t.isOpen ? 'tt.tasks.complete_btn'|trans : 'tt.tasks.reopen_btn'|trans }}
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if is_admin_view and can_write and edit_id == t.id %}
+                            <form method="post" action="{{ path('app_tt_tasks', {project: filter_project_id}) }}" class="entity-item__edit-form">
+                                <input type="hidden" name="_token" value="{{ csrf_token('tt_tasks') }}">
+                                <input type="hidden" name="_action" value="update">
+                                <input type="hidden" name="task_id" value="{{ t.id }}">
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>{{ dyddit_labels.level2_singular }}</label>
+                                        <select name="project_id" required>
+                                            {% for wp in writable_projects %}
+                                                <option value="{{ wp.id }}" {{ t.project.id == wp.id ? 'selected' : '' }}>
+                                                    {{ wp.customer.name }} › {{ wp.name }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ 'tt.tasks.name_label'|trans({'%label%': dyddit_labels.level3_singular}) }}</label>
+                                        <input type="text" name="name" value="{{ t.name }}" required maxlength="150">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ 'tt.status_label'|trans }}</label>
+                                        <select name="status">
+                                            <option value="open" {{ t.status == 'open' ? 'selected' : '' }}>{{ 'tt.tasks.status_open'|trans }}</option>
+                                            <option value="completed" {{ t.status == 'completed' ? 'selected' : '' }}>{{ 'tt.status_completed'|trans }}</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ 'tt.budget.type_label'|trans }}</label>
+                                        <select name="budget_type">
+                                            <option value="" {{ t.budgetType is null ? 'selected' : '' }}>{{ 'tt.budget.type_none'|trans }}</option>
+                                            <option value="hours" {{ t.budgetType == 'hours' ? 'selected' : '' }}>{{ 'tt.budget.type_hours'|trans }}</option>
+                                            <option value="amount" {{ t.budgetType == 'amount' ? 'selected' : '' }}>{{ 'tt.budget.type_amount'|trans }}</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ 'tt.budget.value_label'|trans }}</label>
+                                        <input type="text" name="budget_value" inputmode="decimal" value="{{ t.budgetValueRaw }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ 'tt.customers.hourly_rate_label'|trans }}</label>
+                                        <input type="text" name="hourly_rate" inputmode="decimal" value="{{ t.hourlyRateRaw }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ 'tt.customers.currency_label'|trans }}</label>
+                                        <input type="text" name="currency" value="{{ t.currency }}" maxlength="5">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>{{ 'tt.projects.description_label'|trans }}</label>
+                                    <textarea name="description" rows="2">{{ t.description }}</textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn--small">{{ 'tt.save_changes_btn'|trans }}</button>
+                            </form>
+                        {% endif %}
+
+                        {% if is_admin_view and can_write and (active_members is not empty or t.assignments is not empty) %}
+                            <div class="share-box">
+                                <strong>{{ 'tt.tasks.assigned_members_title'|trans({'%member_label%': dyddit_roles[2]}) }}:</strong>
+                                {% for assign in t.assignments %}
+                                    <span class="share-chip">
+                                        {{ assign.member.displayName }}
+                                        <form method="post" action="{{ path('app_tt_tasks', {project: filter_project_id}) }}" class="inline-form">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('tt_tasks') }}">
+                                            <input type="hidden" name="_action" value="remove_assignment">
+                                            <input type="hidden" name="task_id" value="{{ t.id }}">
+                                            <input type="hidden" name="assignment_id" value="{{ assign.id }}">
+                                            <button type="submit" class="share-chip__remove" title="{{ 'tt.share.remove_btn'|trans }}">×</button>
+                                        </form>
+                                    </span>
+                                {% endfor %}
+
+                                {% if active_members is not empty %}
+                                    <form method="post" action="{{ path('app_tt_tasks', {project: filter_project_id}) }}" class="share-form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('tt_tasks') }}">
+                                        <input type="hidden" name="_action" value="assign_member">
+                                        <input type="hidden" name="task_id" value="{{ t.id }}">
+
+                                        <select name="member_id" class="select--compact">
+                                            {% for m in active_members %}
+                                                <option value="{{ m.id }}">{{ m.displayName }} ({{ m.email }})</option>
+                                            {% endfor %}
+                                        </select>
+
+                                        <button type="submit" class="btn btn--secondary btn--xs">
+                                            {{ 'tt.tasks.assign_btn'|trans }}
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+    {% if is_admin_view and writable_projects is not empty %}
+        <dialog id="modal-create-task" class="dyddit-modal">
+            <div class="dyddit-modal__inner">
+                <div class="dyddit-modal__header">
+                    <h2 class="dyddit-modal__title">
+                        {{ 'tt.tasks.create_title'|trans({'%label%': dyddit_labels.level3_singular}) }}
+                    </h2>
+                    <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+                </div>
+
+                <form method="post" action="{{ path('app_tt_tasks', {project: filter_project_id}) }}" class="dyddit-modal__body">
+                    <input type="hidden" name="_token" value="{{ csrf_token('tt_tasks') }}">
+                    <input type="hidden" name="_action" value="create">
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="task_project">{{ dyddit_labels.level2_singular }}</label>
+                            <select id="task_project" name="project_id" required>
+                                {% for wp in writable_projects %}
+                                    <option value="{{ wp.id }}" {{ filter_project_id == wp.id ? 'selected' : '' }}>
+                                        {{ wp.customer.name }} › {{ wp.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task_name">{{ 'tt.tasks.name_label'|trans({'%label%': dyddit_labels.level3_singular}) }}</label>
+                            <input type="text" id="task_name" name="name" required maxlength="150">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task_budget_type">{{ 'tt.budget.type_label'|trans }}</label>
+                            <select id="task_budget_type" name="budget_type">
+                                <option value="">{{ 'tt.budget.type_none'|trans }}</option>
+                                <option value="hours">{{ 'tt.budget.type_hours'|trans }}</option>
+                                <option value="amount">{{ 'tt.budget.type_amount'|trans }}</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task_budget_value">{{ 'tt.budget.value_label'|trans }}</label>
+                            <input type="text" id="task_budget_value" name="budget_value" inputmode="decimal">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task_rate">{{ 'tt.customers.hourly_rate_label'|trans }}</label>
+                            <input type="text" id="task_rate" name="hourly_rate" inputmode="decimal">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task_currency">{{ 'tt.customers.currency_label'|trans }}</label>
+                            <input type="text" id="task_currency" name="currency" maxlength="5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task_desc">{{ 'tt.projects.description_label'|trans }}</label>
+                        <textarea id="task_desc" name="description" rows="2"></textarea>
+                    </div>
+
+                    <div class="dyddit-modal__footer">
+                        <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
+                        <button type="submit" class="btn btn--small">
+                            {{ 'tt.tasks.create_button'|trans({'%label%': dyddit_labels.level3_singular}) }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+    {% endif %}
+
+    <dialog id="modal-add-entry" class="dyddit-modal">
+        <div class="dyddit-modal__inner">
+            <div class="dyddit-modal__header">
+                <div>
+                    <h2 class="dyddit-modal__title">{{ 'tt.entries.modal_title'|trans }}</h2>
+                    <p class="modal-subtitle" data-modal-subtitle hidden></p>
+                </div>
+                <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+            </div>
+
+            <form method="post" action="{{ path('app_tt_tasks', {project: filter_project_id}) }}" class="dyddit-modal__body">
+                <input type="hidden" name="_token" value="{{ csrf_token('tt_tasks') }}">
+                <input type="hidden" name="_action" value="add_entry">
+
+                <div class="form-group">
+                    <label for="modal_entry_task">{{ dyddit_labels.level3_singular }}</label>
+                    <select id="modal_entry_task" name="task_id" data-task-select required>
+                        {% for t in tasks %}
+                            {% if t.isOpen %}
+                                <option value="{{ t.id }}" data-rounding="{{ conditions_map[t.id].rounding_minutes }}">
+                                    {{ t.project.customer.name }} › {{ t.project.name }} › {{ t.name }}
+                                </option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+                {% include 'time_tracking/_entry_modal_fields.html.twig' with {prefix: 'task'} %}
+
+                <div class="dyddit-modal__footer">
+                    <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
+                    <button type="submit" class="btn btn--small">{{ 'tt.entries.save_btn'|trans }}</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+{% endblock %}

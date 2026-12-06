@@ -1,0 +1,111 @@
+{% set is_customer_report = customer is defined and customer is not null %}
+{% set report_title = is_customer_report ? customer.name : task.name %}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ report_title }}</title>
+    <style>
+        body { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; color: #1e293b; margin: 0; padding: 0; }
+        .header { border-bottom: 2px solid #2563eb; padding-bottom: 12px; margin-bottom: 18px; }
+        .brand { font-size: 9pt; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+        h1 { margin: 4px 0 6px; font-size: 16pt; color: #0f172a; }
+        .meta { font-size: 9.5pt; color: #475569; line-height: 1.5; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th { background: #f1f5f9; color: #0f172a; font-weight: bold; text-align: left; padding: 7px 8px; border-bottom: 1.5px solid #cbd5e1; font-size: 9pt; }
+        td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; font-size: 9pt; }
+        .num { text-align: right; white-space: nowrap; }
+        .nowrap { white-space: nowrap; }
+        .total-row td { font-weight: bold; background: #f8fafc; border-top: 2px solid #94a3b8; border-bottom: 2px solid #94a3b8; }
+        .footer { margin-top: 28px; font-size: 8.5pt; color: #64748b; }
+        .signatures { margin-top: 42px; width: 100%; }
+        .sig-box { width: 45%; display: inline-block; border-top: 1px solid #94a3b8; padding-top: 5px; font-size: 8.5pt; color: #475569; }
+        .sig-spacer { width: 8%; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">{{ 'app.name'|trans }} · {{ 'tt.report.document_title'|trans }}</div>
+        <h1>{{ report_title }}</h1>
+        <div class="meta">
+            {% if not is_customer_report %}
+                {{ dyddit_labels.level1_singular }}: <strong>{{ task.project.customer.name }}</strong>
+                · {{ dyddit_labels.level2_singular }}: <strong>{{ task.project.name }}</strong><br>
+            {% endif %}
+            {% if date_from or date_to %}
+                {{ 'tt.report.period_label'|trans }}: <strong>{{ date_from ?: '…' }} – {{ date_to ?: '…' }}</strong> ·
+            {% endif %}
+            {{ 'tt.report.generated_at'|trans }}: {{ generated_at }}
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="nowrap">{{ 'tt.entries.date_label'|trans }}</th>
+                <th class="nowrap">{{ 'tt.report.col_time_range'|trans }}</th>
+                {% if is_customer_report %}
+                    <th>{{ dyddit_labels.level2_singular }}</th>
+                    <th>{{ dyddit_labels.level3_singular }}</th>
+                {% endif %}
+                <th class="num">{{ 'tt.report.col_duration'|trans }}</th>
+                <th>{{ 'tt.entries.description_label'|trans }}</th>
+                {% if is_admin_view %}
+                    <th>{{ 'tt.report.col_user'|trans }}</th>
+                    <th class="num">{{ 'tt.report.col_amount'|trans }}</th>
+                {% endif %}
+                <th>{{ 'tt.report.col_status'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td class="nowrap">{{ row.date }}</td>
+                    <td class="nowrap">{{ row.time_range ?? '—' }}</td>
+                    {% if is_customer_report %}
+                        <td>{{ row.project_name }}</td>
+                        <td>{{ row.task_name }}</td>
+                    {% endif %}
+                    <td class="num">{{ row.duration }}</td>
+                    <td>{{ row.description }}</td>
+                    {% if is_admin_view %}
+                        <td class="nowrap">{{ row.user_name }}</td>
+                        <td class="num">
+                            {% if row.billable and row.rate is not null %}
+                                {{ row.amount|number_format(2, ',', '.') }} {{ row.currency }}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+                    {% endif %}
+                    <td class="nowrap">{{ row.status_label }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="{{ is_customer_report ? 9 : (is_admin_view ? 7 : 5) }}">{{ 'tt.entries.empty'|trans }}</td>
+                </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td colspan="{{ is_customer_report ? 4 : 2 }}">{{ 'tt.report.total_label'|trans }}</td>
+                <td class="num">{{ total_duration }}</td>
+                <td></td>
+                {% if is_admin_view %}
+                    <td></td>
+                    <td class="num">{{ total_amount|number_format(2, ',', '.') }} {{ currency }}</td>
+                {% endif %}
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="signatures">
+        <div class="sig-box">{{ 'tt.report.signature_provider'|trans }}</div>
+        <div class="sig-spacer"></div>
+        <div class="sig-box">{{ 'tt.report.signature_client'|trans }}</div>
+    </div>
+
+    <div class="footer">
+        {{ 'app.name'|trans }} {{ 'app.edition'|trans }}
+    </div>
+</body>
+</html>

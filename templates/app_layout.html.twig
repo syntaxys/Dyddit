@@ -1,0 +1,194 @@
+{% extends 'base.html.twig' %}
+
+{% block body_class %}app-shell{% endblock %}
+
+{% block body %}
+    <header class="app-header">
+        <a href="{{ path('app_dashboard') }}" class="brand app-header__brand">
+            {{ 'app.name'|trans }}<sup><em>{{ 'app.edition'|trans }}</em></sup>
+        </a>
+
+        <div class="app-header__user">
+            <span>{{ app.user.displayName }}</span>
+            <a href="{{ path('app_logout') }}" class="btn btn--small btn--secondary">{{ 'app.logout'|trans }}</a>
+        </div>
+    </header>
+
+    <div class="app-workspace">
+        <nav class="app-nav" aria-label="{{ 'nav.aria_label'|trans }}">
+            <ul class="app-nav__list">
+                {% if is_granted('ROLE_USER') and not is_granted('ROLE_SUPER_ADMIN') %}
+                    <li class="app-nav__item app-nav__item--group">
+                        <a href="{{ path('app_tt_dashboard') }}"
+                           class="app-nav__link app-nav__link--group-title {{ active_nav|default('') == 'tt_dashboard' ? 'is-active' : '' }}">
+                            {{ 'nav.time_tracking'|trans }}
+                        </a>
+                        <ul class="app-nav__sublist">
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <li>
+                                    <a href="{{ path('app_time_tracking_settings') }}"
+                                       class="app-nav__sublink {{ active_nav|default('') == 'tt_settings' ? 'is-active' : '' }}">
+                                        {{ 'nav.tt_settings'|trans }}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ path('app_tt_customers') }}"
+                                       class="app-nav__sublink {{ active_nav|default('') == 'tt_customers' ? 'is-active' : '' }}">
+                                        {{ dyddit_labels.level1_plural }}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ path('app_tt_projects') }}"
+                                       class="app-nav__sublink {{ active_nav|default('') == 'tt_projects' ? 'is-active' : '' }}">
+                                        {{ dyddit_labels.level2_plural }}
+                                    </a>
+                                </li>
+                            {% endif %}
+                            <li>
+                                <a href="{{ path('app_tt_tasks') }}"
+                                   class="app-nav__sublink {{ active_nav|default('') == 'tt_tasks' ? 'is-active' : '' }}">
+                                    {{ dyddit_labels.level3_plural }}
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                {% endif %}
+                <li class="app-nav__item">
+                    <a href="{{ path('app_settings_general') }}"
+                       class="app-nav__link {{ active_nav|default('') == 'settings_general' ? 'is-active' : '' }}">
+                        {{ 'nav.settings_general'|trans }}
+                    </a>
+                </li>
+				<li class="app-nav__item">
+                    <a href="{{ path('app_settings_security') }}"
+                       class="app-nav__link {{ active_nav|default('') == 'settings_security' ? 'is-active' : '' }}">
+                        {{ 'nav.settings_security'|trans }}
+                    </a>
+                </li>
+                {% if is_granted('ROLE_SUPER_ADMIN') or is_granted('ROLE_ADMIN') %}
+                    <li class="app-nav__item">
+                        <a href="{{ path('app_admin_users') }}"
+                           class="app-nav__link {{ active_nav|default('') == 'admin_users' ? 'is-active' : '' }}">
+                            {{ 'nav.admin_users'|trans }}
+                        </a>
+                    </li>
+                {% endif %}
+                {% if is_granted('ROLE_SUPER_ADMIN') %}
+                    <li class="app-nav__item">
+                        <a href="{{ path('app_admin_backup') }}"
+                           class="app-nav__link {{ active_nav|default('') == 'admin_backup' ? 'is-active' : '' }}">
+                            {{ 'nav.admin_backup'|trans }}
+                        </a>
+                    </li>
+                    <li class="app-nav__item">
+                        <a href="{{ path('app_admin_email') }}"
+                           class="app-nav__link {{ active_nav|default('') == 'admin_email' ? 'is-active' : '' }}">
+                            {{ 'nav.admin_email'|trans }}
+                        </a>
+                    </li>
+                    <li class="app-nav__item">
+                        <a href="{{ path('app_admin_labels') }}"
+                           class="app-nav__link {{ active_nav|default('') == 'admin_labels' ? 'is-active' : '' }}">
+                            {{ 'nav.admin_labels'|trans }}
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+
+        <main class="app-main">
+            {% for message in app.flashes('error') %}
+                <div class="alert-error is-visible" role="alert">{{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('success') %}
+                <div class="alert-success" role="status">{{ message }}</div>
+            {% endfor %}
+
+            {% block content %}{% endblock %}
+        </main>
+
+        <aside class="app-aside">
+            <h2 class="app-aside__title">{{ 'aside.title'|trans }}</h2>
+
+            {% if dyddit_aside_feed.role_type == 'super_admin' %}
+                <div class="aside-section">
+                    <h3 class="aside-section__title">{{ 'aside.super_admin.events_title'|trans }}</h3>
+                    {% if dyddit_aside_feed.system_events is empty %}
+                        <p class="hint hint--flush">{{ 'aside.super_admin.empty'|trans }}</p>
+                    {% else %}
+                        <ul class="aside-feed">
+                            {% for ev in dyddit_aside_feed.system_events %}
+                                <li class="aside-feed__item">
+                                    {{ ev.key|trans(ev.params) }}
+                                    <span class="aside-feed__meta">{{ ev.created_at|date('d.m.Y H:i') }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% elseif dyddit_aside_feed.role_type == 'admin' %}
+                <div class="aside-section">
+                    <h3 class="aside-section__title">{{ 'aside.admin.budgets_title'|trans }}</h3>
+                    {% if dyddit_aside_feed.budget_warnings is empty %}
+                        <p class="hint hint--flush">{{ 'aside.admin.budgets_ok'|trans }}</p>
+                    {% else %}
+                        <ul class="aside-feed">
+                            {% for warn in dyddit_aside_feed.budget_warnings %}
+                                <li class="aside-feed__item aside-feed__item--{{ warn.state }}">
+                                    <a href="{{ warn.type == 'project' ? path('app_tt_tasks', {project: warn.id}) : path('app_tt_task_entries', {id: warn.id}) }}" class="aside-feed__link">
+                                        {{ warn.title }} ({{ warn.percent }}%)
+                                    </a>
+                                    <span class="aside-feed__meta">{{ warn.subtitle }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="aside-section">
+                    <h3 class="aside-section__title">{{ 'aside.admin.recent_title'|trans }}</h3>
+                    {% if dyddit_aside_feed.recent_entries is empty %}
+                        <p class="hint hint--flush">{{ 'aside.admin.recent_empty'|trans }}</p>
+                    {% else %}
+                        <ul class="aside-feed">
+                            {% for item in dyddit_aside_feed.recent_entries %}
+                                <li class="aside-feed__item">
+                                    <a href="{{ path('app_tt_task_entries', {id: item.task_id}) }}" class="aside-feed__link">
+                                        {{ item.user_name }}: {{ item.duration }}
+                                    </a>
+                                    <span class="aside-feed__meta">{{ item.project_name }} › {{ item.task_name }} · {{ item.date }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% elseif dyddit_aside_feed.role_type == 'member' %}
+                <div class="aside-section">
+                    <h3 class="aside-section__title">{{ 'aside.member.summary_title'|trans }}</h3>
+                    <div class="aside-kpi">
+                        <span>{{ 'aside.member.week_hours'|trans }}</span>
+                        <span class="aside-kpi__value">{{ dyddit_aside_feed.member_stats.week_duration }}</span>
+                    </div>
+                    <div class="aside-kpi">
+                        <span>{{ 'aside.member.open_tasks'|trans({'%level3%': dyddit_labels.level3_plural}) }}</span>
+                        <span class="aside-kpi__value">{{ dyddit_aside_feed.member_stats.open_tasks }}</span>
+                    </div>
+                </div>
+            {% endif %}
+        </aside>
+    </div>
+
+	<footer class="app-footer">
+        <div>
+            {{ 'app.name'|trans }} <em>{{ 'footer.edition_full'|trans }}</em> – {{ 'footer.tagline'|trans }}
+        </div>
+        <div class="app-footer__links">
+            <a href="https://github.com/syntaxys/Dyddit" target="_blank" rel="noopener noreferrer">{{ 'footer.github'|trans }}</a>
+            <span>•</span>
+            <a href="https://github.com/sponsors/syntaxys" target="_blank" rel="noopener noreferrer">{{ 'footer.donate'|trans }}</a>
+            <span>•</span>
+            <a href="{{ path('app_docs') }}" class="muted-link">{{ 'auth.docs_link'|trans }}</a>
+        </div>
+    </footer>
+<script src="{{ asset('js/modal.js') }}" defer></script>
+{% endblock %}

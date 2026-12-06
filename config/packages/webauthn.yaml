@@ -1,0 +1,20 @@
+webauthn:
+    allowed_origins:
+        - '%env(WEBAUTHN_ALLOWED_ORIGIN)%'
+    allow_subdomains: true
+    credential_repository: Syntaxys\Dyddit\StandardEdition\Repository\WebauthnCredentialRepository
+    user_repository: Syntaxys\Dyddit\StandardEdition\Repository\WebauthnUserRepository
+
+    creation_profiles:
+        default:
+            rp:
+                name: '%env(APP_NAME)%'
+                id: '%env(WEBAUTHN_RP_ID)%'
+            authenticator_selection_criteria:
+                resident_key: 'required'
+                user_verification: 'preferred'
+
+    request_profiles:
+        default:
+            rp_id: '%env(WEBAUTHN_RP_ID)%'
+            user_verification: 'preferred'

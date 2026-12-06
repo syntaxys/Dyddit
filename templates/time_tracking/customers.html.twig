@@ -1,0 +1,290 @@
+{% extends 'app_layout.html.twig' %}
+
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ dyddit_labels.level1_plural }}{% endblock %}
+
+{% block content %}
+    <h1>{{ dyddit_labels.level1_plural }}</h1>
+    <p class="hint">{{ 'tt.customers.description'|trans({'%label_plural%': dyddit_labels.level1_plural}) }}</p>
+
+    <div class="card card--spaced">
+        <h2 class="section-title section-title--flush">
+            {{ 'tt.customers.create_title'|trans({'%label%': dyddit_labels.level1_singular}) }}
+        </h2>
+
+        <form method="post">
+            <input type="hidden" name="_token" value="{{ csrf_token('tt_customers') }}">
+            <input type="hidden" name="_action" value="create">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="cust_name">{{ 'tt.customers.name_label'|trans({'%label%': dyddit_labels.level1_singular}) }}</label>
+                    <input type="text" id="cust_name" name="name" required maxlength="150">
+                </div>
+
+                <div class="form-group">
+                    <label for="cust_number">{{ 'tt.customers.number_label'|trans }}</label>
+                    <input type="text" id="cust_number" name="customer_number" maxlength="60">
+                </div>
+
+                <div class="form-group">
+                    <label for="cust_rate">{{ 'tt.customers.hourly_rate_label'|trans }}</label>
+                    <input
+                        type="text"
+                        id="cust_rate"
+                        name="hourly_rate"
+                        inputmode="decimal"
+                        placeholder="{{ base_settings.hourly_rate_raw ? 'tt.inherited_placeholder'|trans({'%value%': base_settings.hourly_rate_raw}) : '' }}"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cust_currency">{{ 'tt.customers.currency_label'|trans }}</label>
+                    <input
+                        type="text"
+                        id="cust_currency"
+                        name="currency"
+                        maxlength="5"
+                        placeholder="{{ 'tt.inherited_placeholder'|trans({'%value%': base_settings.currency}) }}"
+                    >
+                </div>
+            </div>
+
+            <button type="submit" class="btn">
+                {{ 'tt.customers.create_button'|trans({'%label%': dyddit_labels.level1_singular}) }}
+            </button>
+        </form>
+    </div>
+    <div class="card">
+        <h2 class="section-title section-title--flush">
+            {{ 'tt.customers.list_title'|trans({'%label_plural%': dyddit_labels.level1_plural}) }}
+        </h2>
+        {% if customers is empty %}
+            <p class="hint hint--flush">{{ 'tt.customers.empty'|trans({'%label_plural%': dyddit_labels.level1_plural}) }}</p>
+        {% else %}
+            <div class="entity-list">
+                {% for c in customers %}
+                    {% set access = access_map[c.id] %}
+                    {% set can_write = (access == 'owner' or access == 'write') %}
+                    {% set eff = effective_rates[c.id] %}
+
+                    <div class="entity-item {{ c.isArchived ? 'entity-item--muted' : '' }}">
+                        <div class="entity-item__header">
+                            <div class="entity-item__main">
+                                <div class="entity-item__title-row">
+                                    <strong>{{ c.name }}</strong>
+                                    {% if c.customerNumber %}
+                                        <span class="entity-item__code">#{{ c.customerNumber }}</span>
+                                    {% endif %}
+                                    {% if c.isArchived %}
+                                        <span class="badge badge--danger">{{ 'tt.status_archived'|trans }}</span>
+                                    {% endif %}
+                                    {% if access != 'owner' %}
+                                        <span class="badge badge--info">
+                                            {{ access == 'write' ? 'tt.share.badge_write'|trans : 'tt.share.badge_read'|trans }} ({{ c.owner.displayName }})
+                                        </span>
+                                    {% endif %}
+                                </div>
+                                <div class="entity-item__meta">
+                                    {% if eff.rate is not null %}
+                                        {{ eff.rate|number_format(2, ',', '.') }} {{ eff.currency }}/h
+                                        {% if eff.inherited %}({{ 'tt.inherited_label'|trans }}){% endif %}
+                                    {% else %}
+                                        {{ 'tt.no_rate_set'|trans }} ({{ eff.currency }})
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            {% if can_write %}
+                                <div class="entity-item__actions">
+                                    <a href="{{ path('app_tt_customers', {edit: edit_id == c.id ? 0 : c.id}) }}" class="btn btn--secondary btn--xs">
+                                        {{ edit_id == c.id ? 'tt.cancel_btn'|trans : 'tt.edit_btn'|trans }}
+                                    </a>
+
+                                    <form method="post" class="inline-form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('tt_customers') }}">
+                                        <input type="hidden" name="_action" value="toggle_archive">
+                                        <input type="hidden" name="customer_id" value="{{ c.id }}">
+                                        <button type="submit" class="btn btn--secondary btn--xs">
+                                            {{ c.isArchived ? 'tt.unarchive_btn'|trans : 'tt.archive_btn'|trans }}
+                                        </button>
+										<button
+											type="button"
+											class="btn btn--secondary btn--xs"
+											data-open-modal="modal-customer-export"
+											data-form-action="{{ path('app_tt_customer_report', {id: c.id}) }}"
+											data-preset-title="{{ c.name }}"
+										>
+											{{ 'tt.entries.export_btn'|trans }}
+										</button>
+										<button
+											type="button"
+											class="btn btn--secondary btn--xs"
+											data-open-modal="modal-customer-report"
+											data-form-action="{{ path('app_tt_customer_report', {id: c.id}) }}"
+											data-preset-title="{{ c.name }}"
+										>
+											{{ 'tt.entries.report_btn'|trans }}
+										</button>
+                                    </form>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        {% if can_write and edit_id == c.id %}
+                            <form method="post" class="entity-item__edit-form">
+                                <input type="hidden" name="_token" value="{{ csrf_token('tt_customers') }}">
+                                <input type="hidden" name="_action" value="update">
+                                <input type="hidden" name="customer_id" value="{{ c.id }}">
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>{{ 'tt.customers.name_label'|trans({'%label%': dyddit_labels.level1_singular}) }}</label>
+                                        <input type="text" name="name" value="{{ c.name }}" required maxlength="150">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ 'tt.customers.number_label'|trans }}</label>
+                                        <input type="text" name="customer_number" value="{{ c.customerNumber }}" maxlength="60">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ 'tt.customers.hourly_rate_label'|trans }}</label>
+                                        <input type="text" name="hourly_rate" inputmode="decimal" value="{{ c.hourlyRateRaw }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>{{ 'tt.customers.currency_label'|trans }}</label>
+                                        <input type="text" name="currency" value="{{ c.currency }}" maxlength="5">
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn--small">{{ 'tt.save_changes_btn'|trans }}</button>
+                            </form>
+                        {% endif %}
+
+                        {% if access == 'owner' and (other_admins is not empty or c.shares is not empty) %}
+                            <div class="share-box">
+                                <strong>{{ 'tt.share.section_title'|trans }}:</strong>
+                                {% for share in c.shares %}
+                                    <span class="share-chip">
+                                        {{ share.sharedWith.displayName }} ({{ share.isWritable ? 'tt.share.perm_write'|trans : 'tt.share.perm_read'|trans }})
+                                        <form method="post" class="inline-form">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('tt_customers') }}">
+                                            <input type="hidden" name="_action" value="remove_share">
+                                            <input type="hidden" name="customer_id" value="{{ c.id }}">
+                                            <input type="hidden" name="share_id" value="{{ share.id }}">
+                                            <button type="submit" class="share-chip__remove" title="{{ 'tt.share.remove_btn'|trans }}">×</button>
+                                        </form>
+                                    </span>
+                                {% endfor %}
+
+                                {% if other_admins is not empty %}
+                                    <form method="post" class="share-form">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('tt_customers') }}">
+                                        <input type="hidden" name="_action" value="add_share">
+                                        <input type="hidden" name="customer_id" value="{{ c.id }}">
+
+                                        <select name="shared_with_id" class="select--compact">
+                                            {% for oa in other_admins %}
+                                                <option value="{{ oa.id }}">{{ oa.displayName }} ({{ oa.email }})</option>
+                                            {% endfor %}
+                                        </select>
+
+                                        <select name="permission" class="select--compact">
+                                            <option value="read">{{ 'tt.share.perm_read'|trans }}</option>
+                                            <option value="write">{{ 'tt.share.perm_write'|trans }}</option>
+                                        </select>
+
+                                        <button type="submit" class="btn btn--secondary btn--xs">
+                                            {{ 'tt.share.add_btn'|trans }}
+                                        </button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+    <dialog id="modal-customer-export" class="dyddit-modal">
+        <div class="dyddit-modal__inner">
+            <div class="dyddit-modal__header">
+                <div>
+                    <h2 class="dyddit-modal__title">{{ 'tt.report.export_modal_title'|trans }}</h2>
+                    <p class="modal-subtitle" data-modal-subtitle hidden></p>
+                </div>
+                <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+            </div>
+
+            <form method="get" action="" class="dyddit-modal__body">
+                <div class="form-group">
+                    <label for="cust_export_format">{{ 'tt.report.format_label'|trans }}</label>
+                    <select id="cust_export_format" name="format">
+                        <option value="xlsx">{{ 'tt.report.format_xlsx'|trans }}</option>
+                        <option value="ods">{{ 'tt.report.format_ods'|trans }}</option>
+                    </select>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cust_export_from">{{ 'tt.report.from_label'|trans }}</label>
+                        <input type="date" id="cust_export_from" name="from">
+                    </div>
+                    <div class="form-group">
+                        <label for="cust_export_to">{{ 'tt.report.to_label'|trans }}</label>
+                        <input type="date" id="cust_export_to" name="to">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="only_open" value="1">
+                        <span>{{ 'tt.report.only_unbilled_label'|trans }}</span>
+                    </label>
+                </div>
+
+                <div class="dyddit-modal__footer">
+                    <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
+                    <button type="submit" class="btn btn--small">{{ 'tt.report.download_btn'|trans }}</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="modal-customer-report" class="dyddit-modal">
+        <div class="dyddit-modal__inner">
+            <div class="dyddit-modal__header">
+                <div>
+                    <h2 class="dyddit-modal__title">{{ 'tt.report.pdf_modal_title'|trans }}</h2>
+                    <p class="modal-subtitle" data-modal-subtitle hidden></p>
+                </div>
+                <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+            </div>
+
+            <form method="get" action="" class="dyddit-modal__body">
+                <input type="hidden" name="format" value="pdf">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cust_report_from">{{ 'tt.report.from_label'|trans }}</label>
+                        <input type="date" id="cust_report_from" name="from">
+                    </div>
+                    <div class="form-group">
+                        <label for="cust_report_to">{{ 'tt.report.to_label'|trans }}</label>
+                        <input type="date" id="cust_report_to" name="to">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="only_open" value="1">
+                        <span>{{ 'tt.report.only_unbilled_label'|trans }}</span>
+                    </label>
+                </div>
+
+                <div class="dyddit-modal__footer">
+                    <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
+                    <button type="submit" class="btn btn--small">{{ 'tt.report.create_pdf_btn'|trans }}</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+{% endblock %}

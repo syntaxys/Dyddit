@@ -1,0 +1,58 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_USER
+        ROLE_SUPER_ADMIN: [ROLE_USER, ROLE_ALLOWED_TO_SWITCH]
+
+    providers:
+        app_user_provider:
+            entity:
+                class: Syntaxys\Dyddit\StandardEdition\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        main:
+            lazy: true
+            provider: app_user_provider
+            user_checker: Syntaxys\Dyddit\StandardEdition\Security\UserChecker
+            entry_point: Syntaxys\Dyddit\StandardEdition\Security\LoginEntryPoint
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                username_parameter: email
+                password_parameter: password
+                default_target_path: app_dashboard
+                enable_csrf: true
+            webauthn:
+                registration:
+                    enabled: true
+                    routes:
+                        options_path: '/webauthn/register/options'
+                        result_path: '/webauthn/register'
+                authentication:
+                    enabled: true
+                    routes:
+                        options_path: '/webauthn/login/options'
+                        result_path: '/webauthn/login'
+            logout:
+                path: app_logout
+                target: app_login
+
+    access_control:
+        - { path: ^/setup, roles: PUBLIC_ACCESS }
+        - { path: ^/recovery, roles: PUBLIC_ACCESS }
+        - { path: ^/invite, roles: PUBLIC_ACCESS }
+        - { path: ^/verify-email, roles: PUBLIC_ACCESS }
+        - { path: ^/reset-password, roles: PUBLIC_ACCESS }
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/docs, roles: PUBLIC_ACCESS }
+        - { path: ^/webauthn, roles: PUBLIC_ACCESS }
+        - { path: ^/admin/users, roles: [ROLE_SUPER_ADMIN, ROLE_ADMIN] }
+        - { path: ^/admin, roles: ROLE_SUPER_ADMIN }
+        - { path: ^/, roles: ROLE_USER }

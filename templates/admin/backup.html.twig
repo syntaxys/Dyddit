@@ -1,0 +1,107 @@
+{% extends 'app_layout.html.twig' %}
+
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'backup.title'|trans }}{% endblock %}
+
+{% block content %}
+    <h1>{{ 'backup.title'|trans }}</h1>
+    <p class="hint">{{ 'backup.description'|trans }}</p>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 class="section-title" style="margin-top: 0;">{{ 'backup.manual_title'|trans }}</h2>
+        <p>
+            <strong>{{ 'backup.db_size_label'|trans }}:</strong>
+            {{ (db_size_bytes / 1024)|number_format(1, ',', '.') }} KB
+        </p>
+
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+            <form method="post" action="{{ path('app_admin_backup_download') }}" style="margin: 0;">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin_backup_download') }}">
+                <button type="submit" class="btn">{{ 'backup.download_button'|trans }}</button>
+            </form>
+
+            {% if mailer_configured %}
+                <form method="post" action="{{ path('app_admin_backup_send_email') }}" style="margin: 0;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('admin_backup_send_email') }}">
+                    <button type="submit" class="btn btn--secondary">
+                        {{ 'backup.send_email_button'|trans({'%email%': app.user.email}) }}
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+
+        {% if not mailer_configured %}
+            <p class="hint" style="margin-top: 0.75rem; margin-bottom: 0;">
+                {{ 'backup.email.smtp_not_configured_hint'|trans }}
+            </p>
+        {% endif %}
+    </div>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+        <h2 class="section-title" style="margin-top: 0;">{{ 'backup.auto.title'|trans }}</h2>
+        <p class="hint">{{ 'backup.auto.description'|trans }}</p>
+
+        <form method="post" action="{{ path('app_admin_backup_auto_settings') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin_backup_auto_settings') }}">
+
+            <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="auto_enabled" value="1" {{ auto_config.enabled ? 'checked' : '' }} {{ not mailer_configured ? 'disabled' : '' }}>
+                    <span>{{ 'backup.auto.enabled_label'|trans }}</span>
+                </label>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="auto_interval">{{ 'backup.auto.interval_label'|trans }}</label>
+                    <select id="auto_interval" name="auto_interval" {{ not mailer_configured ? 'disabled' : '' }}>
+                        <option value="daily" {{ auto_config.interval == 'daily' ? 'selected' : '' }}>
+                            {{ 'backup.auto.interval_daily'|trans }}
+                        </option>
+                        <option value="weekly" {{ auto_config.interval == 'weekly' ? 'selected' : '' }}>
+                            {{ 'backup.auto.interval_weekly'|trans }}
+                        </option>
+                        <option value="monthly" {{ auto_config.interval == 'monthly' ? 'selected' : '' }}>
+                            {{ 'backup.auto.interval_monthly'|trans }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="auto_recipient">{{ 'backup.auto.recipient_label'|trans }}</label>
+                    <input
+                        type="email"
+                        id="auto_recipient"
+                        name="auto_recipient"
+                        value="{{ auto_config.recipient ?: default_recipient }}"
+                        required
+                        {{ not mailer_configured ? 'disabled' : '' }}
+                    >
+                </div>
+            </div>
+
+            <p class="hint" style="margin-top: 0;">
+                <strong>{{ 'backup.auto.last_sent_label'|trans }}:</strong>
+                {% if auto_config.lastSentAt %}
+                    {{ auto_config.lastSentAt|date('d.m.Y H:i') }}
+                {% else %}
+                    {{ 'backup.auto.last_sent_never'|trans }}
+                {% endif %}
+            </p>
+
+            <button type="submit" class="btn" {{ not mailer_configured ? 'disabled' : '' }}>
+                {{ 'backup.auto.save_button'|trans }}
+            </button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title" style="margin-top: 0;">{{ 'backup.restore_title'|trans }}</h2>
+        <p>{{ 'backup.restore_intro'|trans }}</p>
+        <ol>
+            <li>{{ 'backup.restore_step_1'|trans }}</li>
+            <li>{{ 'backup.restore_step_2'|trans }}</li>
+            <li>{{ 'backup.restore_step_3'|trans }}</li>
+            <li>{{ 'backup.restore_step_4'|trans }}</li>
+        </ol>
+    </div>
+{% endblock %}

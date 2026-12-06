@@ -1,0 +1,129 @@
+{% extends 'app_layout.html.twig' %}
+
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'nav.time_tracking'|trans }}{% endblock %}
+
+{% block content %}
+    <div class="card-header-row">
+        <div>
+            <h1>{{ 'tt.dashboard.title'|trans }}</h1>
+            <p class="hint hint--flush">
+                {{ is_admin_view ? 'tt.dashboard.admin_description'|trans : 'tt.dashboard.member_description'|trans }}
+            </p>
+        </div>
+
+        {% if open_tasks is not empty %}
+            <button type="button" class="btn btn--small" data-open-modal="modal-dashboard-entry">
+                {{ 'tt.entries.add_plus_btn'|trans }}
+            </button>
+        {% endif %}
+    </div>
+
+    {% if project_groups is empty %}
+        <div class="card">
+            <p class="hint hint--flush">
+                {{ is_admin_view ? 'tt.dashboard.admin_empty'|trans : 'tt.dashboard.member_empty'|trans }}
+            </p>
+        </div>
+    {% else %}
+        {% for group in project_groups %}
+            {% set proj = group.project %}
+            <div class="card card--spaced">
+                <div class="card-header-row">
+                    <div>
+                        <h2 class="section-title section-title--flush">
+                            {{ proj.customer.name }} › {{ proj.name }}
+                        </h2>
+                    </div>
+
+                    <a href="{{ is_admin_view ? path('app_tt_tasks', {project: proj.id}) : path('app_tt_tasks') }}" class="btn btn--secondary btn--xs">
+                        {{ 'tt.dashboard.view_project_btn'|trans({'%level3%': dyddit_labels.level3_plural}) }}
+                    </a>
+                </div>
+
+                <div class="entry-sublist">
+                    {% for entry in group.entries %}
+                        <div class="entry-row">
+                            <div class="entry-row__info">
+                                <strong>{{ entry.workDate|date(date_formats[entry.id] ?? 'd.m.Y') }}</strong>
+                                {% if time_ranges[entry.id] ?? null %} · {{ time_ranges[entry.id] }}{% endif %}
+                                · {{ formatted_durations[entry.id] }}
+                                · <span class="badge badge--info">{{ entry.task.name }}</span>
+                                {% if is_admin_view %}
+                                    · {{ entry.user.displayName }}
+                                    {% if entry.appliedHourlyRate is not null and entry.billable %}
+                                        · {{ entry.calculatedAmount|number_format(2, ',', '.') }} {{ entry.appliedCurrency }}
+                                    {% endif %}
+                                {% endif %}
+                                <div class="entity-item__meta">{{ entry.description }}</div>
+                            </div>
+
+                            <div class="entity-item__actions">
+                                <a href="{{ path('app_tt_task_entries', {id: entry.task.id}) }}" class="btn btn--secondary btn--xs">
+                                    {{ 'tt.dashboard.open_task_btn'|trans }}
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if open_tasks is not empty %}
+        <div class="toolbar-row toolbar-row--bottom">
+            <button type="button" class="btn btn--small" data-open-modal="modal-dashboard-entry">
+                {{ 'tt.entries.add_plus_btn'|trans }}
+            </button>
+        </div>
+
+        <dialog id="modal-dashboard-entry" class="dyddit-modal">
+            <div class="dyddit-modal__inner">
+                <div class="dyddit-modal__header">
+                    <h2 class="dyddit-modal__title">{{ 'tt.entries.modal_title'|trans }}</h2>
+                    <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+                </div>
+
+                <form method="post" action="{{ path('app_tt_dashboard') }}" class="dyddit-modal__body">
+                    <input type="hidden" name="_token" value="{{ csrf_token('tt_dashboard_entry') }}">
+
+                    {% if is_admin_view %}
+                        <div class="form-group">
+                            <label for="dash_project_select">{{ dyddit_labels.level2_singular }}</label>
+                            <select id="dash_project_select" data-project-select>
+                                {% for sp in selectable_projects %}
+                                    <option value="{{ sp.id }}">{{ sp.customer.name }} › {{ sp.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="dash_task_select">{{ dyddit_labels.level3_singular }}</label>
+                        <select id="dash_task_select" name="task_id" data-task-select required>
+                            {% for ot in open_tasks %}
+                                <option
+                                    value="{{ ot.id }}"
+                                    data-project-id="{{ ot.project.id }}"
+                                    data-rounding="{{ task_rounding_map[ot.id] ?? 1 }}"
+                                >
+                                    {% if is_admin_view %}
+                                        {{ ot.name }}
+                                    {% else %}
+                                        {{ ot.project.customer.name }} › {{ ot.project.name }} › {{ ot.name }}
+                                    {% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    {% include 'time_tracking/_entry_modal_fields.html.twig' with {prefix: 'dash'} %}
+
+                    <div class="dyddit-modal__footer">
+                        <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
+                        <button type="submit" class="btn btn--small">{{ 'tt.entries.save_btn'|trans }}</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+    {% endif %}
+{% endblock %}
