@@ -71,7 +71,7 @@ class TaskEntriesController extends AbstractController
 
             if ($action === 'add_entry') {
                 if (!$canWrite || !$task->isOpen()) {
-                    $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
                 }
 
@@ -87,11 +87,11 @@ class TaskEntriesController extends AbstractController
                 $description = trim((string) $request->request->get('description', ''));
 
                 if ($minutes === null) {
-                    $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
                 }
                 if (!$workDate instanceof \DateTimeImmutable || $description === '') {
-                    $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
                 }
 
@@ -102,7 +102,7 @@ class TaskEntriesController extends AbstractController
                 $entry->setAppliedCurrency($conditions['currency']);
 
                 $timeEntryRepository->save($entry);
-                $this->addFlash('success', $translator->trans('tt.entries.created', array(), null, $locale));
+                $this->addFlash('success', $translator->trans('tt.entries.created', array(), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
             }
             if ($action === 'move_entry') {
@@ -120,7 +120,7 @@ class TaskEntriesController extends AbstractController
                     throw $this->createAccessDeniedException('Move denied.');
                 }
                 if (!$targetTask->isOpen()) {
-                    $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
                 }
 
@@ -130,7 +130,7 @@ class TaskEntriesController extends AbstractController
                 $entry->setAppliedCurrency($newCond['currency']);
 
                 $timeEntryRepository->save($entry);
-                $this->addFlash('success', $translator->trans('tt.entries.moved', array(), null, $locale));
+                $this->addFlash('success', $translator->trans('tt.entries.moved', array(), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
             }
 
@@ -139,7 +139,7 @@ class TaskEntriesController extends AbstractController
                 if ($entry instanceof TimeEntry && $entry->getTask()->getId() === $task->getId()) {
                     $entry->setCustomerBilledAt($entry->isCustomerBilled() ? null : new \DateTimeImmutable());
                     $timeEntryRepository->save($entry);
-                    $this->addFlash('success', $translator->trans('tt.entries.billed_updated', array(), null, $locale));
+                    $this->addFlash('success', $translator->trans('tt.entries.billed_updated', array(), 'timetracking', $locale));
                 }
                 return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
             }
@@ -149,7 +149,7 @@ class TaskEntriesController extends AbstractController
                 if ($entry instanceof TimeEntry && $entry->getTask()->getId() === $task->getId() && $entry->getUser()->getId() === $user->getId()) {
                     $entry->setMemberPaidAt($entry->isMemberPaid() ? null : new \DateTimeImmutable());
                     $timeEntryRepository->save($entry);
-                    $this->addFlash('success', $translator->trans('tt.entries.paid_updated', array(), null, $locale));
+                    $this->addFlash('success', $translator->trans('tt.entries.paid_updated', array(), 'timetracking', $locale));
                 }
                 return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
             }
@@ -180,11 +180,11 @@ class TaskEntriesController extends AbstractController
                 $description = trim((string) $request->request->get('description', ''));
 
                 if ($minutes === null) {
-                    $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
                 }
                 if (!$workDate instanceof \DateTimeImmutable || $description === '') {
-                    $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
                 }
 
@@ -197,7 +197,7 @@ class TaskEntriesController extends AbstractController
                 }
 
                 $timeEntryRepository->save($entry);
-                $this->addFlash('success', $translator->trans('tt.entries.updated', array(), null, $locale));
+                $this->addFlash('success', $translator->trans('tt.entries.updated', array(), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
             }
 
@@ -216,7 +216,7 @@ class TaskEntriesController extends AbstractController
                 }
 
                 $timeEntryRepository->remove($entry);
-                $this->addFlash('success', $translator->trans('tt.entries.deleted', array(), null, $locale));
+                $this->addFlash('success', $translator->trans('tt.entries.deleted', array(), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_task_entries', array('id' => $task->getId()));
             }
         }

@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'docs.title'|trans }}: {{ current_title }}{% endblock %}
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'docs.title'|trans({}, 'docs') }}: {{ current_title }}{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('css/docs.css') }}">
@@ -10,11 +10,11 @@
 <div class="docs-shell">
     <header class="docs-topbar">
         <a href="{{ path('app_docs', {lang: doc_locale}) }}" class="docs-brand">
-            {{ 'app.name'|trans }}<sup><em>{{ 'app.edition'|trans }}</em></sup> · {{ 'docs.title'|trans }}
+            {{ 'app.name'|trans }}<sup><em>{{ 'app.edition'|trans }}</em></sup> · {{ 'docs.title'|trans({}, 'docs') }}
         </a>
 
         <div class="docs-topbar__actions">
-            <div class="docs-lang-switch" aria-label="{{ 'docs.language_switch'|trans }}">
+            <div class="docs-lang-switch" aria-label="{{ 'docs.language_switch'|trans({}, 'docs') }}">
                 <a href="{{ path('app_docs', {slug: current_slug, lang: 'de'}) }}"
                    class="btn {{ doc_locale == 'de' ? 'btn--xs' : 'btn--secondary btn--xs' }}">
                     DE
@@ -26,16 +26,16 @@
             </div>
 
             {% if app.user %}
-                <a href="{{ path('app_dashboard') }}" class="btn btn--secondary btn--xs">{{ 'docs.back_dashboard'|trans }}</a>
+                <a href="{{ path('app_dashboard') }}" class="btn btn--secondary btn--xs">{{ 'docs.back_dashboard'|trans({}, 'docs') }}</a>
             {% else %}
-                <a href="{{ path('app_login') }}" class="btn btn--secondary btn--xs">{{ 'docs.back_login'|trans }}</a>
+                <a href="{{ path('app_login') }}" class="btn btn--secondary btn--xs">{{ 'docs.back_login'|trans({}, 'docs') }}</a>
             {% endif %}
         </div>
     </header>
 
     <div class="docs-grid">
-        <aside class="docs-nav" aria-label="{{ 'docs.toc_aria'|trans }}">
-            <p class="docs-nav-title">{{ 'docs.manual_title'|trans }}</p>
+        <aside class="docs-nav" aria-label="{{ 'docs.toc_aria'|trans({}, 'docs') }}">
+            <p class="docs-nav-title">{{ 'docs.manual_title'|trans({}, 'docs') }}</p>
             <ul>
                 {% for slug, chapter in chapters %}
                     <li>

@@ -55,7 +55,7 @@ class SecuritySettingsController extends AbstractController
                 $credential->setLabel($label);
                 $entityManager->flush();
 
-                $this->addFlash('success', $translator->trans('settings.security.passkey_renamed', [], null, $locale));
+                $this->addFlash('success', $translator->trans('settings.security.passkey_renamed', [], 'settings', $locale));
 
                 return $this->redirectToRoute('app_settings_security');
             }
@@ -69,7 +69,7 @@ class SecuritySettingsController extends AbstractController
                 }
 
                 if (count($passkeys) <= 1 && !$user->hasPassword()) {
-                    $this->addFlash('error', $translator->trans('settings.security.cannot_delete_last_auth', [], null, $locale));
+                    $this->addFlash('error', $translator->trans('settings.security.cannot_delete_last_auth', [], 'settings', $locale));
 
                     return $this->redirectToRoute('app_settings_security');
                 }
@@ -77,21 +77,21 @@ class SecuritySettingsController extends AbstractController
                 $entityManager->remove($credential);
                 $entityManager->flush();
 
-                $this->addFlash('success', $translator->trans('settings.security.passkey_deleted', [], null, $locale));
+                $this->addFlash('success', $translator->trans('settings.security.passkey_deleted', [], 'settings', $locale));
 
                 return $this->redirectToRoute('app_settings_security');
             }
 
             if ($action === 'remove_password') {
                 if (count($passkeys) === 0) {
-                    $this->addFlash('error', $translator->trans('settings.security.cannot_remove_last_auth', [], null, $locale));
+                    $this->addFlash('error', $translator->trans('settings.security.cannot_remove_last_auth', [], 'settings', $locale));
 
                     return $this->redirectToRoute('app_settings_security');
                 }
 
                 $user->setPassword(null);
                 $userRepository->save($user);
-                $this->addFlash('success', $translator->trans('settings.security.password_removed', [], null, $locale));
+                $this->addFlash('success', $translator->trans('settings.security.password_removed', [], 'settings', $locale));
 
                 return $this->redirectToRoute('app_settings_security');
             }
@@ -100,13 +100,13 @@ class SecuritySettingsController extends AbstractController
             $confirmPassword = (string) $request->request->get('confirm_password');
 
             if (mb_strlen($newPassword) < 10) {
-                $this->addFlash('error', $translator->trans('auth.reset.password_too_short', [], null, $locale));
+                $this->addFlash('error', $translator->trans('auth.reset.password_too_short', [], 'auth', $locale));
 
                 return $this->redirectToRoute('app_settings_security');
             }
 
             if ($newPassword !== $confirmPassword) {
-                $this->addFlash('error', $translator->trans('auth.reset.password_mismatch', [], null, $locale));
+                $this->addFlash('error', $translator->trans('auth.reset.password_mismatch', [], 'auth', $locale));
 
                 return $this->redirectToRoute('app_settings_security');
             }
@@ -114,7 +114,7 @@ class SecuritySettingsController extends AbstractController
             $user->setPassword($passwordHasher->hashPassword($user, $newPassword));
             $userRepository->save($user);
 
-            $this->addFlash('success', $translator->trans('settings.security.password_saved', [], null, $locale));
+            $this->addFlash('success', $translator->trans('settings.security.password_saved', [], 'settings', $locale));
 
             return $this->redirectToRoute('app_settings_security');
         }

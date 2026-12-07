@@ -45,7 +45,7 @@ class AdminLabelsController extends AbstractController
                 'level3_plural' => (string) $request->request->get('level3_plural', ''),
             ]);
 
-            $this->addFlash('success', $translator->trans('admin.labels.saved', [], null, $locale));
+            $this->addFlash('success', $translator->trans('admin.labels.saved', [], 'admin', $locale));
 
             return $this->redirectToRoute('app_admin_labels');
         }

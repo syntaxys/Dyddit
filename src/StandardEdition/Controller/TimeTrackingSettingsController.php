@@ -32,7 +32,7 @@ class TimeTrackingSettingsController extends AbstractController
 
             $rawRate = str_replace(',', '.', trim((string) $request->request->get('hourly_rate', '')));
             if ($rawRate !== '' && (!is_numeric($rawRate) || (float) $rawRate < 0)) {
-                $this->addFlash('error', $translator->trans('tt.settings.invalid_rate', [], null, $locale));
+                $this->addFlash('error', $translator->trans('tt.settings.invalid_rate', [], 'timetracking', $locale));
 
                 return $this->redirectToRoute('app_time_tracking_settings');
             }
@@ -46,7 +46,7 @@ class TimeTrackingSettingsController extends AbstractController
                 'billable_default' => $request->request->has('billable_default'),
             ]);
 
-            $this->addFlash('success', $translator->trans('tt.settings.saved', [], null, $locale));
+            $this->addFlash('success', $translator->trans('tt.settings.saved', [], 'timetracking', $locale));
 
             return $this->redirectToRoute('app_time_tracking_settings');
         }

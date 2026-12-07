@@ -1,77 +1,77 @@
 {% extends 'app_layout.html.twig' %}
 
-{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'admin.labels.title'|trans }}{% endblock %}
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'admin.labels.title'|trans({}, 'admin') }}{% endblock %}
 
 {% block content %}
-    <h1>{{ 'admin.labels.title'|trans }}</h1>
-    <p class="hint">{{ 'admin.labels.description'|trans }}</p>
+    <h1>{{ 'admin.labels.title'|trans({}, 'admin') }}</h1>
+    <p class="hint">{{ 'admin.labels.description'|trans({}, 'admin') }}</p>
 
     <form method="post">
         <input type="hidden" name="_token" value="{{ csrf_token('admin_labels') }}">
 
         <div class="card" style="margin-bottom: 1.5rem;">
-            <h2 class="section-title" style="margin-top: 0;">{{ 'admin.labels.section_hierarchy'|trans }}</h2>
-            <p class="hint">{{ 'admin.labels.hierarchy_description'|trans }}</p>
+            <h2 class="section-title" style="margin-top: 0;">{{ 'admin.labels.section_hierarchy'|trans({}, 'admin') }}</h2>
+            <p class="hint">{{ 'admin.labels.hierarchy_description'|trans({}, 'admin') }}</p>
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="level1_singular">{{ 'admin.labels.level1_singular'|trans }}</label>
+                    <label for="level1_singular">{{ 'admin.labels.level1_singular'|trans({}, 'admin') }}</label>
                     <input type="text" id="level1_singular" name="level1_singular" value="{{ hierarchy_labels.level1_singular }}" required maxlength="60">
                 </div>
 
                 <div class="form-group">
-                    <label for="level1_plural">{{ 'admin.labels.level1_plural'|trans }}</label>
+                    <label for="level1_plural">{{ 'admin.labels.level1_plural'|trans({}, 'admin') }}</label>
                     <input type="text" id="level1_plural" name="level1_plural" value="{{ hierarchy_labels.level1_plural }}" required maxlength="60">
                 </div>
 
                 <div class="form-group">
-                    <label for="level2_singular">{{ 'admin.labels.level2_singular'|trans }}</label>
+                    <label for="level2_singular">{{ 'admin.labels.level2_singular'|trans({}, 'admin') }}</label>
                     <input type="text" id="level2_singular" name="level2_singular" value="{{ hierarchy_labels.level2_singular }}" required maxlength="60">
                 </div>
 
                 <div class="form-group">
-                    <label for="level2_plural">{{ 'admin.labels.level2_plural'|trans }}</label>
+                    <label for="level2_plural">{{ 'admin.labels.level2_plural'|trans({}, 'admin') }}</label>
                     <input type="text" id="level2_plural" name="level2_plural" value="{{ hierarchy_labels.level2_plural }}" required maxlength="60">
                 </div>
 
                 <div class="form-group">
-                    <label for="level3_singular">{{ 'admin.labels.level3_singular'|trans }}</label>
+                    <label for="level3_singular">{{ 'admin.labels.level3_singular'|trans({}, 'admin') }}</label>
                     <input type="text" id="level3_singular" name="level3_singular" value="{{ hierarchy_labels.level3_singular }}" required maxlength="60">
                 </div>
 
                 <div class="form-group">
-                    <label for="level3_plural">{{ 'admin.labels.level3_plural'|trans }}</label>
+                    <label for="level3_plural">{{ 'admin.labels.level3_plural'|trans({}, 'admin') }}</label>
                     <input type="text" id="level3_plural" name="level3_plural" value="{{ hierarchy_labels.level3_plural }}" required maxlength="60">
                 </div>
             </div>
         </div>
 
         <div class="card" style="margin-bottom: 1.5rem;">
-            <h2 class="section-title" style="margin-top: 0;">{{ 'admin.users.section_role_labels'|trans }}</h2>
-            <p class="hint">{{ 'admin.users.role_labels_description'|trans }}</p>
+            <h2 class="section-title" style="margin-top: 0;">{{ 'admin.users.section_role_labels'|trans({}, 'admin') }}</h2>
+            <p class="hint">{{ 'admin.users.role_labels_description'|trans({}, 'admin') }}</p>
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="role_0_label">{{ 'admin.users.role_id_label'|trans({'%id%': 0}) }}</label>
+                    <label for="role_0_label">{{ 'admin.users.role_id_label'|trans({'%id%': 0}, 'admin') }}</label>
                     <input type="text" id="role_0_label" name="role_0_label" value="{{ role_labels[0] }}" required maxlength="60">
                 </div>
 
                 <div class="form-group">
-                    <label for="role_1_label">{{ 'admin.users.role_id_label'|trans({'%id%': 1}) }}</label>
+                    <label for="role_1_label">{{ 'admin.users.role_id_label'|trans({'%id%': 1}, 'admin') }}</label>
                     <input type="text" id="role_1_label" name="role_1_label" value="{{ role_labels[1] }}" required maxlength="60">
                 </div>
 
                 <div class="form-group">
-                    <label for="role_2_label">{{ 'admin.users.role_id_label'|trans({'%id%': 2}) }}</label>
+                    <label for="role_2_label">{{ 'admin.users.role_id_label'|trans({'%id%': 2}, 'admin') }}</label>
                     <input type="text" id="role_2_label" name="role_2_label" value="{{ role_labels[2] }}" required maxlength="60">
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn">{{ 'admin.labels.save_button'|trans }}</button>
+        <button type="submit" class="btn">{{ 'admin.labels.save_button'|trans({}, 'admin') }}</button>
     </form>
 {% endblock %}
 
 {% block aside %}
-    <p>{{ 'admin.labels.aside_help'|trans }}</p>
+    <p>{{ 'admin.labels.aside_help'|trans({}, 'admin') }}</p>
 {% endblock %}

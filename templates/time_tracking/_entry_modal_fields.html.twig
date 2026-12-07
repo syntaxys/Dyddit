@@ -1,34 +1,34 @@
 <div class="form-grid">
     <div class="form-group">
-        <label for="{{ prefix }}_date">{{ 'tt.entries.date_label'|trans }}</label>
+        <label for="{{ prefix }}_date">{{ 'tt.entries.date_label'|trans({}, 'timetracking') }}</label>
         <input type="date" id="{{ prefix }}_date" name="work_date" value="{{ today_iso }}" required>
     </div>
 
     <div class="form-group">
-        <label for="{{ prefix }}_duration">{{ 'tt.entries.duration_label'|trans }}</label>
+        <label for="{{ prefix }}_duration">{{ 'tt.entries.duration_label'|trans({}, 'timetracking') }}</label>
         <input
             type="text"
             id="{{ prefix }}_duration"
             name="duration"
             data-time-duration
-            placeholder="{{ 'tt.entries.duration_placeholder'|trans }}"
+            placeholder="{{ 'tt.entries.duration_placeholder'|trans({}, 'timetracking') }}"
         >
-        <small class="hint" data-rounding-hint data-template="{{ 'tt.entries.rounding_hint'|trans }}" hidden></small>
+        <small class="hint" data-rounding-hint data-template="{{ 'tt.entries.rounding_hint'|trans({}, 'timetracking') }}" hidden></small>
     </div>
 
     <div class="form-group">
-        <label for="{{ prefix }}_start">{{ 'tt.entries.start_time_label'|trans }}</label>
+        <label for="{{ prefix }}_start">{{ 'tt.entries.start_time_label'|trans({}, 'timetracking') }}</label>
         <input type="time" id="{{ prefix }}_start" name="start_time" data-time-start>
     </div>
 
     <div class="form-group">
-        <label for="{{ prefix }}_end">{{ 'tt.entries.end_time_label'|trans }}</label>
+        <label for="{{ prefix }}_end">{{ 'tt.entries.end_time_label'|trans({}, 'timetracking') }}</label>
         <input type="time" id="{{ prefix }}_end" name="end_time" data-time-end>
     </div>
 </div>
 
 <div class="form-group">
-    <label for="{{ prefix }}_desc">{{ 'tt.entries.description_label'|trans }}</label>
+    <label for="{{ prefix }}_desc">{{ 'tt.entries.description_label'|trans({}, 'timetracking') }}</label>
     <input type="text" id="{{ prefix }}_desc" name="description" required>
 </div>
 
@@ -36,7 +36,7 @@
     <div class="form-group">
         <label class="checkbox-label">
             <input type="checkbox" name="billable" value="1" {{ billable_default|default(true) ? 'checked' : '' }}>
-            <span>{{ 'tt.entries.billable_label'|trans }}</span>
+            <span>{{ 'tt.entries.billable_label'|trans({}, 'timetracking') }}</span>
         </label>
     </div>
 {% endif %}

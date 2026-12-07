@@ -88,7 +88,7 @@ class SecurityController extends AbstractController
         $invitedUser = $userRepository->findOneBy(['invitationToken' => $token]);
 
         if (!$invitedUser || !$invitedUser->isActive() || !$invitedUser->isInvitationTokenValid()) {
-            $this->addFlash('error', $translator->trans('auth.invite.invalid_or_expired'));
+            $this->addFlash('error', $translator->trans('auth.invite.invalid_or_expired', [], 'auth'));
 
             return $this->redirectToRoute('app_login');
         }
@@ -116,12 +116,12 @@ class SecurityController extends AbstractController
             $confirmPassword = (string) $request->request->get('password_confirm');
 
             if (mb_strlen($newPassword) < 10) {
-                $this->addFlash('error', $translator->trans('auth.reset.password_too_short'));
+                $this->addFlash('error', $translator->trans('auth.reset.password_too_short', [], 'auth'));
                 return $this->redirectToRoute('app_invite_accept', ['token' => $token]);
             }
 
             if ($newPassword !== $confirmPassword) {
-                $this->addFlash('error', $translator->trans('auth.reset.password_mismatch'));
+                $this->addFlash('error', $translator->trans('auth.reset.password_mismatch', [], 'auth'));
                 return $this->redirectToRoute('app_invite_accept', ['token' => $token]);
             }
 
@@ -132,7 +132,7 @@ class SecurityController extends AbstractController
             $invitedUser->setIsActive(true);
             $userRepository->save($invitedUser);
 
-            $this->addFlash('success', $translator->trans('auth.invite.password_activated'));
+            $this->addFlash('success', $translator->trans('auth.invite.password_activated', [], 'auth'));
 
             return $this->redirectToRoute('app_login');
         }
@@ -198,18 +198,18 @@ class SecurityController extends AbstractController
                     try {
                         $email = $mailer->createEmail()
                             ->to($emailInput)
-                            ->subject($translator->trans('auth.reset.email_subject', [], null, $locale))
+                            ->subject($translator->trans('auth.reset.email_subject', [], 'auth', $locale))
                             ->text($translator->trans('auth.reset.email_body', [
                                 '%name%' => $user->getDisplayName(),
                                 '%url%' => $resetUrl,
-                            ], null, $locale));
+                            ], 'auth', $locale));
                         $mailer->send($email);
                     } catch (\Throwable) {
                     }
                 }
             }
 
-            $this->addFlash('success', $translator->trans('auth.reset.request_sent'));
+            $this->addFlash('success', $translator->trans('auth.reset.request_sent', [], 'auth'));
 
             return $this->redirectToRoute('app_login');
         }
@@ -242,12 +242,12 @@ class SecurityController extends AbstractController
             $confirmPassword = (string) $request->request->get('password_confirm');
 
             if (mb_strlen($newPassword) < 10) {
-                $this->addFlash('error', $translator->trans('auth.reset.password_too_short'));
+                $this->addFlash('error', $translator->trans('auth.reset.password_too_short', [], 'auth'));
                 return $this->redirectToRoute('app_reset_password_confirm', ['token' => $token]);
             }
 
             if ($newPassword !== $confirmPassword) {
-                $this->addFlash('error', $translator->trans('auth.reset.password_mismatch'));
+                $this->addFlash('error', $translator->trans('auth.reset.password_mismatch', [], 'auth'));
                 return $this->redirectToRoute('app_reset_password_confirm', ['token' => $token]);
             }
 
@@ -256,7 +256,7 @@ class SecurityController extends AbstractController
             $user->setPasswordResetExpiresAt(null);
             $userRepository->save($user);
 
-            $this->addFlash('success', $translator->trans('auth.reset.password_updated'));
+            $this->addFlash('success', $translator->trans('auth.reset.password_updated', [], 'auth'));
 
             return $this->redirectToRoute('app_login');
         }

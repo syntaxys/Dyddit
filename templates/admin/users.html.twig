@@ -1,21 +1,21 @@
 {% extends 'app_layout.html.twig' %}
 
-{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'admin.users.title'|trans }}{% endblock %}
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'admin.users.title'|trans({}, 'admin') }}{% endblock %}
 
 {% block content %}
-    <h1>{{ 'admin.users.title'|trans }}</h1>
-    <p class="hint">{{ 'admin.users.description'|trans }}</p>
+    <h1>{{ 'admin.users.title'|trans({}, 'admin') }}</h1>
+    <p class="hint">{{ 'admin.users.description'|trans({}, 'admin') }}</p>
 
     {% if is_super_admin and active_admin_count == 0 %}
         <div class="alert-error is-visible" role="alert" style="margin-bottom: 1.25rem;">
-            {{ 'admin.users.missing_content_admin_warning'|trans({'%admin_role%': role_labels[1]}) }}
+            {{ 'admin.users.missing_content_admin_warning'|trans({'%admin_role%': role_labels[1]}, 'admin') }}
         </div>
     {% endif %}
 
     <div class="card" style="margin-bottom: 1.5rem;">
-        <h2 class="section-title" style="margin-top: 0;">{{ 'admin.users.section_invite'|trans }}</h2>
+        <h2 class="section-title" style="margin-top: 0;">{{ 'admin.users.section_invite'|trans({}, 'admin') }}</h2>
         {% if not mailer_configured %}
-            <p class="hint">{{ 'admin.users.smtp_not_configured_hint'|trans }}</p>
+            <p class="hint">{{ 'admin.users.smtp_not_configured_hint'|trans({}, 'admin') }}</p>
         {% endif %}
 
         <form method="post">
@@ -24,17 +24,17 @@
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="invite_name">{{ 'admin.users.name_label'|trans }}</label>
-                    <input type="text" id="invite_name" name="name" required placeholder="{{ 'auth.setup.name_placeholder'|trans }}">
+                    <label for="invite_name">{{ 'admin.users.name_label'|trans({}, 'admin') }}</label>
+                    <input type="text" id="invite_name" name="name" required placeholder="{{ 'auth.setup.name_placeholder'|trans({}, 'auth') }}">
                 </div>
 
                 <div class="form-group">
-                    <label for="invite_email">{{ 'admin.users.email_label'|trans }}</label>
-                    <input type="email" id="invite_email" name="email" required placeholder="{{ 'auth.setup.email_placeholder'|trans }}">
+                    <label for="invite_email">{{ 'admin.users.email_label'|trans({}, 'admin') }}</label>
+                    <input type="email" id="invite_email" name="email" required placeholder="{{ 'auth.setup.email_placeholder'|trans({}, 'auth') }}">
                 </div>
 
                 <div class="form-group">
-                    <label for="invite_role">{{ 'admin.users.role_label'|trans }}</label>
+                    <label for="invite_role">{{ 'admin.users.role_label'|trans({}, 'admin') }}</label>
                     <select id="invite_role" name="role_id">
                         {% for rId in allowed_invite_roles %}
                             <option value="{{ rId }}" {{ rId == 2 ? 'selected' : '' }}>
@@ -45,12 +45,12 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn">{{ 'admin.users.invite_submit'|trans }}</button>
+            <button type="submit" class="btn">{{ 'admin.users.invite_submit'|trans({}, 'admin') }}</button>
         </form>
     </div>
 
     <div class="card" style="margin-bottom: 1.5rem;">
-        <h2 class="section-title" style="margin-top: 0;">{{ 'admin.users.section_list'|trans }}</h2>
+        <h2 class="section-title" style="margin-top: 0;">{{ 'admin.users.section_list'|trans({}, 'admin') }}</h2>
 
         <div style="display: flex; flex-direction: column; gap: 0.75rem;">
             {% for u in users %}
@@ -66,19 +66,19 @@
                             </span>
                             {% if not u.isActive %}
                                 <span style="font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #ffebe9; color: #cf222e; font-weight: 600;">
-                                    {{ 'admin.users.status_inactive'|trans }}
+                                    {{ 'admin.users.status_inactive'|trans({}, 'admin') }}
                                 </span>
                             {% elseif u.isInvitationPending %}
                                 <span style="font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #fff8c5; color: #9a6700; font-weight: 600;">
-                                    {{ 'admin.users.status_invited'|trans }}
+                                    {{ 'admin.users.status_invited'|trans({}, 'admin') }}
                                 </span>
                             {% else %}
                                 <span style="font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #dafbe1; color: #1a7f37; font-weight: 600;">
-                                    {{ 'admin.users.status_active'|trans }}
+                                    {{ 'admin.users.status_active'|trans({}, 'admin') }}
                                 </span>
                             {% endif %}
                             {% if is_self %}
-                                <span class="hint" style="font-size: 0.8rem;">({{ 'admin.users.you_badge'|trans }})</span>
+                                <span class="hint" style="font-size: 0.8rem;">({{ 'admin.users.you_badge'|trans({}, 'admin') }})</span>
                             {% endif %}
                         </div>
                         <div class="hint" style="font-size: 0.85rem; margin-top: 0.2rem;">
@@ -94,7 +94,7 @@
                                 data-url="{{ invite_links[u.id] }}"
                                 style="padding: 0.35rem 0.7rem; font-size: 0.85rem;"
                             >
-                                {{ 'admin.users.copy_invite_link'|trans }}
+                                {{ 'admin.users.copy_invite_link'|trans({}, 'admin') }}
                             </button>
                         {% endif %}
 
@@ -104,7 +104,7 @@
                                 <input type="hidden" name="_action" value="resend_invitation">
                                 <input type="hidden" name="user_id" value="{{ u.id }}">
                                 <button type="submit" class="btn btn--secondary" style="padding: 0.35rem 0.7rem; font-size: 0.85rem;">
-                                    {{ 'admin.users.resend_invite_btn'|trans }}
+                                    {{ 'admin.users.resend_invite_btn'|trans({}, 'admin') }}
                                 </button>
                             </form>
                         {% endif %}
@@ -114,13 +114,13 @@
                                 <input type="hidden" name="_token" value="{{ csrf_token('admin_users') }}">
                                 <input type="hidden" name="_action" value="change_role">
                                 <input type="hidden" name="user_id" value="{{ u.id }}">
-                                <select name="role_id" aria-label="{{ 'admin.users.role_label'|trans }}" style="padding: 0.3rem 0.5rem; font-size: 0.85rem;">
+                                <select name="role_id" aria-label="{{ 'admin.users.role_label'|trans({}, 'admin') }}" style="padding: 0.3rem 0.5rem; font-size: 0.85rem;">
                                     {% for rId, rLabel in role_labels %}
                                         <option value="{{ rId }}" {{ u.roleId == rId ? 'selected' : '' }}>{{ rLabel }}</option>
                                     {% endfor %}
                                 </select>
                                 <button type="submit" class="btn btn--secondary" style="padding: 0.35rem 0.7rem; font-size: 0.85rem;">
-                                    {{ 'admin.users.save_role_btn'|trans }}
+                                    {{ 'admin.users.save_role_btn'|trans({}, 'admin') }}
                                 </button>
                             </form>
                         {% endif %}
@@ -131,18 +131,18 @@
                                 <input type="hidden" name="_action" value="toggle_active">
                                 <input type="hidden" name="user_id" value="{{ u.id }}">
                                 <button type="submit" class="btn btn--secondary" style="padding: 0.35rem 0.7rem; font-size: 0.85rem;">
-                                    {{ u.isActive ? 'admin.users.deactivate_btn'|trans : 'admin.users.activate_btn'|trans }}
+                                    {{ u.isActive ? 'admin.users.deactivate_btn'|trans({}, 'admin') : 'admin.users.activate_btn'|trans({}, 'admin') }}
                                 </button>
                             </form>
                         {% endif %}
 
                         {% if can_manage and is_super_admin %}
-                            <form method="post" style="margin: 0;" onsubmit="return confirm('{{ 'admin.users.delete_user_confirm'|trans({'%email%': u.email})|e('js') }}');">
+                            <form method="post" style="margin: 0;" onsubmit="return confirm('{{ 'admin.users.delete_user_confirm'|trans({'%email%': u.email}, 'admin')|e('js') }}');">
                                 <input type="hidden" name="_token" value="{{ csrf_token('admin_users') }}">
                                 <input type="hidden" name="_action" value="delete_user">
                                 <input type="hidden" name="user_id" value="{{ u.id }}">
                                 <button type="submit" class="btn btn--secondary" style="padding: 0.35rem 0.7rem; font-size: 0.85rem; color: var(--danger-color, #cf222e);">
-                                    {{ 'admin.users.delete_btn'|trans }}
+                                    {{ 'admin.users.delete_btn'|trans({}, 'admin') }}
                                 </button>
                             </form>
                         {% endif %}
@@ -159,15 +159,15 @@
 	try {
 	await navigator.clipboard.writeText(url);
 	const original = btn.textContent;
-	btn.textContent = {{ 'admin.users.copied'|trans|json_encode|raw }};
+	btn.textContent = {{ 'admin.users.copied'|trans({}, 'admin')|json_encode|raw }};
 	setTimeout(() => { btn.textContent = original; }, 2000);
 	} catch (e) {
-	window.prompt({{ 'admin.users.copy_prompt'|trans|json_encode|raw }}, url);
+	window.prompt({{ 'admin.users.copy_prompt'|trans({}, 'admin')|json_encode|raw }}, url);
 	}
 	});
 	});
 	</script>
 {% endblock %}
 {% block aside %}
-	{{ 'admin.users.aside_help'|trans }}
+	{{ 'admin.users.aside_help'|trans({}, 'admin') }}
 {% endblock %}

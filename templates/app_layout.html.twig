@@ -187,7 +187,7 @@
             <span>•</span>
             <a href="https://github.com/sponsors/syntaxys" target="_blank" rel="noopener noreferrer">{{ 'footer.donate'|trans }}</a>
             <span>•</span>
-            <a href="{{ path('app_docs') }}" class="muted-link">{{ 'auth.docs_link'|trans }}</a>
+            <a href="{{ path('app_docs') }}" class="muted-link">{{ 'auth.docs_link'|trans({}, 'auth') }}</a>
         </div>
     </footer>
 <script src="{{ asset('js/modal.js') }}" defer></script>

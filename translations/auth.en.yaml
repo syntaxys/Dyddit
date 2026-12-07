@@ -1,0 +1,56 @@
+auth:
+    setup:
+        title: 'Admin Setup'
+        description: 'Welcome! Create the main administrator now. No password is stored – your device creates a secure passkey instead.'
+        name_label: 'Your Name'
+        name_placeholder: 'e.g. Jane Doe'
+        email_label: 'Email Address'
+        email_placeholder: jane@example.com
+        submit: 'Create Admin Passkey'
+    docs_link: 'Documentation & Help'
+    login:
+        title: 'Sign In'
+        description: 'Sign in using your registered passkey (Touch ID / Face ID / security key).'
+        submit: 'Sign in with Passkey'
+        or_password: 'or sign in with password'
+        password_label: Password
+        password_submit: 'Sign in with Email & Password'
+        forgot_password: 'Forgot password?'
+        back_to_login: '← Back to sign in'
+    reset:
+        title: 'Reset Password'
+        forgot_description: 'Enter your primary or backup email address and we will send you a password reset link.'
+        forgot_submit: 'Request Reset Link'
+        request_sent: 'If a matching account exists, a password reset link has been sent.'
+        new_password_description: 'Choose a new password (at least 10 characters) for %name%.'
+        new_password_label: 'New Password'
+        confirm_password_label: 'Confirm Password'
+        save_submit: 'Save New Password'
+        password_too_short: 'The password must be at least 10 characters long.'
+        password_mismatch: 'The entered passwords do not match.'
+        password_updated: 'Your password has been saved. You can now sign in.'
+        email_subject: 'Dyddit – Reset Your Password'
+        email_body: "Hello %name%,\n\nyou can set a new password for Dyddit using the following link (valid for 1 hour):\n\n%url%\n\nIf you did not request a password reset, you can safely ignore this message."
+    error:
+        options_failed: 'Server error while preparing the passkey.'
+        register_failed: 'Passkey could not be saved.'
+        register_aborted: 'Passkey creation aborted.'
+        login_options_failed: 'Could not load login options.'
+        login_failed: 'Authentication failed.'
+        login_aborted: 'Authentication aborted.'
+        account_disabled: 'This user account has been disabled.'
+    invite:
+        title: 'Accept Invitation'
+        description: 'Welcome to Dyddit! Create a passkey for %email% now to activate your account.'
+        submit: 'Create Passkey & Activate Account'
+        invalid_or_expired: 'This invitation link is invalid or has already expired.'
+        password_activated: 'Your account has been activated and your password has been saved. You can now sign in.'
+        already_logged_in: 'You are currently signed in as %email%. Would you like to sign out to accept this invitation?'
+        logout_and_accept_btn: 'Sign out & accept invitation'
+        stay_logged_in_btn: 'Stay signed in'
+        or_password_description: 'Alternatively, you can activate your account with a password:'
+        password_submit: 'Activate with password'
+    recovery:
+        title: 'Admin Recovery'
+        description: 'Account recovery for %name%. Verify or update your email address and register a new passkey.'
+        submit: 'Create New Passkey & Sign In'

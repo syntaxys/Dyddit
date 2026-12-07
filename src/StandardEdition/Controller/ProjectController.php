@@ -64,7 +64,7 @@ class ProjectController extends AbstractController
                     throw $this->createAccessDeniedException('Write access denied.');
                 }
                 if (!$task->isOpen()) {
-                    $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_projects', array('customer' => $filterCustomerId));
                 }
 
@@ -81,11 +81,11 @@ class ProjectController extends AbstractController
                 $description = trim((string) $request->request->get('description', ''));
 
                 if ($minutes === null) {
-                    $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_projects', array('customer' => $filterCustomerId));
                 }
                 if (!$workDate instanceof \DateTimeImmutable || $description === '') {
-                    $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_projects', array('customer' => $filterCustomerId));
                 }
 
@@ -96,7 +96,7 @@ class ProjectController extends AbstractController
                 $entry->setAppliedCurrency($conditions['currency']);
 
                 $timeEntryRepository->save($entry);
-                $this->addFlash('success', $translator->trans('tt.entries.created', array(), null, $locale));
+                $this->addFlash('success', $translator->trans('tt.entries.created', array(), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_projects', array('customer' => $filterCustomerId));
             }
             if ($action === 'create' || $action === 'update') {
@@ -108,20 +108,20 @@ class ProjectController extends AbstractController
 
                 $customer = $customerRepository->find((int) $request->request->get('customer_id', 0));
                 if (!$customer instanceof Customer || !$customerRepository->canWrite($customer, $admin)) {
-                    $this->addFlash('error', $translator->trans('tt.projects.invalid_customer', array('%label%' => $level1Singular), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.projects.invalid_customer', array('%label%' => $level1Singular), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_projects', array('customer' => $filterCustomerId));
                 }
 
                 $name = trim((string) $request->request->get('name', ''));
                 if ($name === '') {
-                    $this->addFlash('error', $translator->trans('tt.projects.name_required', array('%label%' => $level2Singular), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.projects.name_required', array('%label%' => $level2Singular), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_projects', array('customer' => $filterCustomerId));
                 }
 
                 $rate = $this->parseOptionalDecimal((string) $request->request->get('hourly_rate', ''));
                 $budgetValue = $this->parseOptionalDecimal((string) $request->request->get('budget_value', ''));
                 if ($rate === false || $budgetValue === false) {
-                    $this->addFlash('error', $translator->trans('tt.settings.invalid_rate', array(), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.settings.invalid_rate', array(), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_projects', array('customer' => $filterCustomerId));
                 }
 
@@ -140,7 +140,7 @@ class ProjectController extends AbstractController
                 $project->setCurrency((string) $request->request->get('currency', ''));
 
                 $projectRepository->save($project);
-                $this->addFlash('success', $translator->trans($isUpdate ? 'tt.projects.updated' : 'tt.projects.created', array('%label%' => $level2Singular), null, $locale));
+                $this->addFlash('success', $translator->trans($isUpdate ? 'tt.projects.updated' : 'tt.projects.created', array('%label%' => $level2Singular), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_projects', array('customer' => $filterCustomerId));
             }
         }

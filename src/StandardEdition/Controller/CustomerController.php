@@ -46,7 +46,7 @@ class CustomerController extends AbstractController
             if ($action === 'create') {
                 $name = trim((string) $request->request->get('name', ''));
                 if ($name === '') {
-                    $this->addFlash('error', $translator->trans('tt.customers.name_required', ['%label%' => $level1Singular], null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.customers.name_required', ['%label%' => $level1Singular], 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_customers');
                 }
 
@@ -62,7 +62,7 @@ class CustomerController extends AbstractController
                 $customer->setCurrency((string) $request->request->get('currency', ''));
 
                 $customerRepository->save($customer);
-                $this->addFlash('success', $translator->trans('tt.customers.created', ['%label%' => $level1Singular], null, $locale));
+                $this->addFlash('success', $translator->trans('tt.customers.created', ['%label%' => $level1Singular], 'timetracking', $locale));
 
                 return $this->redirectToRoute('app_tt_customers');
             }
@@ -75,7 +75,7 @@ class CustomerController extends AbstractController
 
                 $name = trim((string) $request->request->get('name', ''));
                 if ($name === '') {
-                    $this->addFlash('error', $translator->trans('tt.customers.name_required', ['%label%' => $level1Singular], null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.customers.name_required', ['%label%' => $level1Singular], 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_customers');
                 }
 
@@ -90,7 +90,7 @@ class CustomerController extends AbstractController
                 $customer->setCurrency((string) $request->request->get('currency', ''));
 
                 $customerRepository->save($customer);
-                $this->addFlash('success', $translator->trans('tt.customers.updated', ['%label%' => $level1Singular], null, $locale));
+                $this->addFlash('success', $translator->trans('tt.customers.updated', ['%label%' => $level1Singular], 'timetracking', $locale));
 
                 return $this->redirectToRoute('app_tt_customers');
             }
@@ -106,7 +106,7 @@ class CustomerController extends AbstractController
                 $this->addFlash('success', $translator->trans(
                     $customer->isArchived() ? 'tt.customers.archived' : 'tt.customers.unarchived',
                     ['%label%' => $level1Singular],
-                    null,
+                    timetracking,
                     $locale
                 ));
 
@@ -124,7 +124,7 @@ class CustomerController extends AbstractController
                 $targetAdmin = $userRepository->find($targetAdminId);
 
                 if (!$targetAdmin instanceof User || !$targetAdmin->isAdmin() || !$targetAdmin->isActive() || $targetAdmin->getId() === $admin->getId()) {
-                    $this->addFlash('error', $translator->trans('tt.customers.invalid_share_target', [], null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.customers.invalid_share_target', [], 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_customers');
                 }
 
@@ -147,7 +147,7 @@ class CustomerController extends AbstractController
                 }
 
                 $customerRepository->save($customer);
-                $this->addFlash('success', $translator->trans('tt.customers.share_saved', [], null, $locale));
+                $this->addFlash('success', $translator->trans('tt.customers.share_saved', [], 'timetracking', $locale));
 
                 return $this->redirectToRoute('app_tt_customers');
             }
@@ -168,7 +168,7 @@ class CustomerController extends AbstractController
                 }
 
                 $entityManager->flush();
-                $this->addFlash('success', $translator->trans('tt.customers.share_removed', [], null, $locale));
+                $this->addFlash('success', $translator->trans('tt.customers.share_removed', [], 'timetracking', $locale));
 
                 return $this->redirectToRoute('app_tt_customers');
             }
@@ -224,7 +224,7 @@ class CustomerController extends AbstractController
 			return null;
 		}
 		if (!is_numeric($normalized) || (float) $normalized < 0) {
-			$this->addFlash('error', $translator->trans('tt.settings.invalid_rate', [], null, $locale));
+			$this->addFlash('error', $translator->trans('tt.settings.invalid_rate', [], 'timetracking', $locale));
 			return false;
 		}
 		return round((float) $normalized, 2);

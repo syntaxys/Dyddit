@@ -1,29 +1,29 @@
 {% extends 'app_layout.html.twig' %}
 
-{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'tt.settings.title'|trans }}{% endblock %}
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'tt.settings.title'|trans({}, 'timetracking') }}{% endblock %}
 
 {% block content %}
-    <h1>{{ 'tt.settings.title'|trans }}</h1>
+    <h1>{{ 'tt.settings.title'|trans({}, 'timetracking') }}</h1>
     <p class="hint">{{ 'tt.settings.description'|trans({
         '%level1%': dyddit_labels.level1_plural,
         '%level2%': dyddit_labels.level2_plural,
         '%level3%': dyddit_labels.level3_plural
-    }) }}</p>
+    }, 'timetracking') }}</p>
 
     <form method="post">
         <input type="hidden" name="_token" value="{{ csrf_token('time_tracking_settings') }}">
 
         <div class="card" style="margin-bottom: 1.5rem;">
-            <h2 class="section-title" style="margin-top: 0;">{{ 'tt.settings.section_billing'|trans }}</h2>
+            <h2 class="section-title" style="margin-top: 0;">{{ 'tt.settings.section_billing'|trans({}, 'timetracking') }}</h2>
             <p class="hint">{{ 'tt.settings.billing_description'|trans({
                 '%level1%': dyddit_labels.level1_singular,
                 '%level2%': dyddit_labels.level2_singular,
                 '%level3%': dyddit_labels.level3_singular
-            }) }}</p>
+            }, 'timetracking') }}</p>
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="hourly_rate">{{ 'tt.settings.hourly_rate'|trans }}</label>
+                    <label for="hourly_rate">{{ 'tt.settings.hourly_rate'|trans({}, 'timetracking') }}</label>
                     <input
                         type="text"
                         id="hourly_rate"
@@ -35,7 +35,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="currency">{{ 'tt.settings.currency'|trans }}</label>
+                    <label for="currency">{{ 'tt.settings.currency'|trans({}, 'timetracking') }}</label>
                     <input
                         type="text"
                         id="currency"
@@ -51,17 +51,17 @@
             <div class="form-group" style="margin-bottom: 0;">
                 <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
                     <input type="checkbox" name="billable_default" value="1" {{ settings.billable_default ? 'checked' : '' }}>
-                    <span>{{ 'tt.settings.billable_default'|trans }}</span>
+                    <span>{{ 'tt.settings.billable_default'|trans({}, 'timetracking') }}</span>
                 </label>
             </div>
         </div>
 
         <div class="card" style="margin-bottom: 1.5rem;">
-            <h2 class="section-title" style="margin-top: 0;">{{ 'tt.settings.section_formatting'|trans }}</h2>
+            <h2 class="section-title" style="margin-top: 0;">{{ 'tt.settings.section_formatting'|trans({}, 'timetracking') }}</h2>
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="date_format">{{ 'tt.settings.date_format'|trans }}</label>
+                    <label for="date_format">{{ 'tt.settings.date_format'|trans({}, 'timetracking') }}</label>
                     <select id="date_format" name="date_format">
                         <option value="d.m.Y" {{ settings.date_format == 'd.m.Y' ? 'selected' : '' }}>TT.MM.JJJJ (05.12.2026)</option>
                         <option value="Y-m-d" {{ settings.date_format == 'Y-m-d' ? 'selected' : '' }}>JJJJ-MM-TT (2026-12-05)</option>
@@ -70,31 +70,31 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="duration_format">{{ 'tt.settings.duration_format'|trans }}</label>
+                    <label for="duration_format">{{ 'tt.settings.duration_format'|trans({}, 'timetracking') }}</label>
                     <select id="duration_format" name="duration_format">
                         <option value="decimal" {{ settings.duration_format == 'decimal' ? 'selected' : '' }}>
-                            {{ 'tt.settings.duration_decimal'|trans }}
+                            {{ 'tt.settings.duration_decimal'|trans({}, 'timetracking') }}
                         </option>
                         <option value="hhmm" {{ settings.duration_format == 'hhmm' ? 'selected' : '' }}>
-                            {{ 'tt.settings.duration_hhmm'|trans }}
+                            {{ 'tt.settings.duration_hhmm'|trans({}, 'timetracking') }}
                         </option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="rounding_minutes">{{ 'tt.settings.rounding_minutes'|trans }}</label>
+                    <label for="rounding_minutes">{{ 'tt.settings.rounding_minutes'|trans({}, 'timetracking') }}</label>
                     <select id="rounding_minutes" name="rounding_minutes">
-                        <option value="1" {{ settings.rounding_minutes == 1 ? 'selected' : '' }}>{{ 'tt.settings.rounding_1'|trans }}</option>
-                        <option value="5" {{ settings.rounding_minutes == 5 ? 'selected' : '' }}>{{ 'tt.settings.rounding_5'|trans }}</option>
-                        <option value="10" {{ settings.rounding_minutes == 10 ? 'selected' : '' }}>{{ 'tt.settings.rounding_10'|trans }}</option>
-                        <option value="15" {{ settings.rounding_minutes == 15 ? 'selected' : '' }}>{{ 'tt.settings.rounding_15'|trans }}</option>
-                        <option value="30" {{ settings.rounding_minutes == 30 ? 'selected' : '' }}>{{ 'tt.settings.rounding_30'|trans }}</option>
+                        <option value="1" {{ settings.rounding_minutes == 1 ? 'selected' : '' }}>{{ 'tt.settings.rounding_1'|trans({}, 'timetracking') }}</option>
+                        <option value="5" {{ settings.rounding_minutes == 5 ? 'selected' : '' }}>{{ 'tt.settings.rounding_5'|trans({}, 'timetracking') }}</option>
+                        <option value="10" {{ settings.rounding_minutes == 10 ? 'selected' : '' }}>{{ 'tt.settings.rounding_10'|trans({}, 'timetracking') }}</option>
+                        <option value="15" {{ settings.rounding_minutes == 15 ? 'selected' : '' }}>{{ 'tt.settings.rounding_15'|trans({}, 'timetracking') }}</option>
+                        <option value="30" {{ settings.rounding_minutes == 30 ? 'selected' : '' }}>{{ 'tt.settings.rounding_30'|trans({}, 'timetracking') }}</option>
                     </select>
                 </div>
             </div>
         </div>
 
-        <button type="submit" class="btn">{{ 'tt.settings.save_button'|trans }}</button>
+        <button type="submit" class="btn">{{ 'tt.settings.save_button'|trans({}, 'timetracking') }}</button>
     </form>
 {% endblock %}
 
@@ -103,5 +103,5 @@
         '%level1%': dyddit_labels.level1_singular,
         '%level2%': dyddit_labels.level2_singular,
         '%level3%': dyddit_labels.level3_singular
-    }) }}</p>
+    }, 'timetracking') }}</p>
 {% endblock %}

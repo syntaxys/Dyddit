@@ -1,57 +1,57 @@
 {% extends 'app_layout.html.twig' %}
 
-{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'settings.general.title'|trans }}{% endblock %}
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'settings.general.title'|trans({}, 'settings') }}{% endblock %}
 
 {% block content %}
-    <h1>{{ 'settings.general.title'|trans }}</h1>
-    <p class="hint">{{ 'settings.general.description'|trans }}</p>
+    <h1>{{ 'settings.general.title'|trans({}, 'settings') }}</h1>
+    <p class="hint">{{ 'settings.general.description'|trans({}, 'settings') }}</p>
 
     <form method="post" action="{{ path('app_settings_general') }}">
         <input type="hidden" name="_token" value="{{ csrf_token('settings_general') }}">
 
-        <h2 class="section-title">{{ 'settings.general.section_personal'|trans }}</h2>
+        <h2 class="section-title">{{ 'settings.general.section_personal'|trans({}, 'settings') }}</h2>
 
         <div class="form-grid">
             <div class="form-group">
-                <label for="salutation">{{ 'settings.general.salutation'|trans }}</label>
+                <label for="salutation">{{ 'settings.general.salutation'|trans({}, 'settings') }}</label>
                 <select id="salutation" name="salutation">
-                    <option value="du" {{ user.salutation == 'du' ? 'selected' : '' }}>{{ 'settings.general.salutation_du'|trans }}</option>
-                    <option value="sie" {{ user.salutation == 'sie' ? 'selected' : '' }}>{{ 'settings.general.salutation_sie'|trans }}</option>
+                    <option value="du" {{ user.salutation == 'du' ? 'selected' : '' }}>{{ 'settings.general.salutation_du'|trans({}, 'settings') }}</option>
+                    <option value="sie" {{ user.salutation == 'sie' ? 'selected' : '' }}>{{ 'settings.general.salutation_sie'|trans({}, 'settings') }}</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label for="pronouns">{{ 'settings.general.pronouns'|trans }}</label>
-                <input type="text" id="pronouns" name="pronouns" value="{{ user.pronouns }}" placeholder="{{ 'settings.general.pronouns_placeholder'|trans }}">
+                <label for="pronouns">{{ 'settings.general.pronouns'|trans({}, 'settings') }}</label>
+                <input type="text" id="pronouns" name="pronouns" value="{{ user.pronouns }}" placeholder="{{ 'settings.general.pronouns_placeholder'|trans({}, 'settings') }}">
             </div>
         </div>
 
         <div class="form-grid">
             <div class="form-group">
-                <label for="title">{{ 'settings.general.academic_title'|trans }}</label>
-                <input type="text" id="title" name="title" value="{{ user.title }}" placeholder="{{ 'settings.general.academic_title_placeholder'|trans }}">
+                <label for="title">{{ 'settings.general.academic_title'|trans({}, 'settings') }}</label>
+                <input type="text" id="title" name="title" value="{{ user.title }}" placeholder="{{ 'settings.general.academic_title_placeholder'|trans({}, 'settings') }}">
             </div>
 
             <div class="form-group">
-                <label for="job_role">{{ 'settings.general.job_role'|trans }}</label>
-                <input type="text" id="job_role" name="job_role" value="{{ user.jobRole }}" placeholder="{{ 'settings.general.job_role_placeholder'|trans }}">
+                <label for="job_role">{{ 'settings.general.job_role'|trans({}, 'settings') }}</label>
+                <input type="text" id="job_role" name="job_role" value="{{ user.jobRole }}" placeholder="{{ 'settings.general.job_role_placeholder'|trans({}, 'settings') }}">
             </div>
         </div>
 
         <div class="form-grid">
             <div class="form-group">
-                <label for="first_name">{{ 'settings.general.first_name'|trans }}</label>
+                <label for="first_name">{{ 'settings.general.first_name'|trans({}, 'settings') }}</label>
                 <input type="text" id="first_name" name="first_name" value="{{ user.firstName }}">
             </div>
 
             <div class="form-group">
-                <label for="last_name">{{ 'settings.general.last_name'|trans }}</label>
+                <label for="last_name">{{ 'settings.general.last_name'|trans({}, 'settings') }}</label>
                 <input type="text" id="last_name" name="last_name" value="{{ user.lastName }}">
             </div>
         </div>
 
         <div class="form-group">
-            <label for="preferred_locale">{{ 'settings.general.preferred_locale'|trans }}</label>
+            <label for="preferred_locale">{{ 'settings.general.preferred_locale'|trans({}, 'settings') }}</label>
             <select id="preferred_locale" name="preferred_locale">
                 {% for code, label in available_locales %}
                     <option value="{{ code }}" {{ user.preferredLocale == code ? 'selected' : '' }}>{{ label }}</option>
@@ -59,38 +59,38 @@
             </select>
         </div>
 
-        <h2 class="section-title">{{ 'settings.general.section_emails'|trans }}</h2>
+        <h2 class="section-title">{{ 'settings.general.section_emails'|trans({}, 'settings') }}</h2>
 
         <div class="form-grid">
             <div class="form-group">
                 <label for="email">
-                    {{ 'settings.general.primary_email'|trans }}
+                    {{ 'settings.general.primary_email'|trans({}, 'settings') }}
                     {% if user.isEmailVerified %}
-                        <span style="color: #16a34a; font-size: 0.8em; font-weight: 500;">· ✓ {{ 'settings.general.verified'|trans }}</span>
+                        <span style="color: #16a34a; font-size: 0.8em; font-weight: 500;">· ✓ {{ 'settings.general.verified'|trans({}, 'settings') }}</span>
                     {% else %}
-                        <span style="color: #d97706; font-size: 0.8em; font-weight: 500;">· {{ 'settings.general.unverified'|trans }}</span>
+                        <span style="color: #d97706; font-size: 0.8em; font-weight: 500;">· {{ 'settings.general.unverified'|trans({}, 'settings') }}</span>
                     {% endif %}
                 </label>
                 <input type="email" id="email" name="email" required value="{{ user.email }}">
                 {% if user.pendingEmail %}
-                    <small class="hint">{{ 'settings.general.pending_verification'|trans({'%email%': user.pendingEmail}) }}</small>
+                    <small class="hint">{{ 'settings.general.pending_verification'|trans({'%email%': user.pendingEmail}, 'settings') }}</small>
                 {% endif %}
             </div>
 
             <div class="form-group">
                 <label for="backup_email">
-                    {{ 'settings.general.backup_email'|trans }}
+                    {{ 'settings.general.backup_email'|trans({}, 'settings') }}
                     {% if user.backupEmail %}
                         {% if user.isBackupEmailVerified %}
-                            <span style="color: #16a34a; font-size: 0.8em; font-weight: 500;">· ✓ {{ 'settings.general.verified'|trans }}</span>
+                            <span style="color: #16a34a; font-size: 0.8em; font-weight: 500;">· ✓ {{ 'settings.general.verified'|trans({}, 'settings') }}</span>
                         {% else %}
-                            <span style="color: #d97706; font-size: 0.8em; font-weight: 500;">· {{ 'settings.general.unverified'|trans }}</span>
+                            <span style="color: #d97706; font-size: 0.8em; font-weight: 500;">· {{ 'settings.general.unverified'|trans({}, 'settings') }}</span>
                         {% endif %}
                     {% endif %}
                 </label>
                 <input type="email" id="backup_email" name="backup_email" value="{{ user.backupEmail }}" placeholder="backup@example.org">
                 {% if user.pendingBackupEmail %}
-                    <small class="hint">{{ 'settings.general.pending_verification'|trans({'%email%': user.pendingBackupEmail}) }}</small>
+                    <small class="hint">{{ 'settings.general.pending_verification'|trans({'%email%': user.pendingBackupEmail}, 'settings') }}</small>
                 {% endif %}
             </div>
         </div>
@@ -98,42 +98,42 @@
         {% if mailer_configured and (not user.isEmailVerified or user.pendingEmail or user.pendingBackupEmail or (user.backupEmail and not user.isBackupEmailVerified)) %}
             <div style="margin-bottom: 1.25rem;">
                 <button type="submit" name="_action" value="resend_verification" class="btn btn--small btn--secondary">
-                    {{ 'settings.general.send_verification_btn'|trans }}
+                    {{ 'settings.general.send_verification_btn'|trans({}, 'settings') }}
                 </button>
             </div>
         {% endif %}
 
-        <h2 class="section-title">{{ 'settings.general.section_contacts'|trans }}</h2>
+        <h2 class="section-title">{{ 'settings.general.section_contacts'|trans({}, 'settings') }}</h2>
 
         <div class="form-grid">
             <div class="form-group">
-                <label for="contact_phone">{{ 'settings.general.contact_phone'|trans }}</label>
+                <label for="contact_phone">{{ 'settings.general.contact_phone'|trans({}, 'settings') }}</label>
                 <input type="text" id="contact_phone" name="contact_phone" value="{{ user.contacts.phone|default('') }}">
             </div>
 
             <div class="form-group">
-                <label for="contact_mobile">{{ 'settings.general.contact_mobile'|trans }}</label>
+                <label for="contact_mobile">{{ 'settings.general.contact_mobile'|trans({}, 'settings') }}</label>
                 <input type="text" id="contact_mobile" name="contact_mobile" value="{{ user.contacts.mobile|default('') }}">
             </div>
         </div>
 
         <div class="form-grid">
             <div class="form-group">
-                <label for="contact_telegram">{{ 'settings.general.contact_telegram'|trans }}</label>
+                <label for="contact_telegram">{{ 'settings.general.contact_telegram'|trans({}, 'settings') }}</label>
                 <input type="text" id="contact_telegram" name="contact_telegram" value="{{ user.contacts.telegram|default('') }}" placeholder="@username">
             </div>
 
             <div class="form-group">
-                <label for="contact_signal">{{ 'settings.general.contact_signal'|trans }}</label>
+                <label for="contact_signal">{{ 'settings.general.contact_signal'|trans({}, 'settings') }}</label>
                 <input type="text" id="contact_signal" name="contact_signal" value="{{ user.contacts.signal|default('') }}">
             </div>
         </div>
 
         <div class="form-group">
-            <label for="contact_matrix">{{ 'settings.general.contact_matrix'|trans }}</label>
+            <label for="contact_matrix">{{ 'settings.general.contact_matrix'|trans({}, 'settings') }}</label>
             <input type="text" id="contact_matrix" name="contact_matrix" value="{{ user.contacts.matrix|default('') }}" placeholder="@user:matrix.org">
         </div>
 
-        <button type="submit" name="_action" value="save" class="btn">{{ 'settings.general.submit'|trans }}</button>
+        <button type="submit" name="_action" value="save" class="btn">{{ 'settings.general.submit'|trans({}, 'settings') }}</button>
     </form>
 {% endblock %}

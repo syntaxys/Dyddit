@@ -1,0 +1,189 @@
+tt:
+    dashboard:
+        title: 'Zeiterfassung – Übersicht'
+        admin_description: 'Die letzten 5 Zeiteinträge je Projekt sowie Schnellzugriff auf neue Buchungen.'
+        member_description: 'Deine letzten 5 Zeiteinträge je Projekt sowie Schnellzugriff auf neue Buchungen.'
+        admin_empty: 'Noch keine Zeiteinträge vorhanden. Lege zuerst Kunden, Projekte und Aufgaben an oder erfasse oben deinen ersten Zeiteintrag.'
+        member_empty: 'Du hast noch keine Zeiteinträge erfasst. Klicke oben auf „+ Zeit“, um loszulegen.'
+        view_project_btn: 'Alle %level3% des Projekts'
+        open_task_btn: Details
+    settings:
+        title: 'Zeiterfassung – Basiswerte'
+        description: 'Lege hier deine persönlichen Standardwerte für %level1%, %level2% und %level3% fest. Sie vererben sich automatisch nach unten und können auf jeder Ebene überschrieben werden.'
+        section_billing: 'Stundensatz & Währung (Standardwerte)'
+        billing_description: 'Wenn bei %level1%, %level2% oder %level3% kein abweichender Wert hinterlegt ist, gelten diese Standardwerte.'
+        hourly_rate: 'Standard-Stundensatz (optional)'
+        currency: Standard-Währung
+        billable_default: 'Neue Zeiteinträge standardmäßig als abrechenbar markieren'
+        section_formatting: 'Datums-, Zeit- & Rundungsformat'
+        date_format: Datumsformat
+        duration_format: 'Anzeige von Zeitdauern'
+        duration_decimal: 'Dezimalstunden (z. B. 1,50 h)'
+        duration_hhmm: 'Stunden:Minuten (z. B. 01:30)'
+        rounding_minutes: 'Rundungstaktung bei Zeiteinträgen'
+        rounding_1: 'Minutengenau (keine Rundung)'
+        rounding_5: 'Auf 5 Minuten runden'
+        rounding_10: 'Auf 10 Minuten runden'
+        rounding_15: 'Auf 15 Minuten (Viertelstunde) runden'
+        rounding_30: 'Auf 30 Minuten (Halbe Stunde) runden'
+        save_button: 'Basiswerte speichern'
+        saved: 'Deine Grundeinstellungen für die Zeiterfassung wurden gespeichert.'
+        invalid_rate: 'Bitte gib einen gültigen, nicht-negativen Stundensatz ein.'
+        aside_help: 'Diese Grundeinstellungen gelten für alle von dir verwalteten %level1%-, %level2%- und %level3%-Strukturen, sofern dort keine abweichenden Konditionen eingetragen sind.'
+    inherited_placeholder: 'Geerbt: %value%'
+    inherited_label: geerbt
+    no_rate_set: 'Kein Stundensatz hinterlegt'
+    status_archived: Archiviert
+    edit_btn: Bearbeiten
+    cancel_btn: Abbrechen
+    save_changes_btn: 'Änderungen speichern'
+    archive_btn: Archivieren
+    unarchive_btn: Reaktivieren
+    share:
+        section_title: 'Freigaben für andere Admins'
+        badge_read: 'Lesend freigegeben von'
+        badge_write: 'Schreibend freigegeben von'
+        perm_read: Lesen
+        perm_write: 'Lesen & Schreiben'
+        add_btn: Freigeben
+        remove_btn: 'Freigabe entfernen'
+    customers:
+        description: 'Verwalte deine %label_plural% und optionale abweichende Stundensätze oder Währungen.'
+        create_title: '%label% anlegen'
+        name_label: 'Name (%label%)'
+        number_label: 'Nummer / Kürzel (optional)'
+        hourly_rate_label: 'Abweichender Stundensatz (optional)'
+        currency_label: 'Abweichende Währung (optional)'
+        create_button: '%label% speichern'
+        list_title: 'Vorhandene %label_plural%'
+        empty: 'Noch keine %label_plural% angelegt.'
+        name_required: 'Bitte gib einen Namen für %label% ein.'
+        created: '%label% wurde angelegt.'
+        updated: '%label% wurde aktualisiert.'
+        archived: '%label% wurde archiviert.'
+        unarchived: '%label% wurde reaktiviert.'
+        invalid_share_target: 'Ungültiger Ziel-Administrator für die Freigabe.'
+        share_saved: 'Die Freigabe wurde gespeichert.'
+        share_removed: 'Die Freigabe wurde entfernt.'
+    status_label: Status
+    status_active: Aktiv
+    status_completed: Abgeschlossen
+    budget:
+        label: Budget
+        type_label: 'Budget-Typ (optional)'
+        type_none: 'Kein Budget (unbegrenzt)'
+        type_hours: Stunden-Budget
+        type_amount: Geldbetrag-Budget
+        value_label: 'Budget-Wert (optional)'
+        warn_label: 'Budget %percent%%'
+        over_warning: 'Budget überschritten (%percent%%)'
+    projects:
+        description: 'Verwalte deine %label_plural% inklusive Budgets und abweichender Konditionen.'
+        create_title: '%label% anlegen'
+        no_writable_customer: 'Lege zuerst mindestens einen aktiven %level1% an (oder lasse dir einen freigeben), um %level2% erstellen zu können.'
+        number_label: 'Nummer / Kürzel (%label%, optional)'
+        name_label: 'Name (%label%)'
+        description_label: 'Beschreibung (optional)'
+        create_button: '%label% speichern'
+        list_title: 'Vorhandene %label_plural%'
+        filter_all_customers: 'Alle %level1%'
+        empty: 'Noch keine %label_plural% angelegt.'
+        invalid_customer: 'Bitte wähle einen gültigen %label% aus.'
+        name_required: 'Bitte gib einen Namen für %label% ein.'
+        created: '%label% wurde angelegt.'
+        updated: '%label% wurde aktualisiert.'
+        status_updated: 'Der Status (%label%) wurde aktualisiert.'
+        open_create_modal_btn: '+ %label% anlegen'
+    tasks:
+        description: 'Verwalte %label_plural%, weise Teammitglieder zu und erfasse oder verschiebe Zeiteinträge.'
+        create_title: '%label% anlegen'
+        no_writable_project: 'Lege zuerst mindestens ein aktives %level2% an, um %label_plural% erstellen zu können.'
+        name_label: 'Name (%label%)'
+        create_button: '%label% speichern'
+        list_title: 'Vorhandene %label_plural%'
+        filter_all_projects: 'Alle %level2%'
+        empty: 'Noch keine %label_plural% angelegt.'
+        status_open: Offen
+        complete_btn: Abschließen
+        reopen_btn: 'Wieder öffnen'
+        assigned_members_title: 'Freigegebene %member_label%'
+        assign_btn: Zuweisen
+        invalid_project: 'Bitte wähle ein gültiges %label% aus.'
+        name_required: 'Bitte gib einen Namen für %label% ein.'
+        created: '%label% wurde angelegt.'
+        updated: '%label% wurde aktualisiert.'
+        status_updated: 'Der Status (%label%) wurde aktualisiert.'
+        invalid_member: 'Ungültiges Teammitglied für die Zuweisung.'
+        member_assigned: 'Teammitglied wurde zugewiesen.'
+        member_removed: 'Zuweisung wurde entfernt.'
+        open_create_modal_btn: '+ %label% anlegen'
+        member_description: 'Hier siehst du alle dir zugewiesenen %label_plural% und kannst deine Zeiten erfassen.'
+        member_empty: 'Dir sind aktuell noch keine %label_plural% zugewiesen.'
+        assigned_by_label: 'Zugewiesen von: %name%'
+    entries:
+        add_plus_btn: '+ Zeit'
+        date_label: Datum
+        duration_label: 'Dauer (z. B. 1,5 oder 01:30 oder 90m)'
+        duration_placeholder: '1,5 oder 01:30'
+        description_label: 'Erklärung zum Aufwand'
+        billable_label: Abrechenbar
+        save_btn: 'Zeiteintrag speichern'
+        list_title: 'Erfasste Zeiteinträge'
+        move_label: 'In andere Aufgabe umbuchen'
+        billed_badge: 'Mit Kunde abgerechnet'
+        mark_billed_btn: 'Als abgerechnet markieren'
+        unmark_billed_btn: 'Abrechnung zurücksetzen'
+        task_closed: 'Diese %label% ist abgeschlossen. Bitte zuerst wieder öffnen, um Zeiten zu erfassen.'
+        invalid_duration: 'Bitte gib eine gültige Zeitdauer ein (z. B. 1,5, 01:30 oder 90m).'
+        missing_fields: 'Bitte Datum und Erklärung zum Aufwand angeben.'
+        created: 'Zeiteintrag wurde gespeichert.'
+        moved: 'Zeiteintrag wurde umgebucht.'
+        billed_updated: 'Abrechnungsstatus wurde aktualisiert.'
+        modal_title: 'Neuen Zeiteintrag erfassen'
+        view_list_btn: 'Zeiteinträge (%count%)'
+        back_to_tasks: '← Zurück zu %level3%'
+        total_duration: Gesamtaufwand
+        export_btn: Export
+        report_btn: Report
+        empty: 'Für diese Aufgabe wurden noch keine Zeiteinträge erfasst.'
+        paid_badge: Bezahlt
+        mark_paid_btn: 'Als bezahlt abhaken'
+        unmark_paid_btn: 'Bezahlt zurücksetzen'
+        paid_updated: 'Bezahlstatus wurde aktualisiert.'
+        start_time_label: 'Startzeit (optional)'
+        end_time_label: 'Endzeit (optional)'
+        rounding_hint: 'Hinweis: Die Dauer wird automatisch auf volle %minutes% Minuten aufgerundet.'
+        edit_modal_title: 'Zeiteintrag bearbeiten'
+        updated: 'Zeiteintrag wurde aktualisiert.'
+        deleted: 'Zeiteintrag wurde gelöscht.'
+        delete_btn: 'Eintrag löschen'
+        delete_confirm: 'Möchtest du diesen Zeiteintrag wirklich endgültig löschen?'
+    report:
+        document_title: 'Tätigkeitsnachweis / Stundenzettel'
+        sheet_title: Zeiteinträge
+        period_label: Zeitraum
+        generated_at: 'Erstellt am'
+        col_time_range: Uhrzeit
+        col_duration: Dauer
+        col_hours: Stunden
+        col_user: Bearbeiter
+        col_rate: Stundensatz
+        col_amount: Betrag
+        col_status: Status
+        total_label: Gesamt
+        'yes': Ja
+        'no': Nein
+        signature_provider: 'Datum, Unterschrift Auftragnehmer'
+        signature_client: 'Datum, Unterschrift Auftraggeber'
+        export_modal_title: 'Zeiteinträge exportieren (Excel / OpenDocument)'
+        pdf_modal_title: 'PDF-Stundenzettel erstellen'
+        format_label: Dateiformat
+        format_xlsx: 'Microsoft Excel (.xlsx)'
+        format_ods: 'OpenDocument Tabelle (.ods)'
+        from_label: 'Von Datum (optional)'
+        to_label: 'Bis Datum (optional)'
+        only_unbilled_label: 'Nur noch nicht mit Kunde abgerechnete Einträge'
+        only_unpaid_label: 'Nur noch nicht bezahlte Einträge'
+        download_btn: 'Export herunterladen'
+        create_pdf_btn: 'PDF-Report herunterladen'
+    coming_soon: 'Wird in einer kommenden Version ergänzt'

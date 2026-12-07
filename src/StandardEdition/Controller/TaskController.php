@@ -96,20 +96,20 @@ class TaskController extends AbstractController
 
                 $project = $projectRepository->find((int) $request->request->get('project_id', 0));
                 if (!$project instanceof Project || !$customerRepository->canWrite($project->getCustomer(), $user)) {
-                    $this->addFlash('error', $translator->trans('tt.tasks.invalid_project', array('%label%' => $level2Singular), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.tasks.invalid_project', array('%label%' => $level2Singular), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
                 }
 
                 $name = trim((string) $request->request->get('name', ''));
                 if ($name === '') {
-                    $this->addFlash('error', $translator->trans('tt.tasks.name_required', array('%label%' => $level3Singular), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.tasks.name_required', array('%label%' => $level3Singular), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
                 }
 
                 $rate = $this->parseOptionalDecimal((string) $request->request->get('hourly_rate', ''));
                 $budgetValue = $this->parseOptionalDecimal((string) $request->request->get('budget_value', ''));
                 if ($rate === false || $budgetValue === false) {
-                    $this->addFlash('error', $translator->trans('tt.settings.invalid_rate', array(), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.settings.invalid_rate', array(), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
                 }
 
@@ -127,7 +127,7 @@ class TaskController extends AbstractController
                 $task->setCurrency((string) $request->request->get('currency', ''));
 
                 $taskRepository->save($task);
-                $this->addFlash('success', $translator->trans($isUpdate ? 'tt.tasks.updated' : 'tt.tasks.created', array('%label%' => $level3Singular), null, $locale));
+                $this->addFlash('success', $translator->trans($isUpdate ? 'tt.tasks.updated' : 'tt.tasks.created', array('%label%' => $level3Singular), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
             }
 
@@ -138,7 +138,7 @@ class TaskController extends AbstractController
                 }
                 $task->setStatus($task->isOpen() ? Task::STATUS_COMPLETED : Task::STATUS_OPEN);
                 $taskRepository->save($task);
-                $this->addFlash('success', $translator->trans('tt.tasks.status_updated', array('%label%' => $level3Singular), null, $locale));
+                $this->addFlash('success', $translator->trans('tt.tasks.status_updated', array('%label%' => $level3Singular), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
             }
 
@@ -149,14 +149,14 @@ class TaskController extends AbstractController
                 }
                 $member = $userRepository->find((int) $request->request->get('member_id', 0));
                 if (!$member instanceof User || !$member->isMember() || !$member->isActive()) {
-                    $this->addFlash('error', $translator->trans('tt.tasks.invalid_member', array(), null, $locale));
+                    $this->addFlash('error', $translator->trans('tt.tasks.invalid_member', array(), 'timetracking', $locale));
                     return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
                 }
                 if (!$taskRepository->isAssignedToMember($task, $member)) {
                     $task->getAssignments()->add(new TaskAssignment($task, $member, $user));
                     $taskRepository->save($task);
                 }
-                $this->addFlash('success', $translator->trans('tt.tasks.member_assigned', array(), null, $locale));
+                $this->addFlash('success', $translator->trans('tt.tasks.member_assigned', array(), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
             }
 
@@ -174,7 +174,7 @@ class TaskController extends AbstractController
                     }
                 }
                 $entityManager->flush();
-                $this->addFlash('success', $translator->trans('tt.tasks.member_removed', array(), null, $locale));
+                $this->addFlash('success', $translator->trans('tt.tasks.member_removed', array(), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
             }
         }

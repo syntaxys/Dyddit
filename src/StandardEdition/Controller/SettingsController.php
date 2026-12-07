@@ -41,7 +41,7 @@ class SettingsController extends AbstractController
 
                 if ($targetEmail !== null && $mailer->isConfigured()) {
                     $this->sendVerificationEmail($user, $targetEmail, $userRepository, $mailer, $translator);
-                    $this->addFlash('success', $translator->trans('settings.general.verification_sent', ['%email%' => $targetEmail]));
+                    $this->addFlash('success', $translator->trans('settings.general.verification_sent', ['%email%' => $targetEmail], 'settings'));
                 }
 
                 return $this->redirectToRoute('app_settings_general');
@@ -83,7 +83,7 @@ class SettingsController extends AbstractController
             if ($newEmail !== '' && filter_var($newEmail, FILTER_VALIDATE_EMAIL) && $newEmail !== $user->getEmail()) {
                 $existing = $userRepository->findOneBy(['email' => $newEmail]);
                 if ($existing && $existing->getId() !== $user->getId()) {
-                    $this->addFlash('error', $translator->trans('settings.general.email_already_in_use', [], null, $user->getPreferredLocale()));
+                    $this->addFlash('error', $translator->trans('settings.general.email_already_in_use', [], 'settings', $user->getPreferredLocale()));
                     return $this->redirectToRoute('app_settings_general');
                 }
 
@@ -103,7 +103,7 @@ class SettingsController extends AbstractController
                 $user->setPendingBackupEmail(null);
             } elseif (filter_var($newBackupEmail, FILTER_VALIDATE_EMAIL) && $newBackupEmail !== $user->getBackupEmail()) {
                 if ($newBackupEmail === $user->getEmail() || $newBackupEmail === $user->getPendingEmail()) {
-                    $this->addFlash('error', $translator->trans('settings.general.backup_email_same_as_primary', [], null, $user->getPreferredLocale()));
+                    $this->addFlash('error', $translator->trans('settings.general.backup_email_same_as_primary', [], 'settings', $user->getPreferredLocale()));
                     return $this->redirectToRoute('app_settings_general');
                 }
 
@@ -122,12 +122,12 @@ class SettingsController extends AbstractController
             if ($verificationTarget !== null) {
                 try {
                     $this->sendVerificationEmail($user, $verificationTarget, $userRepository, $mailer, $translator);
-                    $this->addFlash('success', $translator->trans('settings.general.verification_sent', ['%email%' => $verificationTarget], null, $user->getPreferredLocale()));
+                    $this->addFlash('success', $translator->trans('settings.general.verification_sent', ['%email%' => $verificationTarget], 'settings', $user->getPreferredLocale()));
                 } catch (\Throwable $e) {
-                    $this->addFlash('error', $translator->trans('admin.email.test_failed', ['%error%' => $e->getMessage()], null, $user->getPreferredLocale()));
+                    $this->addFlash('error', $translator->trans('admin.email.test_failed', ['%error%' => $e->getMessage()], 'admin', $user->getPreferredLocale()));
                 }
             } else {
-                $this->addFlash('success', $translator->trans('settings.general.saved', [], null, $user->getPreferredLocale()));
+                $this->addFlash('success', $translator->trans('settings.general.saved', [], 'settings', $user->getPreferredLocale()));
             }
 
             return $this->redirectToRoute('app_settings_general');
@@ -158,11 +158,11 @@ class SettingsController extends AbstractController
 
         $email = $mailer->createEmail()
             ->to($recipient)
-            ->subject($translator->trans('settings.general.verification_subject', [], null, $locale))
+            ->subject($translator->trans('settings.general.verification_subject', [], 'settings', $locale))
             ->text($translator->trans('settings.general.verification_body', [
                 '%name%' => $user->getDisplayName(),
                 '%url%' => $verifyUrl,
-            ], null, $locale));
+            ], 'settings', $locale));
 
         $mailer->send($email);
     }

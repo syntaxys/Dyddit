@@ -47,7 +47,7 @@ trait TaskTimeEntryActionsTrait
         }
 
         if (!$task->isOpen()) {
-            $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), null, $locale));
+            $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), 'timetracking', $locale));
             return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
         }
 
@@ -61,14 +61,14 @@ trait TaskTimeEntryActionsTrait
             $conditions['rounding_minutes']
         );
         if ($minutes === null) {
-            $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), null, $locale));
+            $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), 'timetracking', $locale));
             return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
         }
 
         $workDate = $this->parseDate((string) $request->request->get('work_date', ''));
         $description = trim((string) $request->request->get('description', ''));
         if ($workDate === null || $description === '') {
-            $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), null, $locale));
+            $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), 'timetracking', $locale));
             return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
         }
 
@@ -79,7 +79,7 @@ trait TaskTimeEntryActionsTrait
         $entry->setAppliedCurrency($conditions['currency']);
 
         $timeEntryRepository->save($entry);
-        $this->addFlash('success', $translator->trans('tt.entries.created', array(), null, $locale));
+        $this->addFlash('success', $translator->trans('tt.entries.created', array(), 'timetracking', $locale));
         return $this->redirectToRoute('app_tt_tasks', array('project' => $filterProjectId));
     }
 

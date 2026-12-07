@@ -62,7 +62,7 @@ class TimeTrackingDashboardController extends AbstractController
             }
 
             if (!$task->isOpen()) {
-                $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), null, $locale));
+                $this->addFlash('error', $translator->trans('tt.entries.task_closed', array('%label%' => $level3Singular), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_dashboard');
             }
 
@@ -79,11 +79,11 @@ class TimeTrackingDashboardController extends AbstractController
             $description = trim((string) $request->request->get('description', ''));
 
             if ($minutes === null) {
-                $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), null, $locale));
+                $this->addFlash('error', $translator->trans('tt.entries.invalid_duration', array(), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_dashboard');
             }
             if (!$workDate instanceof \DateTimeImmutable || $description === '') {
-                $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), null, $locale));
+                $this->addFlash('error', $translator->trans('tt.entries.missing_fields', array(), 'timetracking', $locale));
                 return $this->redirectToRoute('app_tt_dashboard');
             }
 
@@ -94,7 +94,7 @@ class TimeTrackingDashboardController extends AbstractController
             $entry->setAppliedCurrency($conditions['currency']);
 
             $timeEntryRepository->save($entry);
-            $this->addFlash('success', $translator->trans('tt.entries.created', array(), null, $locale));
+            $this->addFlash('success', $translator->trans('tt.entries.created', array(), 'timetracking', $locale));
             return $this->redirectToRoute('app_tt_dashboard');
         }
         $tasks = $isAdmin

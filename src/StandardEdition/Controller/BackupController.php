@@ -69,16 +69,16 @@ class BackupController extends AbstractController
         $locale = $user->getPreferredLocale();
 
         if (!$emailBackupService->isMailerConfigured()) {
-            $this->addFlash('error', $translator->trans('backup.email.smtp_required', [], null, $locale));
+            $this->addFlash('error', $translator->trans('backup.email.smtp_required', [], 'settings', $locale));
 
             return $this->redirectToRoute('app_admin_backup');
         }
 
         try {
             $emailBackupService->sendBackupTo($user->getEmail(), $locale, false);
-            $this->addFlash('success', $translator->trans('backup.email.sent_success', ['%email%' => $user->getEmail()], null, $locale));
+            $this->addFlash('success', $translator->trans('backup.email.sent_success', ['%email%' => $user->getEmail()], 'settings', $locale));
         } catch (\Throwable $e) {
-            $this->addFlash('error', $translator->trans('backup.email.sent_error', ['%error%' => $e->getMessage()], null, $locale));
+            $this->addFlash('error', $translator->trans('backup.email.sent_error', ['%error%' => $e->getMessage()], 'settings', $locale));
         }
 
         return $this->redirectToRoute('app_admin_backup');
@@ -103,13 +103,13 @@ class BackupController extends AbstractController
         $recipient = trim((string) $request->request->get('auto_recipient', ''));
 
         if ($enabled && ($recipient === '' || !filter_var($recipient, FILTER_VALIDATE_EMAIL))) {
-            $this->addFlash('error', $translator->trans('admin.users.invalid_email', [], null, $locale));
+            $this->addFlash('error', $translator->trans('admin.users.invalid_email', [], 'admin', $locale));
 
             return $this->redirectToRoute('app_admin_backup');
         }
 
         $emailBackupService->saveAutoConfig($enabled, $interval, $recipient !== '' ? $recipient : $user->getEmail());
-        $this->addFlash('success', $translator->trans('backup.auto.saved', [], null, $locale));
+        $this->addFlash('success', $translator->trans('backup.auto.saved', [], 'settings', $locale));
 
         return $this->redirectToRoute('app_admin_backup');
     }

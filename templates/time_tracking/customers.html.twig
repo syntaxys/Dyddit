@@ -4,11 +4,11 @@
 
 {% block content %}
     <h1>{{ dyddit_labels.level1_plural }}</h1>
-    <p class="hint">{{ 'tt.customers.description'|trans({'%label_plural%': dyddit_labels.level1_plural}) }}</p>
+    <p class="hint">{{ 'tt.customers.description'|trans({'%label_plural%': dyddit_labels.level1_plural}, 'timetracking') }}</p>
 
     <div class="card card--spaced">
         <h2 class="section-title section-title--flush">
-            {{ 'tt.customers.create_title'|trans({'%label%': dyddit_labels.level1_singular}) }}
+            {{ 'tt.customers.create_title'|trans({'%label%': dyddit_labels.level1_singular}, 'timetracking') }}
         </h2>
 
         <form method="post">
@@ -17,49 +17,49 @@
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="cust_name">{{ 'tt.customers.name_label'|trans({'%label%': dyddit_labels.level1_singular}) }}</label>
+                    <label for="cust_name">{{ 'tt.customers.name_label'|trans({'%label%': dyddit_labels.level1_singular}, 'timetracking') }}</label>
                     <input type="text" id="cust_name" name="name" required maxlength="150">
                 </div>
 
                 <div class="form-group">
-                    <label for="cust_number">{{ 'tt.customers.number_label'|trans }}</label>
+                    <label for="cust_number">{{ 'tt.customers.number_label'|trans({}, 'timetracking') }}</label>
                     <input type="text" id="cust_number" name="customer_number" maxlength="60">
                 </div>
 
                 <div class="form-group">
-                    <label for="cust_rate">{{ 'tt.customers.hourly_rate_label'|trans }}</label>
+                    <label for="cust_rate">{{ 'tt.customers.hourly_rate_label'|trans({}, 'timetracking') }}</label>
                     <input
                         type="text"
                         id="cust_rate"
                         name="hourly_rate"
                         inputmode="decimal"
-                        placeholder="{{ base_settings.hourly_rate_raw ? 'tt.inherited_placeholder'|trans({'%value%': base_settings.hourly_rate_raw}) : '' }}"
+                        placeholder="{{ base_settings.hourly_rate_raw ? 'tt.inherited_placeholder'|trans({'%value%': base_settings.hourly_rate_raw}, 'timetracking') : '' }}"
                     >
                 </div>
 
                 <div class="form-group">
-                    <label for="cust_currency">{{ 'tt.customers.currency_label'|trans }}</label>
+                    <label for="cust_currency">{{ 'tt.customers.currency_label'|trans({}, 'timetracking') }}</label>
                     <input
                         type="text"
                         id="cust_currency"
                         name="currency"
                         maxlength="5"
-                        placeholder="{{ 'tt.inherited_placeholder'|trans({'%value%': base_settings.currency}) }}"
+                        placeholder="{{ 'tt.inherited_placeholder'|trans({'%value%': base_settings.currency}, 'timetracking') }}"
                     >
                 </div>
             </div>
 
             <button type="submit" class="btn">
-                {{ 'tt.customers.create_button'|trans({'%label%': dyddit_labels.level1_singular}) }}
+                {{ 'tt.customers.create_button'|trans({'%label%': dyddit_labels.level1_singular}, 'timetracking') }}
             </button>
         </form>
     </div>
     <div class="card">
         <h2 class="section-title section-title--flush">
-            {{ 'tt.customers.list_title'|trans({'%label_plural%': dyddit_labels.level1_plural}) }}
+            {{ 'tt.customers.list_title'|trans({'%label_plural%': dyddit_labels.level1_plural}, 'timetracking') }}
         </h2>
         {% if customers is empty %}
-            <p class="hint hint--flush">{{ 'tt.customers.empty'|trans({'%label_plural%': dyddit_labels.level1_plural}) }}</p>
+            <p class="hint hint--flush">{{ 'tt.customers.empty'|trans({'%label_plural%': dyddit_labels.level1_plural}, 'timetracking') }}</p>
         {% else %}
             <div class="entity-list">
                 {% for c in customers %}
@@ -76,20 +76,20 @@
                                         <span class="entity-item__code">#{{ c.customerNumber }}</span>
                                     {% endif %}
                                     {% if c.isArchived %}
-                                        <span class="badge badge--danger">{{ 'tt.status_archived'|trans }}</span>
+                                        <span class="badge badge--danger">{{ 'tt.status_archived'|trans({}, 'timetracking') }}</span>
                                     {% endif %}
                                     {% if access != 'owner' %}
                                         <span class="badge badge--info">
-                                            {{ access == 'write' ? 'tt.share.badge_write'|trans : 'tt.share.badge_read'|trans }} ({{ c.owner.displayName }})
+                                            {{ access == 'write' ? 'tt.share.badge_write'|trans({}, 'timetracking') : 'tt.share.badge_read'|trans({}, 'timetracking') }} ({{ c.owner.displayName }})
                                         </span>
                                     {% endif %}
                                 </div>
                                 <div class="entity-item__meta">
                                     {% if eff.rate is not null %}
                                         {{ eff.rate|number_format(2, ',', '.') }} {{ eff.currency }}/h
-                                        {% if eff.inherited %}({{ 'tt.inherited_label'|trans }}){% endif %}
+                                        {% if eff.inherited %}({{ 'tt.inherited_label'|trans({}, 'timetracking') }}){% endif %}
                                     {% else %}
-                                        {{ 'tt.no_rate_set'|trans }} ({{ eff.currency }})
+                                        {{ 'tt.no_rate_set'|trans({}, 'timetracking') }} ({{ eff.currency }})
                                     {% endif %}
                                 </div>
                             </div>
@@ -97,7 +97,7 @@
                             {% if can_write %}
                                 <div class="entity-item__actions">
                                     <a href="{{ path('app_tt_customers', {edit: edit_id == c.id ? 0 : c.id}) }}" class="btn btn--secondary btn--xs">
-                                        {{ edit_id == c.id ? 'tt.cancel_btn'|trans : 'tt.edit_btn'|trans }}
+                                        {{ edit_id == c.id ? 'tt.cancel_btn'|trans({}, 'timetracking') : 'tt.edit_btn'|trans({}, 'timetracking') }}
                                     </a>
 
                                     <form method="post" class="inline-form">
@@ -105,7 +105,7 @@
                                         <input type="hidden" name="_action" value="toggle_archive">
                                         <input type="hidden" name="customer_id" value="{{ c.id }}">
                                         <button type="submit" class="btn btn--secondary btn--xs">
-                                            {{ c.isArchived ? 'tt.unarchive_btn'|trans : 'tt.archive_btn'|trans }}
+                                            {{ c.isArchived ? 'tt.unarchive_btn'|trans({}, 'timetracking') : 'tt.archive_btn'|trans({}, 'timetracking') }}
                                         </button>
 										<button
 											type="button"
@@ -114,7 +114,7 @@
 											data-form-action="{{ path('app_tt_customer_report', {id: c.id}) }}"
 											data-preset-title="{{ c.name }}"
 										>
-											{{ 'tt.entries.export_btn'|trans }}
+											{{ 'tt.entries.export_btn'|trans({}, 'timetracking') }}
 										</button>
 										<button
 											type="button"
@@ -123,7 +123,7 @@
 											data-form-action="{{ path('app_tt_customer_report', {id: c.id}) }}"
 											data-preset-title="{{ c.name }}"
 										>
-											{{ 'tt.entries.report_btn'|trans }}
+											{{ 'tt.entries.report_btn'|trans({}, 'timetracking') }}
 										</button>
                                     </form>
                                 </div>
@@ -138,39 +138,39 @@
 
                                 <div class="form-grid">
                                     <div class="form-group">
-                                        <label>{{ 'tt.customers.name_label'|trans({'%label%': dyddit_labels.level1_singular}) }}</label>
+                                        <label>{{ 'tt.customers.name_label'|trans({'%label%': dyddit_labels.level1_singular}, 'timetracking') }}</label>
                                         <input type="text" name="name" value="{{ c.name }}" required maxlength="150">
                                     </div>
                                     <div class="form-group">
-                                        <label>{{ 'tt.customers.number_label'|trans }}</label>
+                                        <label>{{ 'tt.customers.number_label'|trans({}, 'timetracking') }}</label>
                                         <input type="text" name="customer_number" value="{{ c.customerNumber }}" maxlength="60">
                                     </div>
                                     <div class="form-group">
-                                        <label>{{ 'tt.customers.hourly_rate_label'|trans }}</label>
+                                        <label>{{ 'tt.customers.hourly_rate_label'|trans({}, 'timetracking') }}</label>
                                         <input type="text" name="hourly_rate" inputmode="decimal" value="{{ c.hourlyRateRaw }}">
                                     </div>
                                     <div class="form-group">
-                                        <label>{{ 'tt.customers.currency_label'|trans }}</label>
+                                        <label>{{ 'tt.customers.currency_label'|trans({}, 'timetracking') }}</label>
                                         <input type="text" name="currency" value="{{ c.currency }}" maxlength="5">
                                     </div>
                                 </div>
 
-                                <button type="submit" class="btn btn--small">{{ 'tt.save_changes_btn'|trans }}</button>
+                                <button type="submit" class="btn btn--small">{{ 'tt.save_changes_btn'|trans({}, 'timetracking') }}</button>
                             </form>
                         {% endif %}
 
                         {% if access == 'owner' and (other_admins is not empty or c.shares is not empty) %}
                             <div class="share-box">
-                                <strong>{{ 'tt.share.section_title'|trans }}:</strong>
+                                <strong>{{ 'tt.share.section_title'|trans({}, 'timetracking') }}:</strong>
                                 {% for share in c.shares %}
                                     <span class="share-chip">
-                                        {{ share.sharedWith.displayName }} ({{ share.isWritable ? 'tt.share.perm_write'|trans : 'tt.share.perm_read'|trans }})
+                                        {{ share.sharedWith.displayName }} ({{ share.isWritable ? 'tt.share.perm_write'|trans({}, 'timetracking') : 'tt.share.perm_read'|trans({}, 'timetracking') }})
                                         <form method="post" class="inline-form">
                                             <input type="hidden" name="_token" value="{{ csrf_token('tt_customers') }}">
                                             <input type="hidden" name="_action" value="remove_share">
                                             <input type="hidden" name="customer_id" value="{{ c.id }}">
                                             <input type="hidden" name="share_id" value="{{ share.id }}">
-                                            <button type="submit" class="share-chip__remove" title="{{ 'tt.share.remove_btn'|trans }}">×</button>
+                                            <button type="submit" class="share-chip__remove" title="{{ 'tt.share.remove_btn'|trans({}, 'timetracking') }}">×</button>
                                         </form>
                                     </span>
                                 {% endfor %}
@@ -188,12 +188,12 @@
                                         </select>
 
                                         <select name="permission" class="select--compact">
-                                            <option value="read">{{ 'tt.share.perm_read'|trans }}</option>
-                                            <option value="write">{{ 'tt.share.perm_write'|trans }}</option>
+                                            <option value="read">{{ 'tt.share.perm_read'|trans({}, 'timetracking') }}</option>
+                                            <option value="write">{{ 'tt.share.perm_write'|trans({}, 'timetracking') }}</option>
                                         </select>
 
                                         <button type="submit" class="btn btn--secondary btn--xs">
-                                            {{ 'tt.share.add_btn'|trans }}
+                                            {{ 'tt.share.add_btn'|trans({}, 'timetracking') }}
                                         </button>
                                     </form>
                                 {% endif %}
@@ -208,28 +208,28 @@
         <div class="dyddit-modal__inner">
             <div class="dyddit-modal__header">
                 <div>
-                    <h2 class="dyddit-modal__title">{{ 'tt.report.export_modal_title'|trans }}</h2>
+                    <h2 class="dyddit-modal__title">{{ 'tt.report.export_modal_title'|trans({}, 'timetracking') }}</h2>
                     <p class="modal-subtitle" data-modal-subtitle hidden></p>
                 </div>
-                <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+                <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans({}, 'timetracking') }}">×</button>
             </div>
 
             <form method="get" action="" class="dyddit-modal__body">
                 <div class="form-group">
-                    <label for="cust_export_format">{{ 'tt.report.format_label'|trans }}</label>
+                    <label for="cust_export_format">{{ 'tt.report.format_label'|trans({}, 'timetracking') }}</label>
                     <select id="cust_export_format" name="format">
-                        <option value="xlsx">{{ 'tt.report.format_xlsx'|trans }}</option>
-                        <option value="ods">{{ 'tt.report.format_ods'|trans }}</option>
+                        <option value="xlsx">{{ 'tt.report.format_xlsx'|trans({}, 'timetracking') }}</option>
+                        <option value="ods">{{ 'tt.report.format_ods'|trans({}, 'timetracking') }}</option>
                     </select>
                 </div>
 
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="cust_export_from">{{ 'tt.report.from_label'|trans }}</label>
+                        <label for="cust_export_from">{{ 'tt.report.from_label'|trans({}, 'timetracking') }}</label>
                         <input type="date" id="cust_export_from" name="from">
                     </div>
                     <div class="form-group">
-                        <label for="cust_export_to">{{ 'tt.report.to_label'|trans }}</label>
+                        <label for="cust_export_to">{{ 'tt.report.to_label'|trans({}, 'timetracking') }}</label>
                         <input type="date" id="cust_export_to" name="to">
                     </div>
                 </div>
@@ -237,13 +237,13 @@
                 <div class="form-group">
                     <label class="checkbox-label">
                         <input type="checkbox" name="only_open" value="1">
-                        <span>{{ 'tt.report.only_unbilled_label'|trans }}</span>
+                        <span>{{ 'tt.report.only_unbilled_label'|trans({}, 'timetracking') }}</span>
                     </label>
                 </div>
 
                 <div class="dyddit-modal__footer">
-                    <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
-                    <button type="submit" class="btn btn--small">{{ 'tt.report.download_btn'|trans }}</button>
+                    <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans({}, 'timetracking') }}</button>
+                    <button type="submit" class="btn btn--small">{{ 'tt.report.download_btn'|trans({}, 'timetracking') }}</button>
                 </div>
             </form>
         </div>
@@ -253,10 +253,10 @@
         <div class="dyddit-modal__inner">
             <div class="dyddit-modal__header">
                 <div>
-                    <h2 class="dyddit-modal__title">{{ 'tt.report.pdf_modal_title'|trans }}</h2>
+                    <h2 class="dyddit-modal__title">{{ 'tt.report.pdf_modal_title'|trans({}, 'timetracking') }}</h2>
                     <p class="modal-subtitle" data-modal-subtitle hidden></p>
                 </div>
-                <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+                <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans({}, 'timetracking') }}">×</button>
             </div>
 
             <form method="get" action="" class="dyddit-modal__body">
@@ -264,11 +264,11 @@
 
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="cust_report_from">{{ 'tt.report.from_label'|trans }}</label>
+                        <label for="cust_report_from">{{ 'tt.report.from_label'|trans({}, 'timetracking') }}</label>
                         <input type="date" id="cust_report_from" name="from">
                     </div>
                     <div class="form-group">
-                        <label for="cust_report_to">{{ 'tt.report.to_label'|trans }}</label>
+                        <label for="cust_report_to">{{ 'tt.report.to_label'|trans({}, 'timetracking') }}</label>
                         <input type="date" id="cust_report_to" name="to">
                     </div>
                 </div>
@@ -276,13 +276,13 @@
                 <div class="form-group">
                     <label class="checkbox-label">
                         <input type="checkbox" name="only_open" value="1">
-                        <span>{{ 'tt.report.only_unbilled_label'|trans }}</span>
+                        <span>{{ 'tt.report.only_unbilled_label'|trans({}, 'timetracking') }}</span>
                     </label>
                 </div>
 
                 <div class="dyddit-modal__footer">
-                    <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
-                    <button type="submit" class="btn btn--small">{{ 'tt.report.create_pdf_btn'|trans }}</button>
+                    <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans({}, 'timetracking') }}</button>
+                    <button type="submit" class="btn btn--small">{{ 'tt.report.create_pdf_btn'|trans({}, 'timetracking') }}</button>
                 </div>
             </form>
         </div>

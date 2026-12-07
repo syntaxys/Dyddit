@@ -1,0 +1,106 @@
+settings:
+    general:
+        title: Grundeinstellungen
+        description: 'Pflege hier deine persönlichen Angaben, Kontaktkanäle und deine bevorzugte Sprache.'
+        section_personal: 'Persönliche Angaben'
+        salutation: 'Bevorzugte Anrede'
+        salutation_du: 'Du (informell)'
+        salutation_sie: 'Sie (formell)'
+        pronouns: Pronomen
+        pronouns_placeholder: 'z. B. er/ihm, sie/ihr, they/them'
+        academic_title: Titel
+        academic_title_placeholder: 'z. B. Dr., Prof.'
+        job_role: 'Funktion / Position'
+        job_role_placeholder: 'z. B. Projektleitung, Entwicklung'
+        first_name: Vorname
+        last_name: Nachname
+        preferred_locale: 'Bevorzugte Sprache'
+        section_contacts: Kontaktkanäle
+        contact_phone: 'Telefon (Festnetz)'
+        contact_mobile: Mobiltelefon
+        contact_telegram: Telegram
+        contact_signal: Signal
+        contact_matrix: Matrix
+        submit: 'Einstellungen speichern'
+        saved: 'Deine Grundeinstellungen wurden erfolgreich gespeichert.'
+        section_emails: E-Mail-Adressen
+        primary_email: 'Primäre E-Mail-Adresse (Login)'
+        backup_email: 'Backup-E-Mail-Adresse (optional)'
+        verified: Bestätigt
+        unverified: 'Nicht bestätigt'
+        pending_verification: 'Bestätigungs-E-Mail an %email% gesendet. Bitte klicke auf den Link in der E-Mail.'
+        send_verification_btn: 'Bestätigungs-E-Mail senden'
+        verification_sent: 'Eine Bestätigungs-E-Mail wurde an %email% gesendet.'
+        verification_subject: 'Dyddit – Bitte bestätige deine E-Mail-Adresse'
+        verification_body: "Hallo %name%,\n\nbitte bestätige deine E-Mail-Adresse für Dyddit über folgenden Link (24 Stunden gültig):\n\n%url%\n\nFalls du diese Änderung nicht angefordert hast, kannst du diese Nachricht ignorieren."
+        email_verified_success: 'Deine E-Mail-Adresse wurde erfolgreich bestätigt.'
+        email_already_in_use: 'Diese E-Mail-Adresse wird bereits von einem anderen Benutzerkonto verwendet.'
+        backup_email_same_as_primary: 'Die Backup-E-Mail-Adresse muss sich von der primären E-Mail-Adresse unterscheiden.'
+    security:
+        title: 'Sicherheit & Passwort'
+        description: 'Verwalte hier dein optionales Passwort als zusätzliche Anmeldemethode neben deinen Passkeys. Dein Benutzername ist Deine primäre E-Mailadresse.'
+        section_password: 'Klassisches Passwort'
+        password_status_active: 'Für dein Konto ist aktuell ein Passwort hinterlegt.'
+        password_status_none: 'Für dein Konto ist aktuell kein Passwort hinterlegt (reine Passkey-Anmeldung).'
+        new_password: 'Neues Passwort (mind. 10 Zeichen)'
+        confirm_password: 'Passwort wiederholen'
+        save_password_btn: 'Passwort speichern'
+        remove_password_btn: 'Passwort entfernen'
+        password_saved: 'Dein Passwort wurde erfolgreich aktualisiert.'
+        password_removed: 'Dein Passwort wurde entfernt. Die Anmeldung erfolgt weiterhin per Passkey.'
+        cannot_remove_last_auth: 'Das Passwort kann nicht entfernt werden, solange kein Passkey hinterlegt ist.'
+        aside_help: 'Aktuell hinterlegte Passkeys für dein Konto: %count%. Du kannst dich jederzeit wahlweise per Passkey oder per E-Mail & Passwort anmelden.'
+        section_passkeys: 'Hinterlegte Passkeys'
+        passkeys_description: 'Passkeys ermöglichen eine sichere Anmeldung per Touch ID, Face ID, Windows Hello oder Hardware-Sicherheitsschlüssel.'
+        add_passkey_btn: 'Neuen Passkey hinzufügen'
+        no_passkeys: 'Es sind aktuell keine Passkeys für dein Konto hinterlegt.'
+        passkey_default_name: 'Passkey %index%'
+        passkey_default_name_dated: 'Passkey %index% (vom %date%)'
+        passkey_created_at: 'Erstellt am %date%'
+        passkey_label_placeholder: 'z. B. MacBook Touch ID, YubiKey'
+        rename_passkey_btn: Speichern
+        delete_passkey_btn: Entfernen
+        delete_passkey_confirm: 'Möchtest du diesen Passkey wirklich entfernen? Du kannst dich mit diesem Gerät danach nicht mehr ohne Weiteres anmelden.'
+        passkey_added: 'Neuer Passkey erfolgreich registriert! Du kannst ihm unten direkt einen aussagekräftigen Namen geben.'
+        passkey_renamed: 'Der Name des Passkeys wurde gespeichert.'
+        passkey_deleted: 'Der Passkey wurde erfolgreich entfernt.'
+        passkey_current_badge: 'Aktuell verwendet'
+        passkey_created: 'Erstellt: %date%'
+        passkey_last_used: 'Zuletzt genutzt: %date%'
+        cannot_delete_last_auth: 'Der letzte Passkey kann nicht entfernt werden, solange kein Passwort hinterlegt ist.'
+        passkey_unsupported: 'Dein Browser unterstützt die moderne Passkey-Verwaltung leider nicht.'
+backup:
+    title: Datensicherung
+    description: 'Erstelle eine konsistente Sicherungskopie der gesamten SQLite-Datenbank als komprimiertes ZIP-Archiv für deine lokale Ablage.'
+    db_size_label: 'Aktuelle Datenbankgröße'
+    download_button: 'Datenbank-Backup jetzt herunterladen (.zip)'
+    restore_title: 'Wiederherstellung im Notfall (Worst Case)'
+    restore_intro: 'Sollte die Installation beschädigt sein oder auf einen neuen Server umziehen, stellst du deine Daten so wieder her:'
+    restore_step_1: 'Entpacke die Datei data.db aus dem heruntergeladenen Backup-ZIP-Archiv.'
+    restore_step_2: 'Sichere vorsichtshalber eine eventuell noch vorhandene var/data.db auf dem Server.'
+    restore_step_3: 'Kopiere die entpackte data.db in das Verzeichnis var/data.db deiner Dyddit-Installation.'
+    restore_step_4: 'Stelle sicher, dass der Webserver-Benutzer (z. B. www-data) Schreibrechte sowohl auf den Ordner var/ als auch auf die Datei var/data.db besitzt.'
+    manual_title: 'Manuelle Sicherung'
+    send_email_button: 'Jetzt per E-Mail an %email% senden'
+    email:
+        smtp_not_configured_hint: 'Hinweis: Konfiguriere zuerst den E-Mail-Versand (SMTP), um Sicherungen manuell oder automatisch per E-Mail zu versenden.'
+        smtp_required: 'Der E-Mail-Versand (SMTP) ist noch nicht eingerichtet.'
+        sent_success: 'Die Datenbanksicherung wurde erfolgreich als ZIP-Anhang an %email% gesendet.'
+        sent_error: 'Fehler beim Versenden des Backups: %error%'
+        manual_subject: 'Dyddit – Manuelle Datenbanksicherung (%date%)'
+        manual_body: "Hallo,\n\nim Anhang befindet sich die angeforderte Datenbanksicherung von Dyddit.\n\nZeitpunkt: %date%\nDateiname: %filename%\nGröße: %size%\n\nViele Grüße"
+        auto_subject: 'Dyddit – Automatische Datenbanksicherung (%date%)'
+        auto_body: "Hallo,\n\nim Anhang befindet sich die turnusmäßige Datenbanksicherung von Dyddit.\n\nZeitpunkt: %date%\nDateiname: %filename%\nGröße: %size%\n\nViele Grüße"
+    auto:
+        title: 'Automatische Sicherung per E-Mail (ohne Cronjob)'
+        description: 'Dyddit prüft bei regulären Seitenaufrufen im Hintergrund (nach Auslieferung der Seite), ob eine Sicherung fällig ist, und versendet die komprimierte Datenbank automatisch per E-Mail.'
+        enabled_label: 'Automatischen Backup-Versand per E-Mail aktivieren'
+        interval_label: Sicherungs-Intervall
+        interval_daily: 'Täglich (alle 24 Stunden)'
+        interval_weekly: 'Wöchentlich (alle 7 Tage)'
+        interval_monthly: 'Monatlich (alle 30 Tage)'
+        recipient_label: Empfänger-E-Mail-Adresse
+        last_sent_label: 'Letzter automatischer Versand'
+        last_sent_never: 'Bisher noch kein automatischer Versand'
+        save_button: 'Automatik-Einstellungen speichern'
+        saved: 'Die Einstellungen für das automatische E-Mail-Backup wurden gespeichert.'

@@ -1,0 +1,56 @@
+auth:
+    setup:
+        title: Admin-Setup
+        description: 'Willkommen! Lege jetzt den Haupt-Admin an. Es wird kein Passwort gespeichert – dein Gerät erstellt stattdessen einen sicheren Passkey.'
+        name_label: 'Dein Name'
+        name_placeholder: 'z. B. Max Mustermann'
+        email_label: E-Mail-Adresse
+        email_placeholder: user@domain.tld
+        submit: 'Admin-Passkey erstellen'
+    docs_link: 'Dokumentation & Hilfe'
+    login:
+        title: Anmeldung
+        description: 'Melde dich mit deinem hinterlegten Passkey (Touch ID / Face ID / Sicherheitsschlüssel) an.'
+        submit: 'Mit Passkey anmelden'
+        or_password: 'oder klassisch anmelden'
+        password_label: Passwort
+        password_submit: 'Mit E-Mail & Passwort anmelden'
+        forgot_password: 'Passwort vergessen?'
+        back_to_login: '← Zurück zur Anmeldung'
+    reset:
+        title: 'Passwort zurücksetzen'
+        forgot_description: 'Gib deine primäre oder Backup-E-Mail-Adresse ein. Wir senden dir einen Link zum Zurücksetzen deines Passworts.'
+        forgot_submit: 'Reset-Link anfordern'
+        request_sent: 'Falls ein passendes Benutzerkonto existiert, wurde ein Link zum Zurücksetzen des Passworts versendet.'
+        new_password_description: 'Lege ein neues Passwort (mindestens 10 Zeichen) für %name% fest.'
+        new_password_label: 'Neues Passwort'
+        confirm_password_label: 'Passwort wiederholen'
+        save_submit: 'Neues Passwort speichern'
+        password_too_short: 'Das Passwort muss mindestens 10 Zeichen lang sein.'
+        password_mismatch: 'Die eingegebenen Passwörter stimmen nicht überein.'
+        password_updated: 'Dein Passwort wurde erfolgreich gespeichert. Du kannst dich jetzt anmelden.'
+        email_subject: 'Dyddit – Passwort zurücksetzen'
+        email_body: "Hallo %name%,\n\nüber folgenden Link kannst du ein neues Passwort für Dyddit festlegen (1 Stunde gültig):\n\n%url%\n\nFalls du kein neues Passwort angefordert hast, kannst du diese Nachricht ignorieren."
+    error:
+        options_failed: 'Server-Fehler beim Vorbereiten des Passkeys.'
+        register_failed: 'Passkey konnte nicht gespeichert werden.'
+        register_aborted: 'Passkey-Erstellung abgebrochen.'
+        login_options_failed: 'Login-Optionen konnten nicht geladen werden.'
+        login_failed: 'Anmeldung fehlgeschlagen.'
+        login_aborted: 'Anmeldung abgebrochen.'
+        account_disabled: 'Dieses Benutzerkonto ist deaktiviert.'
+    invite:
+        title: 'Einladung annehmen'
+        description: 'Willkommen bei Dyddit! Lege jetzt einen Passkey für %email% an, um dein Konto zu aktivieren.'
+        submit: 'Passkey erstellen & Konto aktivieren'
+        invalid_or_expired: 'Dieser Einladungslink ist ungültig oder bereits abgelaufen.'
+        password_activated: 'Dein Konto wurde aktiviert und dein Passwort gespeichert. Du kannst dich jetzt anmelden.'
+        already_logged_in: 'Du bist aktuell als %email% angemeldet. Möchtest du dich abmelden, um diese Einladung anzunehmen?'
+        logout_and_accept_btn: 'Abmelden & Einladung annehmen'
+        stay_logged_in_btn: 'Angemeldet bleiben'
+        or_password_description: 'Alternativ kannst du dein Konto auch mit einem Passwort aktivieren:'
+        password_submit: 'Mit Passwort aktivieren'
+    recovery:
+        title: Admin-Wiederherstellung
+        description: 'Wiederherstellung für %name%. Prüfe oder aktualisiere deine E-Mail-Adresse und erstelle einen neuen Passkey.'
+        submit: 'Neuen Passkey erstellen & anmelden'

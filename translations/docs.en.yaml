@@ -1,0 +1,7 @@
+docs:
+    title: Documentation
+    manual_title: Manual
+    toc_aria: 'Table of contents'
+    language_switch: 'Switch language'
+    back_dashboard: '← Back to Dashboard'
+    back_login: '← Back to Sign-In'

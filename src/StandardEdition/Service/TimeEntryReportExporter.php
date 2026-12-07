@@ -42,7 +42,7 @@ class TimeEntryReportExporter
         $ext = ($format === 'ods') ? 'ods' : 'xlsx';
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle(mb_substr($this->translator->trans('tt.report.sheet_title', array(), null, $locale), 0, 31));
+        $sheet->setTitle(mb_substr($this->translator->trans('tt.report.sheet_title', array(), 'timetracking', $locale), 0, 31));
 
         $level1Label = $this->labelProvider->getHierarchyLabel('level1_singular', $locale);
         $level2Label = $this->labelProvider->getHierarchyLabel('level2_singular', $locale);
@@ -61,7 +61,7 @@ class TimeEntryReportExporter
 
         if ($dateFrom !== null || $dateTo !== null) {
             $periodLabel = sprintf('%s: %s – %s',
-                $this->translator->trans('tt.report.period_label', array(), null, $locale),
+                $this->translator->trans('tt.report.period_label', array(), 'timetracking', $locale),
                 $dateFrom ?? '…',
                 $dateTo ?? '…'
             );
@@ -70,20 +70,20 @@ class TimeEntryReportExporter
 
         $headerRow = 5;
         $headers = array(
-            $this->translator->trans('tt.entries.date_label', array(), null, $locale),
-            $this->translator->trans('tt.report.col_time_range', array(), null, $locale),
-            $this->translator->trans('tt.report.col_hours', array(), null, $locale),
-            $this->translator->trans('tt.entries.description_label', array(), null, $locale),
+            $this->translator->trans('tt.entries.date_label', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.report.col_time_range', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.report.col_hours', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.entries.description_label', array(), 'timetracking', $locale),
         );
 
         if ($isAdminView) {
-            $headers[] = $this->translator->trans('tt.report.col_user', array(), null, $locale);
-            $headers[] = $this->translator->trans('tt.entries.billable_label', array(), null, $locale);
-            $headers[] = $this->translator->trans('tt.report.col_rate', array(), null, $locale);
-            $headers[] = $this->translator->trans('tt.report.col_amount', array(), null, $locale);
-            $headers[] = $this->translator->trans('tt.report.col_status', array(), null, $locale);
+            $headers[] = $this->translator->trans('tt.report.col_user', array(), 'timetracking', $locale);
+            $headers[] = $this->translator->trans('tt.entries.billable_label', array(), 'timetracking', $locale);
+            $headers[] = $this->translator->trans('tt.report.col_rate', array(), 'timetracking', $locale);
+            $headers[] = $this->translator->trans('tt.report.col_amount', array(), 'timetracking', $locale);
+            $headers[] = $this->translator->trans('tt.report.col_status', array(), 'timetracking', $locale);
         } else {
-            $headers[] = $this->translator->trans('tt.report.col_status', array(), null, $locale);
+            $headers[] = $this->translator->trans('tt.report.col_status', array(), 'timetracking', $locale);
         }
 
         foreach ($headers as $idx => $h) {
@@ -116,15 +116,15 @@ class TimeEntryReportExporter
                 $sheet->setCellValue('F' . $row, $this->translator->trans($entry->isBillable() ? 'tt.report.yes' : 'tt.report.no', array(), null, $locale));
                 $sheet->setCellValue('G' . $row, $entry->getAppliedHourlyRate() ?? 0.0);
                 $sheet->setCellValue('H' . $row, $amount);
-                $sheet->setCellValue('I' . $row, $entry->isCustomerBilled() ? $this->translator->trans('tt.entries.billed_badge', array(), null, $locale) : '');
+                $sheet->setCellValue('I' . $row, $entry->isCustomerBilled() ? $this->translator->trans('tt.entries.billed_badge', array(), 'timetracking', $locale) : '');
             } else {
-                $sheet->setCellValue('E' . $row, $entry->isMemberPaid() ? $this->translator->trans('tt.entries.paid_badge', array(), null, $locale) : '');
+                $sheet->setCellValue('E' . $row, $entry->isMemberPaid() ? $this->translator->trans('tt.entries.paid_badge', array(), 'timetracking', $locale) : '');
             }
             $row++;
         }
 
         $lastCol = Coordinate::stringFromColumnIndex(count($headers));
-        $sheet->setCellValue('A' . $row, $this->translator->trans('tt.report.total_label', array(), null, $locale));
+        $sheet->setCellValue('A' . $row, $this->translator->trans('tt.report.total_label', array(), 'timetracking', $locale));
         $sheet->setCellValue('C' . $row, round($totalMinutes / 60, 2));
         $sheet->getStyle('A' . $row . ':' . $lastCol . $row)->getFont()->setBold(true);
         if ($isAdminView) {
@@ -186,8 +186,8 @@ class TimeEntryReportExporter
                 'amount' => $amount,
                 'currency' => $entry->getAppliedCurrency(),
                 'status_label' => $isAdminView
-                    ? ($entry->isCustomerBilled() ? $this->translator->trans('tt.entries.billed_badge', array(), null, $locale) : '')
-                    : ($entry->isMemberPaid() ? $this->translator->trans('tt.entries.paid_badge', array(), null, $locale) : ''),
+                    ? ($entry->isCustomerBilled() ? $this->translator->trans('tt.entries.billed_badge', array(), 'timetracking', $locale) : '')
+                    : ($entry->isMemberPaid() ? $this->translator->trans('tt.entries.paid_badge', array(), 'timetracking', $locale) : ''),
             );
         }
 
@@ -234,7 +234,7 @@ class TimeEntryReportExporter
         $ext = ($format === 'ods') ? 'ods' : 'xlsx';
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
-        $sheet->setTitle(mb_substr($this->translator->trans('tt.report.sheet_title', array(), null, $locale), 0, 31));
+        $sheet->setTitle(mb_substr($this->translator->trans('tt.report.sheet_title', array(), 'timetracking', $locale), 0, 31));
 
         $level1Label = $this->labelProvider->getHierarchyLabel('level1_singular', $locale);
         $level2Label = $this->labelProvider->getHierarchyLabel('level2_singular', $locale);
@@ -246,7 +246,7 @@ class TimeEntryReportExporter
         if ($dateFrom !== null || $dateTo !== null) {
             $sheet->setCellValue('A2', sprintf(
                 '%s: %s – %s',
-                $this->translator->trans('tt.report.period_label', array(), null, $locale),
+                $this->translator->trans('tt.report.period_label', array(), 'timetracking', $locale),
                 $dateFrom ?? '…',
                 $dateTo ?? '…'
             ));
@@ -254,17 +254,17 @@ class TimeEntryReportExporter
 
         $headerRow = 4;
         $headers = array(
-            $this->translator->trans('tt.entries.date_label', array(), null, $locale),
-            $this->translator->trans('tt.report.col_time_range', array(), null, $locale),
+            $this->translator->trans('tt.entries.date_label', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.report.col_time_range', array(), 'timetracking', $locale),
             $level2Label,
             $level3Label,
-            $this->translator->trans('tt.report.col_hours', array(), null, $locale),
-            $this->translator->trans('tt.entries.description_label', array(), null, $locale),
-            $this->translator->trans('tt.report.col_user', array(), null, $locale),
-            $this->translator->trans('tt.entries.billable_label', array(), null, $locale),
-            $this->translator->trans('tt.report.col_rate', array(), null, $locale),
-            $this->translator->trans('tt.report.col_amount', array(), null, $locale),
-            $this->translator->trans('tt.report.col_status', array(), null, $locale),
+            $this->translator->trans('tt.report.col_hours', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.entries.description_label', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.report.col_user', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.entries.billable_label', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.report.col_rate', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.report.col_amount', array(), 'timetracking', $locale),
+            $this->translator->trans('tt.report.col_status', array(), 'timetracking', $locale),
         );
 
         foreach ($headers as $idx => $h) {
@@ -295,15 +295,15 @@ class TimeEntryReportExporter
             $sheet->setCellValue('E' . $row, $hours);
             $sheet->setCellValue('F' . $row, $entry->getDescription());
             $sheet->setCellValue('G' . $row, $entry->getUser()->getDisplayName());
-            $sheet->setCellValue('H' . $row, $this->translator->trans($entry->isBillable() ? 'tt.report.yes' : 'tt.report.no', array(), null, $locale));
+            $sheet->setCellValue('H' . $row, $this->translator->trans($entry->isBillable() ? 'tt.report.yes' : 'tt.report.no', array(), 'timetracking', $locale));
             $sheet->setCellValue('I' . $row, $entry->getAppliedHourlyRate() ?? 0.0);
             $sheet->setCellValue('J' . $row, $amount);
-            $sheet->setCellValue('K' . $row, $entry->isCustomerBilled() ? $this->translator->trans('tt.entries.billed_badge', array(), null, $locale) : '');
+            $sheet->setCellValue('K' . $row, $entry->isCustomerBilled() ? $this->translator->trans('tt.entries.billed_badge', array(), 'timetracking', $locale) : '');
             $row++;
         }
 
         $lastCol = Coordinate::stringFromColumnIndex(count($headers));
-        $sheet->setCellValue('A' . $row, $this->translator->trans('tt.report.total_label', array(), null, $locale));
+        $sheet->setCellValue('A' . $row, $this->translator->trans('tt.report.total_label', array(), 'timetracking', $locale));
         $sheet->setCellValue('E' . $row, round($totalMinutes / 60, 2));
         $sheet->setCellValue('J' . $row, round($totalAmount, 2));
         $sheet->getStyle('A' . $row . ':' . $lastCol . $row)->getFont()->setBold(true);
@@ -362,7 +362,7 @@ class TimeEntryReportExporter
                 'rate' => $entry->getAppliedHourlyRate(),
                 'amount' => $amount,
                 'currency' => $entry->getAppliedCurrency(),
-                'status_label' => $entry->isCustomerBilled() ? $this->translator->trans('tt.entries.billed_badge', array(), null, $locale) : '',
+                'status_label' => $entry->isCustomerBilled() ? $this->translator->trans('tt.entries.billed_badge', array(), 'timetracking', $locale) : '',
             );
         }
 

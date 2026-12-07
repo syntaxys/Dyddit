@@ -62,7 +62,7 @@ class EmailSettingsController extends AbstractController
                     $settings->set('smtp.password', $cipher->encrypt($password));
                 }
 
-                $this->addFlash('success', $translator->trans('admin.email.saved'));
+                $this->addFlash('success', $translator->trans('admin.email.saved', [], 'admin'));
 
                 return $this->redirectToRoute('app_admin_email');
             }
@@ -74,7 +74,7 @@ class EmailSettingsController extends AbstractController
 
                 $recipient = trim((string) $request->request->get('test_recipient'));
                 if (!filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
-                    $this->addFlash('error', $translator->trans('admin.email.test_invalid_recipient'));
+                    $this->addFlash('error', $translator->trans('admin.email.test_invalid_recipient', [], 'admin'));
 
                     return $this->redirectToRoute('app_admin_email');
                 }
@@ -82,11 +82,11 @@ class EmailSettingsController extends AbstractController
                 try {
                     $bodyText = $translator->trans('admin.email.test_body', [
                         '%host%' => (string) $settings->get('smtp.host', ''),
-                    ]);
+                    ], 'admin');
 
                     $email = $mailer->createEmail()
                         ->to($recipient)
-                        ->subject($translator->trans('admin.email.test_subject'))
+                        ->subject($translator->trans('admin.email.test_subject', [], 'admin'))
                         ->text($bodyText);
 
                     if (trim((string) $settings->get('smtp.signature_html', '')) !== '') {
@@ -94,9 +94,9 @@ class EmailSettingsController extends AbstractController
                     }
 
                     $mailer->send($email);
-                    $this->addFlash('success', $translator->trans('admin.email.test_sent', ['%recipient%' => $recipient]));
+                    $this->addFlash('success', $translator->trans('admin.email.test_sent', ['%recipient%' => $recipient], 'admin'));
                 } catch (\Throwable $e) {
-                    $this->addFlash('error', $translator->trans('admin.email.test_failed', ['%error%' => $e->getMessage()]));
+                    $this->addFlash('error', $translator->trans('admin.email.test_failed', ['%error%' => $e->getMessage()], 'admin'));
                 }
 
                 return $this->redirectToRoute('app_admin_email');

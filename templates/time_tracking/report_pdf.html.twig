@@ -25,7 +25,7 @@
 </head>
 <body>
     <div class="header">
-        <div class="brand">{{ 'app.name'|trans }} · {{ 'tt.report.document_title'|trans }}</div>
+        <div class="brand">{{ 'app.name'|trans }} · {{ 'tt.report.document_title'|trans({}, 'timetracking') }}</div>
         <h1>{{ report_title }}</h1>
         <div class="meta">
             {% if not is_customer_report %}
@@ -33,28 +33,28 @@
                 · {{ dyddit_labels.level2_singular }}: <strong>{{ task.project.name }}</strong><br>
             {% endif %}
             {% if date_from or date_to %}
-                {{ 'tt.report.period_label'|trans }}: <strong>{{ date_from ?: '…' }} – {{ date_to ?: '…' }}</strong> ·
+                {{ 'tt.report.period_label'|trans({}, 'timetracking') }}: <strong>{{ date_from ?: '…' }} – {{ date_to ?: '…' }}</strong> ·
             {% endif %}
-            {{ 'tt.report.generated_at'|trans }}: {{ generated_at }}
+            {{ 'tt.report.generated_at'|trans({}, 'timetracking') }}: {{ generated_at }}
         </div>
     </div>
 
     <table>
         <thead>
             <tr>
-                <th class="nowrap">{{ 'tt.entries.date_label'|trans }}</th>
-                <th class="nowrap">{{ 'tt.report.col_time_range'|trans }}</th>
+                <th class="nowrap">{{ 'tt.entries.date_label'|trans({}, 'timetracking') }}</th>
+                <th class="nowrap">{{ 'tt.report.col_time_range'|trans({}, 'timetracking') }}</th>
                 {% if is_customer_report %}
                     <th>{{ dyddit_labels.level2_singular }}</th>
                     <th>{{ dyddit_labels.level3_singular }}</th>
                 {% endif %}
-                <th class="num">{{ 'tt.report.col_duration'|trans }}</th>
-                <th>{{ 'tt.entries.description_label'|trans }}</th>
+                <th class="num">{{ 'tt.report.col_duration'|trans({}, 'timetracking') }}</th>
+                <th>{{ 'tt.entries.description_label'|trans({}, 'timetracking') }}</th>
                 {% if is_admin_view %}
-                    <th>{{ 'tt.report.col_user'|trans }}</th>
-                    <th class="num">{{ 'tt.report.col_amount'|trans }}</th>
+                    <th>{{ 'tt.report.col_user'|trans({}, 'timetracking') }}</th>
+                    <th class="num">{{ 'tt.report.col_amount'|trans({}, 'timetracking') }}</th>
                 {% endif %}
-                <th>{{ 'tt.report.col_status'|trans }}</th>
+                <th>{{ 'tt.report.col_status'|trans({}, 'timetracking') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -82,11 +82,11 @@
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="{{ is_customer_report ? 9 : (is_admin_view ? 7 : 5) }}">{{ 'tt.entries.empty'|trans }}</td>
+                    <td colspan="{{ is_customer_report ? 9 : (is_admin_view ? 7 : 5) }}">{{ 'tt.entries.empty'|trans({}, 'timetracking') }}</td>
                 </tr>
             {% endfor %}
             <tr class="total-row">
-                <td colspan="{{ is_customer_report ? 4 : 2 }}">{{ 'tt.report.total_label'|trans }}</td>
+                <td colspan="{{ is_customer_report ? 4 : 2 }}">{{ 'tt.report.total_label'|trans({}, 'timetracking') }}</td>
                 <td class="num">{{ total_duration }}</td>
                 <td></td>
                 {% if is_admin_view %}
@@ -99,9 +99,9 @@
     </table>
 
     <div class="signatures">
-        <div class="sig-box">{{ 'tt.report.signature_provider'|trans }}</div>
+        <div class="sig-box">{{ 'tt.report.signature_provider'|trans({}, 'timetracking') }}</div>
         <div class="sig-spacer"></div>
-        <div class="sig-box">{{ 'tt.report.signature_client'|trans }}</div>
+        <div class="sig-box">{{ 'tt.report.signature_client'|trans({}, 'timetracking') }}</div>
     </div>
 
     <div class="footer">

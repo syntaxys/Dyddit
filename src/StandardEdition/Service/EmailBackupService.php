@@ -116,7 +116,7 @@ class EmailBackupService
                     '%date%' => $nowFormatted,
                     '%filename%' => $downloadName,
                     '%size%' => $sizeKb . ' KB',
-                ], null, $locale))
+                ], 'settings', $locale))
                 ->attachFromPath($zipPath, $downloadName, 'application/zip');
 
             $this->mailer->send($email);

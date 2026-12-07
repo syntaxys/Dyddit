@@ -1,0 +1,106 @@
+admin:
+    users:
+        title: 'User Management'
+        description: 'Manage user accounts, invitations, and role permissions.'
+        missing_content_admin_warning: 'Note: There is currently no active user with the role "%admin_role%" (ID 1). Super-Admins only manage system settings – create at least one %admin_role% so business content (customers, projects, tasks) can be managed.'
+        section_invite: 'Invite New User'
+        smtp_not_configured_hint: 'Note: SMTP is not configured yet. The user will be created and you can copy the invitation link directly from the list.'
+        name_label: 'Display Name'
+        email_label: 'Email Address'
+        role_label: Role
+        invite_submit: 'Invite User'
+        section_list: 'Existing Users'
+        status_active: Active
+        status_invited: 'Invitation Pending'
+        status_inactive: Disabled
+        you_badge: You
+        copy_invite_link: 'Copy invitation link'
+        copied: Copied!
+        copy_prompt: 'Copy invitation link:'
+        resend_invite_btn: 'Renew invitation'
+        save_role_btn: Save
+        activate_btn: Activate
+        deactivate_btn: Disable
+        section_role_labels: 'Role Labels (IDs 0, 1, 2)'
+        role_labels_description: 'Permission levels are fixed via IDs 0 (System Administration), 1 (Content Administration), and 2 (Members). You can customize their display names here.'
+        role_id_label: 'Label for Role ID %id%'
+        save_role_labels_btn: 'Save role labels'
+        role_labels_saved: 'Role labels have been saved.'
+        invalid_email: 'Please enter a valid email address.'
+        invalid_name: 'Please enter a display name.'
+        email_already_exists: 'This email address is already in use.'
+        invited_mail_sent: 'Invitation for %email% was created and sent via email.'
+        invited_no_mail: 'User %email% was created. You can copy the invitation link below.'
+        invitation_resent: 'A new invitation link has been sent to %email%.'
+        invitation_renewed_no_mail: 'A new invitation link was generated and can be copied below.'
+        role_updated: 'User role has been updated.'
+        cannot_downgrade_last_super_admin: 'The last active Super-Admin (ID 0) cannot be downgraded.'
+        cannot_deactivate_last_super_admin: 'The last active Super-Admin (ID 0) cannot be disabled.'
+        user_deactivated: 'The user account has been disabled.'
+        user_activated: 'The user account has been activated.'
+        invite_email_subject: 'Dyddit – Your Invitation'
+        invite_email_body: "Hello %name%,\n\nyou have been invited to Dyddit as \"%role%\". Use the following link to activate your account and set up your passkey (valid for 7 days):\n\n%url%\n\nBest regards"
+        aside_help: 'Role 0 manages the system and all users only. Role 1 manages business content and invites members (Role 2).'
+        delete_btn: Delete
+        delete_user_confirm: 'Are you sure you want to permanently delete the user account "%email%"? All associated passkeys will also be removed.'
+        user_deleted: 'The user account has been permanently deleted.'
+        cannot_delete_last_super_admin: 'The last active Super-Admin (ID 0) cannot be deleted.'
+    email:
+        title: 'Email Configuration (SMTP Relay)'
+        description: 'Configure your SMTP relay server credentials used to deliver system emails, invitations, and notifications.'
+        host_label: 'SMTP Host'
+        port_label: Port
+        encryption_label: Encryption
+        encryption_tls: 'STARTTLS (Port 587 – recommended)'
+        encryption_ssl: 'SSL / TLS (Port 465)'
+        encryption_none: 'None (Port 25)'
+        username_label: 'Username (optional)'
+        password_label: 'Password (optional)'
+        password_keep_hint: 'Password is stored encrypted. Leave empty to keep the current password.'
+        from_name_label: 'Sender Name'
+        from_email_label: 'Sender Email Address'
+        submit: 'Save settings'
+        saved: 'SMTP configuration has been saved.'
+        test_title: 'Test Connection'
+        test_description: 'Save your SMTP settings first, then send a test email to verify delivery.'
+        test_recipient_label: 'Test Email Recipient'
+        test_submit: 'Send Test Email'
+        test_invalid_recipient: 'Please enter a valid recipient email address.'
+        test_subject: 'Dyddit – SMTP Test Message'
+        test_body: "Hello,\n\nthis is an automated test email from your Dyddit instance sent via %host%.\n\nIf you can read this message, your email delivery is working properly."
+        test_sent: 'Test email was successfully sent to %recipient%.'
+        test_failed: 'Delivery failed: %error%'
+        aside_help: 'Your SMTP password is encrypted using your server secret (APP_SECRET) before being stored in the database. Changes take effect immediately.'
+        signatures_title: 'Email Footer & Branding'
+        signatures_description: 'This signature is automatically appended to the bottom of every outgoing system email.'
+        signature_text_label: 'Plain-Text Footer'
+        signature_text_placeholder: "Best regards,\nYour Dyddit Team\nhttps://example.org"
+        signature_text_hint: 'Appended to plain-text emails with a standard signature separator.'
+        signature_html_label: 'HTML Footer (optional)'
+        signature_html_placeholder: '<p>Best regards,<br><strong>Your Dyddit Team</strong> · <a href="https://example.org">example.org</a></p>'
+        signature_html_hint: 'Embedded as the footer in HTML emails. If left empty, the plain-text footer is used as fallback.'
+    labels:
+        role:
+            - Super-Admin
+            - Admin
+            - Member
+        hierarchy:
+            level1_singular: Customer
+            level1_plural: Customers
+            level2_singular: Project
+            level2_plural: Projects
+            level3_singular: Task
+            level3_plural: Tasks
+        title: Labels
+        description: 'Customize the global names of hierarchy levels and user roles to match your workflow (e.g., agency or development team).'
+        section_hierarchy: 'Hierarchy Levels'
+        hierarchy_description: 'By default, Dyddit uses "Customer > Project > Task". For internal development teams, you can customize this to e.g. "Project > Milestone > Task".'
+        level1_singular: 'Level 1 – Singular (Default: Customer)'
+        level1_plural: 'Level 1 – Plural (Default: Customers)'
+        level2_singular: 'Level 2 – Singular (Default: Project)'
+        level2_plural: 'Level 2 – Plural (Default: Projects)'
+        level3_singular: 'Level 3 – Singular (Default: Task)'
+        level3_plural: 'Level 3 – Plural (Default: Tasks)'
+        save_button: 'Save all labels'
+        saved: 'Labels have been saved successfully.'
+        aside_help: 'Changes to labels immediately apply to all menus, headings, and forms across Dyddit.'

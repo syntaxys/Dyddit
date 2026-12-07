@@ -35,7 +35,7 @@ class EmailVerificationController extends AbstractController
                 $user->setEmailVerificationExpiresAt(null);
                 $userRepository->save($user);
 
-                $this->addFlash('error', $translator->trans('settings.general.email_already_in_use', [], null, $locale));
+                $this->addFlash('error', $translator->trans('settings.general.email_already_in_use', [], 'settings', $locale));
 
                 return $this->redirectToRoute($this->getUser() ? 'app_settings_general' : 'app_login');
             }
@@ -61,7 +61,7 @@ class EmailVerificationController extends AbstractController
         $user->setEmailVerificationExpiresAt(null);
         $userRepository->save($user);
 
-        $this->addFlash('success', $translator->trans('settings.general.email_verified_success', [], null, $locale));
+        $this->addFlash('success', $translator->trans('settings.general.email_verified_success', [], 'settings', $locale));
 
         return $this->redirectToRoute($this->getUser() ? 'app_settings_general' : 'app_login');
     }

@@ -4,6 +4,8 @@ namespace Syntaxys\Dyddit\StandardEdition\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Bundle\SecurityBundle\Security;
+use Syntaxys\Dyddit\StandardEdition\Entity\User;
 use Syntaxys\Dyddit\StandardEdition\Entity\WebauthnCredential;
 use Webauthn\Bundle\Repository\CanSaveCredentialRecord;
 use Webauthn\Bundle\Repository\CredentialRecordRepositoryInterface;
@@ -17,6 +19,7 @@ class WebauthnCredentialRepository extends ServiceEntityRepository implements Cr
 {
     public function __construct(
         ManagerRegistry $registry,
+        private readonly ?Security $security = null,
         private readonly ?\Symfony\Component\HttpFoundation\RequestStack $requestStack = null,
     ) {
         parent::__construct($registry, WebauthnCredential::class);
@@ -50,17 +53,20 @@ class WebauthnCredentialRepository extends ServiceEntityRepository implements Cr
         );
     }
 
-	public function saveCredentialRecord(CredentialRecord $credentialRecord): void
+    public function saveCredentialRecord(CredentialRecord $credentialRecord): void
     {
         $encodedId = base64_encode($credentialRecord->publicKeyCredentialId);
         $entity = $this->findOneBy(['publicKeyCredentialId' => $encodedId]);
 
         if ($entity instanceof WebauthnCredential) {
-            // Update signature counter & last used timestamp on every login
             $entity->updateFromCredentialRecord($credentialRecord);
             $entity->setLastUsedAt(new \DateTimeImmutable());
         } else {
             $entity = WebauthnCredential::fromCredentialRecord($credentialRecord);
+            $currentUser = $this->security?->getUser();
+            if ($currentUser instanceof User) {
+                $entity->setUserHandle($currentUser->getUuid());
+            }
         }
 
         $this->getEntityManager()->persist($entity);

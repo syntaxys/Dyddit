@@ -55,19 +55,19 @@ class AdminUserController extends AbstractController
                 }
 
                 if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                    $this->addFlash('error', $translator->trans('admin.users.invalid_email', [], null, $locale));
+                    $this->addFlash('error', $translator->trans('admin.users.invalid_email', [], 'admin', $locale));
                     return $this->redirectToRoute('app_admin_users');
                 }
 
                 if ($name === '') {
-                    $this->addFlash('error', $translator->trans('admin.users.invalid_name', [], null, $locale));
+                    $this->addFlash('error', $translator->trans('admin.users.invalid_name', [], 'admin', $locale));
                     return $this->redirectToRoute('app_admin_users');
                 }
 
                 $existing = $userRepository->findOneBy(['email' => $email])
                     ?? $userRepository->findOneBy(['backupEmail' => $email]);
                 if ($existing instanceof User) {
-                    $this->addFlash('error', $translator->trans('admin.users.email_already_exists', [], null, $locale));
+                    $this->addFlash('error', $translator->trans('admin.users.email_already_exists', [], 'admin', $locale));
                     return $this->redirectToRoute('app_admin_users');
                 }
 
@@ -90,9 +90,9 @@ class AdminUserController extends AbstractController
                 $mailSent = $this->sendInvitationEmail($newUser, $token, $roleLabelProvider, $mailer, $translator);
 
                 if ($mailSent) {
-                    $this->addFlash('success', $translator->trans('admin.users.invited_mail_sent', ['%email%' => $email], null, $locale));
+                    $this->addFlash('success', $translator->trans('admin.users.invited_mail_sent', ['%email%' => $email], 'admin', $locale));
                 } else {
-                    $this->addFlash('success', $translator->trans('admin.users.invited_no_mail', ['%email%' => $email], null, $locale));
+                    $this->addFlash('success', $translator->trans('admin.users.invited_no_mail', ['%email%' => $email], 'admin', $locale));
                 }
 
                 return $this->redirectToRoute('app_admin_users');
@@ -112,9 +112,9 @@ class AdminUserController extends AbstractController
 
                 $mailSent = $this->sendInvitationEmail($targetUser, $token, $roleLabelProvider, $mailer, $translator);
                 if ($mailSent) {
-                    $this->addFlash('success', $translator->trans('admin.users.invitation_resent', ['%email%' => $targetUser->getEmail()], null, $locale));
+                    $this->addFlash('success', $translator->trans('admin.users.invitation_resent', ['%email%' => $targetUser->getEmail()], 'admin', $locale));
                 } else {
-                    $this->addFlash('success', $translator->trans('admin.users.invitation_renewed_no_mail', [], null, $locale));
+                    $this->addFlash('success', $translator->trans('admin.users.invitation_renewed_no_mail', [], 'admin', $locale));
                 }
 
                 return $this->redirectToRoute('app_admin_users');
@@ -134,7 +134,7 @@ class AdminUserController extends AbstractController
 
                 if ($targetUser->isSuperAdmin() && $targetUser->isActive() && $newRoleId !== User::ROLE_ID_SUPER_ADMIN) {
                     if ($userRepository->countActiveUsersByRoleId(User::ROLE_ID_SUPER_ADMIN) <= 1) {
-                        $this->addFlash('error', $translator->trans('admin.users.cannot_downgrade_last_super_admin', [], null, $locale));
+                        $this->addFlash('error', $translator->trans('admin.users.cannot_downgrade_last_super_admin', [], 'admin', $locale));
                         return $this->redirectToRoute('app_admin_users');
                     }
                 }
@@ -142,7 +142,7 @@ class AdminUserController extends AbstractController
                 $targetUser->setRoleId($newRoleId);
                 $userRepository->save($targetUser);
 
-                $this->addFlash('success', $translator->trans('admin.users.role_updated', [], null, $locale));
+                $this->addFlash('success', $translator->trans('admin.users.role_updated', [], 'admin', $locale));
 
                 return $this->redirectToRoute('app_admin_users');
             }
@@ -152,16 +152,16 @@ class AdminUserController extends AbstractController
 
                 if ($targetUser->isActive()) {
                     if ($targetUser->isSuperAdmin() && $userRepository->countActiveUsersByRoleId(User::ROLE_ID_SUPER_ADMIN) <= 1) {
-                        $this->addFlash('error', $translator->trans('admin.users.cannot_deactivate_last_super_admin', [], null, $locale));
+                        $this->addFlash('error', $translator->trans('admin.users.cannot_deactivate_last_super_admin', [], 'admin', $locale));
                         return $this->redirectToRoute('app_admin_users');
                     }
                     $targetUser->setIsActive(false);
                     $userRepository->save($targetUser);
-                    $this->addFlash('success', $translator->trans('admin.users.user_deactivated', [], null, $locale));
+                    $this->addFlash('success', $translator->trans('admin.users.user_deactivated', [], 'admin', $locale));
                 } else {
                     $targetUser->setIsActive(true);
                     $userRepository->save($targetUser);
-                    $this->addFlash('success', $translator->trans('admin.users.user_activated', [], null, $locale));
+                    $this->addFlash('success', $translator->trans('admin.users.user_activated', [], 'admin', $locale));
                 }
 
                 return $this->redirectToRoute('app_admin_users');
@@ -175,7 +175,7 @@ class AdminUserController extends AbstractController
                 $targetUser = $this->findManageableTarget($request, $userRepository, $currentUser);
 
                 if ($targetUser->isSuperAdmin() && $userRepository->countActiveUsersByRoleId(User::ROLE_ID_SUPER_ADMIN) <= 1) {
-                    $this->addFlash('error', $translator->trans('admin.users.cannot_delete_last_super_admin', [], null, $locale));
+                    $this->addFlash('error', $translator->trans('admin.users.cannot_delete_last_super_admin', [], 'admin', $locale));
                     return $this->redirectToRoute('app_admin_users');
                 }
 
@@ -190,7 +190,7 @@ class AdminUserController extends AbstractController
                 $entityManager->remove($targetUser);
                 $entityManager->flush();
 
-                $this->addFlash('success', $translator->trans('admin.users.user_deleted', [], null, $locale));
+                $this->addFlash('success', $translator->trans('admin.users.user_deleted', [], 'admin', $locale));
 
                 return $this->redirectToRoute('app_admin_users');
             }
@@ -257,12 +257,12 @@ class AdminUserController extends AbstractController
 			try {
 				$email = $mailer->createEmail()
 				->to($invitedUser->getEmail())
-				->subject($translator->trans('admin.users.invite_email_subject', [], null, $locale))
+				->subject($translator->trans('admin.users.invite_email_subject', [], 'admin', $locale))
 				->text($translator->trans('admin.users.invite_email_body', [
 				'%name%' => $invitedUser->getDisplayName(),
 				'%role%' => $roleName,
 				'%url%' => $inviteUrl,
-				], null, $locale));
+				], 'admin', $locale));
 				$mailer->send($email);
 				return true;
 			} catch (\Throwable) {

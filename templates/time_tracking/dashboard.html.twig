@@ -5,15 +5,15 @@
 {% block content %}
     <div class="card-header-row">
         <div>
-            <h1>{{ 'tt.dashboard.title'|trans }}</h1>
+            <h1>{{ 'tt.dashboard.title'|trans({}, 'timetracking') }}</h1>
             <p class="hint hint--flush">
-                {{ is_admin_view ? 'tt.dashboard.admin_description'|trans : 'tt.dashboard.member_description'|trans }}
+                {{ is_admin_view ? 'tt.dashboard.admin_description'|trans({}, 'timetracking') : 'tt.dashboard.member_description'|trans({}, 'timetracking') }}
             </p>
         </div>
 
         {% if open_tasks is not empty %}
             <button type="button" class="btn btn--small" data-open-modal="modal-dashboard-entry">
-                {{ 'tt.entries.add_plus_btn'|trans }}
+                {{ 'tt.entries.add_plus_btn'|trans({}, 'timetracking') }}
             </button>
         {% endif %}
     </div>
@@ -21,7 +21,7 @@
     {% if project_groups is empty %}
         <div class="card">
             <p class="hint hint--flush">
-                {{ is_admin_view ? 'tt.dashboard.admin_empty'|trans : 'tt.dashboard.member_empty'|trans }}
+                {{ is_admin_view ? 'tt.dashboard.admin_empty'|trans({}, 'timetracking') : 'tt.dashboard.member_empty'|trans({}, 'timetracking') }}
             </p>
         </div>
     {% else %}
@@ -36,7 +36,7 @@
                     </div>
 
                     <a href="{{ is_admin_view ? path('app_tt_tasks', {project: proj.id}) : path('app_tt_tasks') }}" class="btn btn--secondary btn--xs">
-                        {{ 'tt.dashboard.view_project_btn'|trans({'%level3%': dyddit_labels.level3_plural}) }}
+                        {{ 'tt.dashboard.view_project_btn'|trans({'%level3%': dyddit_labels.level3_plural}, 'timetracking') }}
                     </a>
                 </div>
 
@@ -59,7 +59,7 @@
 
                             <div class="entity-item__actions">
                                 <a href="{{ path('app_tt_task_entries', {id: entry.task.id}) }}" class="btn btn--secondary btn--xs">
-                                    {{ 'tt.dashboard.open_task_btn'|trans }}
+                                    {{ 'tt.dashboard.open_task_btn'|trans({}, 'timetracking') }}
                                 </a>
                             </div>
                         </div>
@@ -72,15 +72,15 @@
     {% if open_tasks is not empty %}
         <div class="toolbar-row toolbar-row--bottom">
             <button type="button" class="btn btn--small" data-open-modal="modal-dashboard-entry">
-                {{ 'tt.entries.add_plus_btn'|trans }}
+                {{ 'tt.entries.add_plus_btn'|trans({}, 'timetracking') }}
             </button>
         </div>
 
         <dialog id="modal-dashboard-entry" class="dyddit-modal">
             <div class="dyddit-modal__inner">
                 <div class="dyddit-modal__header">
-                    <h2 class="dyddit-modal__title">{{ 'tt.entries.modal_title'|trans }}</h2>
-                    <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans }}">×</button>
+                    <h2 class="dyddit-modal__title">{{ 'tt.entries.modal_title'|trans({}, 'timetracking') }}</h2>
+                    <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans({}, 'timetracking') }}">×</button>
                 </div>
 
                 <form method="post" action="{{ path('app_tt_dashboard') }}" class="dyddit-modal__body">
@@ -119,8 +119,8 @@
                     {% include 'time_tracking/_entry_modal_fields.html.twig' with {prefix: 'dash'} %}
 
                     <div class="dyddit-modal__footer">
-                        <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans }}</button>
-                        <button type="submit" class="btn btn--small">{{ 'tt.entries.save_btn'|trans }}</button>
+                        <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans({}, 'timetracking') }}</button>
+                        <button type="submit" class="btn btn--small">{{ 'tt.entries.save_btn'|trans({}, 'timetracking') }}</button>
                     </div>
                 </form>
             </div>

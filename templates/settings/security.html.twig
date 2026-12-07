@@ -1,39 +1,39 @@
 {% extends 'app_layout.html.twig' %}
 
-{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'settings.security.title'|trans }}{% endblock %}
+{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }} – {{ 'settings.security.title'|trans({}, 'settings') }}{% endblock %}
 
 {% block content %}
-    <h1>{{ 'settings.security.title'|trans }}</h1>
-    <p class="hint">{{ 'settings.security.description'|trans }}</p>
+    <h1>{{ 'settings.security.title'|trans({}, 'settings') }}</h1>
+    <p class="hint">{{ 'settings.security.description'|trans({}, 'settings') }}</p>
 
     {% if app.request.query.get('passkey_added') %}
         <div class="alert-success" role="status">
-            {{ 'settings.security.passkey_added'|trans }}
+            {{ 'settings.security.passkey_added'|trans({}, 'settings') }}
         </div>
     {% endif %}
 
     <div class="card card--spaced">
         <div class="card-header-row">
             <div>
-                <h2 class="section-title section-title--flush">{{ 'settings.security.section_passkeys'|trans }}</h2>
-                <p class="hint hint--compact">{{ 'settings.security.passkeys_description'|trans }}</p>
+                <h2 class="section-title section-title--flush">{{ 'settings.security.section_passkeys'|trans({}, 'settings') }}</h2>
+                <p class="hint hint--compact">{{ 'settings.security.passkeys_description'|trans({}, 'settings') }}</p>
             </div>
             <button type="button" id="add-passkey-btn" class="btn">
-                {{ 'settings.security.add_passkey_btn'|trans }}
+                {{ 'settings.security.add_passkey_btn'|trans({}, 'settings') }}
             </button>
         </div>
 
         <div id="passkey-error" class="alert-error" role="alert"></div>
 
         {% if passkeys is empty %}
-            <p class="hint hint--flush">{{ 'settings.security.no_passkeys'|trans }}</p>
+            <p class="hint hint--flush">{{ 'settings.security.no_passkeys'|trans({}, 'settings') }}</p>
         {% else %}
             <div class="entity-list">
                 {% for passkey in passkeys %}
                     {% set date_formatted = passkey.createdAt ? passkey.createdAt|date('d.m.Y') : '' %}
                     {% set default_name = date_formatted
-                        ? 'settings.security.passkey_default_name_dated'|trans({'%index%': loop.index, '%date%': date_formatted})
-                        : 'settings.security.passkey_default_name'|trans({'%index%': loop.index})
+                        ? 'settings.security.passkey_default_name_dated'|trans({'%index%': loop.index, '%date%': date_formatted}, 'settings')
+                        : 'settings.security.passkey_default_name'|trans({'%index%': loop.index}, 'settings')
                     %}
                     {% set display_label = passkey.label ?: default_name %}
 
@@ -44,7 +44,7 @@
                                     <strong>{{ display_label }}</strong>
                                     {% if current_passkey_id and passkey.id == current_passkey_id %}
                                         <span class="badge badge--success">
-                                            {{ 'settings.security.passkey_current_badge'|trans }}
+                                            {{ 'settings.security.passkey_current_badge'|trans({}, 'settings') }}
                                         </span>
                                     {% endif %}
                                 </div>
@@ -57,10 +57,10 @@
                                         {% if meta.provider %} · {% endif %}{{ meta.transports|join(', ') }}
                                     {% endif %}
                                     {% if date_formatted %}
-                                        {% if meta.provider or meta.transports is not empty %} · {% endif %}{{ 'settings.security.passkey_created'|trans({'%date%': date_formatted}) }}
+                                        {% if meta.provider or meta.transports is not empty %} · {% endif %}{{ 'settings.security.passkey_created'|trans({'%date%': date_formatted}, 'settings') }}
                                     {% endif %}
                                     {% if passkey.lastUsedAt %}
-                                        · {{ 'settings.security.passkey_last_used'|trans({'%date%': passkey.lastUsedAt|date('d.m.Y H:i')}) }}
+                                        · {{ 'settings.security.passkey_last_used'|trans({'%date%': passkey.lastUsedAt|date('d.m.Y H:i')}, 'settings') }}
                                     {% endif %}
                                 </div>
                             </div>
@@ -76,21 +76,21 @@
                                         value="{{ passkey.label ?? '' }}"
                                         placeholder="{{ default_name }}"
                                         maxlength="100"
-                                        aria-label="{{ 'settings.security.passkey_label_placeholder'|trans }}"
+                                        aria-label="{{ 'settings.security.passkey_label_placeholder'|trans({}, 'settings') }}"
                                         class="input--compact"
                                     >
                                     <button type="submit" class="btn btn--secondary btn--xs">
-                                        {{ 'settings.security.rename_passkey_btn'|trans }}
+                                        {{ 'settings.security.rename_passkey_btn'|trans({}, 'settings') }}
                                     </button>
                                 </form>
 
                                 {% if passkey_count > 1 or user.hasPassword %}
-                                    <form method="post" class="inline-form" onsubmit="return confirm('{{ 'settings.security.delete_passkey_confirm'|trans|e('js') }}');">
+                                    <form method="post" class="inline-form" onsubmit="return confirm('{{ 'settings.security.delete_passkey_confirm'|trans({}, 'settings')|e('js') }}');">
                                         <input type="hidden" name="_token" value="{{ csrf_token('settings_security') }}">
                                         <input type="hidden" name="_action" value="delete_passkey">
                                         <input type="hidden" name="passkey_id" value="{{ passkey.id }}">
                                         <button type="submit" class="btn btn--danger-text btn--xs">
-                                            {{ 'settings.security.delete_passkey_btn'|trans }}
+                                            {{ 'settings.security.delete_passkey_btn'|trans({}, 'settings') }}
                                         </button>
                                     </form>
                                 {% endif %}
@@ -103,12 +103,12 @@
     </div>
 
     <div class="card">
-        <h2 class="section-title" style="margin-top: 0;">{{ 'settings.security.section_password'|trans }}</h2>
+        <h2 class="section-title" style="margin-top: 0;">{{ 'settings.security.section_password'|trans({}, 'settings') }}</h2>
         <p class="hint">
             {% if user.hasPassword %}
-                {{ 'settings.security.password_status_active'|trans }}
+                {{ 'settings.security.password_status_active'|trans({}, 'settings') }}
             {% else %}
-                {{ 'settings.security.password_status_none'|trans }}
+                {{ 'settings.security.password_status_none'|trans({}, 'settings') }}
             {% endif %}
         </p>
 
@@ -117,24 +117,24 @@
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="new_password">{{ 'settings.security.new_password'|trans }}</label>
+                    <label for="new_password">{{ 'settings.security.new_password'|trans({}, 'settings') }}</label>
                     <input type="password" id="new_password" name="new_password" required minlength="10" autocomplete="new-password">
                 </div>
 
                 <div class="form-group">
-                    <label for="confirm_password">{{ 'settings.security.confirm_password'|trans }}</label>
+                    <label for="confirm_password">{{ 'settings.security.confirm_password'|trans({}, 'settings') }}</label>
                     <input type="password" id="confirm_password" name="confirm_password" required minlength="10" autocomplete="new-password">
                 </div>
             </div>
 
             <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
                 <button type="submit" name="_action" value="save_password" class="btn">
-                    {{ 'settings.security.save_password_btn'|trans }}
+                    {{ 'settings.security.save_password_btn'|trans({}, 'settings') }}
                 </button>
 
                 {% if user.hasPassword and passkey_count > 0 %}
                     <button type="submit" name="_action" value="remove_password" class="btn btn--secondary" formnovalidate>
-                        {{ 'settings.security.remove_password_btn'|trans }}
+                        {{ 'settings.security.remove_password_btn'|trans({}, 'settings') }}
                     </button>
                 {% endif %}
             </div>
@@ -149,10 +149,10 @@
             if (!addBtn) return;
 
             const messages = {
-                optionsFailed: {{ 'auth.error.options_failed'|trans|json_encode|raw }},
-                registerFailed: {{ 'auth.error.register_failed'|trans|json_encode|raw }},
-                registerAborted: {{ 'auth.error.register_aborted'|trans|json_encode|raw }},
-                unsupported: {{ 'settings.security.passkey_unsupported'|trans|json_encode|raw }}
+                optionsFailed: {{ 'auth.error.options_failed'|trans({}, 'auth')|json_encode|raw }},
+                registerFailed: {{ 'auth.error.register_failed'|trans({}, 'auth')|json_encode|raw }},
+                registerAborted: {{ 'auth.error.register_aborted'|trans({}, 'auth')|json_encode|raw }},
+                unsupported: {{ 'settings.security.passkey_unsupported'|trans({}, 'settings')|json_encode|raw }}
             };
 
             function showError(msg) {
@@ -173,6 +173,7 @@
                 try {
                     const optRes = await fetch('{{ path('webauthn.controller.security.main.creation.options') }}', {
                         method: 'POST',
+                        credentials: 'same-origin',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             username: {{ user.email|json_encode|raw }},
@@ -187,6 +188,7 @@
 
                     const regRes = await fetch('{{ path('webauthn.controller.security.main.creation.result') }}', {
                         method: 'POST',
+                        credentials: 'same-origin',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(credential.toJSON())
                     });
@@ -204,5 +206,5 @@
     </script>
 {% endblock %}
 {% block aside %}
-	{{ 'settings.security.aside_help'|trans({'%count%': passkey_count}) }}
+	{{ 'settings.security.aside_help'|trans({'%count%': passkey_count}, 'settings') }}
 {% endblock %}

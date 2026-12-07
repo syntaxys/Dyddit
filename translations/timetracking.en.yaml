@@ -1,0 +1,189 @@
+tt:
+    dashboard:
+        title: 'Time Tracking – Overview'
+        admin_description: 'Last 5 time entries per project and quick access to log new entries.'
+        member_description: 'Your last 5 time entries per project and quick access to log new entries.'
+        admin_empty: 'No time entries yet. Create customers, projects, and tasks first or log your first entry above.'
+        member_empty: 'You have not logged any time entries yet. Click "+ Time" above to get started.'
+        view_project_btn: 'All %level3% in project'
+        open_task_btn: Details
+    settings:
+        title: 'Time Tracking – Basic settings'
+        description: 'Define your personal defaults for %level1%, %level2%, and %level3%. They inherit automatically down the hierarchy and can be overridden at any level.'
+        section_billing: 'Hourly Rate & Currency (Defaults)'
+        billing_description: 'Used whenever no custom rate or currency is configured on %level1%, %level2%, or %level3%.'
+        hourly_rate: 'Default Hourly Rate (optional)'
+        currency: 'Default Currency'
+        billable_default: 'Mark new time entries as billable by default'
+        section_formatting: 'Date, Duration & Rounding Format'
+        date_format: 'Date Format'
+        duration_format: 'Duration Display'
+        duration_decimal: 'Decimal hours (e.g. 1.50 h)'
+        duration_hhmm: 'Hours:Minutes (e.g. 01:30)'
+        rounding_minutes: 'Time Entry Rounding'
+        rounding_1: 'Exact to the minute (no rounding)'
+        rounding_5: 'Round to 5 minutes'
+        rounding_10: 'Round to 10 minutes'
+        rounding_15: 'Round to 15 minutes'
+        rounding_30: 'Round to 30 minutes'
+        save_button: 'Save basic settings'
+        saved: 'Your time tracking general settings have been saved.'
+        invalid_rate: 'Please enter a valid, non-negative hourly rate.'
+        aside_help: 'These defaults apply to all %level1%, %level2%, and %level3% items you manage unless overridden.'
+    inherited_placeholder: 'Inherited: %value%'
+    inherited_label: inherited
+    no_rate_set: 'No hourly rate configured'
+    status_archived: Archived
+    edit_btn: Edit
+    cancel_btn: Cancel
+    save_changes_btn: 'Save changes'
+    archive_btn: Archive
+    unarchive_btn: Restore
+    share:
+        section_title: 'Shares with other Admins'
+        badge_read: 'Shared read-only by'
+        badge_write: 'Shared read/write by'
+        perm_read: Read
+        perm_write: 'Read & Write'
+        add_btn: Share
+        remove_btn: 'Remove share'
+    customers:
+        description: 'Manage your %label_plural% and optional custom hourly rates or currencies.'
+        create_title: 'Create %label%'
+        name_label: 'Name (%label%)'
+        number_label: 'Number / Code (optional)'
+        hourly_rate_label: 'Custom Hourly Rate (optional)'
+        currency_label: 'Custom Currency (optional)'
+        create_button: 'Save %label%'
+        list_title: 'Existing %label_plural%'
+        empty: 'No %label_plural% created yet.'
+        name_required: 'Please enter a name for %label%.'
+        created: '%label% has been created.'
+        updated: '%label% has been updated.'
+        archived: '%label% has been archived.'
+        unarchived: '%label% has been restored.'
+        invalid_share_target: 'Invalid target administrator for sharing.'
+        share_saved: 'Share settings have been saved.'
+        share_removed: 'Share has been removed.'
+    status_label: Status
+    status_active: Active
+    status_completed: Completed
+    budget:
+        label: Budget
+        type_label: 'Budget Type (optional)'
+        type_none: 'No budget (unlimited)'
+        type_hours: 'Hours budget'
+        type_amount: 'Monetary budget'
+        value_label: 'Budget Value (optional)'
+        warn_label: 'Budget %percent%%'
+        over_warning: 'Budget exceeded (%percent%%)'
+    projects:
+        description: 'Manage your %label_plural% including budgets and custom billing conditions.'
+        create_title: 'Create %label%'
+        no_writable_customer: 'Create at least one active %level1% first (or get one shared with you) before creating %level2%.'
+        number_label: 'Number / Code (%label%, optional)'
+        name_label: 'Name (%label%)'
+        description_label: 'Description (optional)'
+        create_button: 'Save %label%'
+        list_title: 'Existing %label_plural%'
+        filter_all_customers: 'All %level1%'
+        empty: 'No %label_plural% created yet.'
+        invalid_customer: 'Please select a valid %label%.'
+        name_required: 'Please enter a name for %label%.'
+        created: '%label% has been created.'
+        updated: '%label% has been updated.'
+        status_updated: '%label% status has been updated.'
+        open_create_modal_btn: '+ Create %label%'
+    tasks:
+        description: 'Manage %label_plural%, assign team members, and log or rebook time entries.'
+        create_title: 'Create %label%'
+        no_writable_project: 'Create at least one active %level2% first before creating %label_plural%.'
+        name_label: 'Name (%label%)'
+        create_button: 'Save %label%'
+        list_title: 'Existing %label_plural%'
+        filter_all_projects: 'All %level2%'
+        empty: 'No %label_plural% created yet.'
+        status_open: Open
+        complete_btn: Complete
+        reopen_btn: Reopen
+        assigned_members_title: 'Assigned %member_label%'
+        assign_btn: Assign
+        invalid_project: 'Please select a valid %label%.'
+        name_required: 'Please enter a name for %label%.'
+        created: '%label% has been created.'
+        updated: '%label% has been updated.'
+        status_updated: '%label% status has been updated.'
+        invalid_member: 'Invalid team member for assignment.'
+        member_assigned: 'Team member has been assigned.'
+        member_removed: 'Assignment has been removed.'
+        open_create_modal_btn: '+ Create %label%'
+        member_description: 'View all %label_plural% assigned to you and log your time.'
+        member_empty: 'No %label_plural% have been assigned to you yet.'
+        assigned_by_label: 'Assigned by: %name%'
+    entries:
+        add_plus_btn: '+ Time'
+        date_label: Date
+        duration_label: 'Duration (e.g. 1.5, 01:30, or 90m)'
+        duration_placeholder: '1.5 or 01:30'
+        description_label: 'Work description'
+        billable_label: Billable
+        save_btn: 'Save time entry'
+        list_title: 'Logged Time Entries'
+        move_label: 'Move to another task'
+        billed_badge: 'Billed to client'
+        mark_billed_btn: 'Mark as billed'
+        unmark_billed_btn: 'Unmark billed'
+        task_closed: 'This %label% is completed. Reopen it first to log time.'
+        invalid_duration: 'Please enter a valid duration (e.g. 1.5, 01:30, or 90m).'
+        missing_fields: 'Please provide both date and work description.'
+        created: 'Time entry has been saved.'
+        moved: 'Time entry has been moved.'
+        billed_updated: 'Billing status has been updated.'
+        modal_title: 'Log New Time Entry'
+        view_list_btn: 'Time entries (%count%)'
+        back_to_tasks: '← Back to %level3%'
+        total_duration: 'Total time'
+        export_btn: Export
+        report_btn: Report
+        empty: 'No time entries have been logged for this task yet.'
+        paid_badge: Paid
+        mark_paid_btn: 'Mark as paid'
+        unmark_paid_btn: 'Unmark paid'
+        paid_updated: 'Payment status has been updated.'
+        start_time_label: 'Start time (optional)'
+        end_time_label: 'End time (optional)'
+        rounding_hint: 'Note: Duration is automatically rounded up to full %minutes%-minute increments.'
+        edit_modal_title: 'Edit Time Entry'
+        updated: 'Time entry has been updated.'
+        deleted: 'Time entry has been deleted.'
+        delete_btn: 'Delete entry'
+        delete_confirm: 'Do you really want to permanently delete this time entry?'
+    report:
+        document_title: 'Timesheet / Activity Report'
+        sheet_title: 'Time Entries'
+        period_label: Period
+        generated_at: 'Generated on'
+        col_time_range: Time
+        col_duration: Duration
+        col_hours: Hours
+        col_user: 'Team Member'
+        col_rate: 'Hourly Rate'
+        col_amount: Amount
+        col_status: Status
+        total_label: Total
+        'yes': 'Yes'
+        'no': 'No'
+        signature_provider: 'Date, Provider Signature'
+        signature_client: 'Date, Client Signature'
+        export_modal_title: 'Export Time Entries (Excel / OpenDocument)'
+        pdf_modal_title: 'Generate PDF Timesheet'
+        format_label: 'File format'
+        format_xlsx: 'Microsoft Excel (.xlsx)'
+        format_ods: 'OpenDocument Spreadsheet (.ods)'
+        from_label: 'From date (optional)'
+        to_label: 'To date (optional)'
+        only_unbilled_label: 'Only entries not yet billed to client'
+        only_unpaid_label: 'Only entries not yet paid'
+        download_btn: 'Download export'
+        create_pdf_btn: 'Download PDF report'
+    coming_soon: 'Coming in an upcoming update'

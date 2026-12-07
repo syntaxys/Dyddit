@@ -1,0 +1,7 @@
+docs:
+    title: Dokumentation
+    manual_title: Handbuch
+    toc_aria: Inhaltsverzeichnis
+    language_switch: 'Sprache wechseln'
+    back_dashboard: '← Zurück zum Dashboard'
+    back_login: '← Zur Anmeldung'

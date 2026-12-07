@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12-2 – (2026-12-07)
+Multi-passkey registration for logged-in users, doctrine.yaml and webauthn.yaml cleanup, required php-curl extension in the installation documentation, and modular language files
+
 ## 2026.12-1 – *Scatterbrained Santa* (2026-12-06)
 Initial stable release of **Dyddit! Standard Edition** for production use.
 
