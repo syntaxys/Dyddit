@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ 'app.name'|trans }} {{ 'app.edition'|trans }}{% endblock %}</title>
-    <link rel="stylesheet" href="{{ asset('css/dyddit.css?v=2026-12-05') }}">
+    <link rel="stylesheet" href="{{ asset('css/dyddit.css?v=2026-12-08') }}">
     {% block stylesheets %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
     {% block body %}{% endblock %}
-    {% block javascripts %}{% endblock %}
+    {% block javascripts %}
+    <script src="{{ asset('js/entity-list-filter.js?v=2026-12-08') }}" defer></script>
+    {% endblock %}
 </body>
 </html>

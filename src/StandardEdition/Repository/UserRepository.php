@@ -4,16 +4,55 @@ namespace Syntaxys\Dyddit\StandardEdition\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Bridge\Doctrine\Security\User\UserLoaderInterface;
+use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 use Syntaxys\Dyddit\StandardEdition\Entity\User;
 
 /**
  * @extends ServiceEntityRepository<User>
  */
-class UserRepository extends ServiceEntityRepository
+class UserRepository extends ServiceEntityRepository implements UserLoaderInterface
 {
-    public function __construct(ManagerRegistry $registry)
-    {
+    private bool $bypassedRegistrationCheck = false;
+
+    public function __construct(
+        ManagerRegistry $registry,
+        private readonly RequestStack $requestStack,
+        private readonly Security $security,
+    ) {
         parent::__construct($registry, User::class);
+    }
+
+    public function loadUserByIdentifier(string $identifier): User
+    {
+        $normalizedEmail = mb_strtolower(trim($identifier));
+        $user = $this->findOneBy(['email' => $normalizedEmail]);
+
+        if (!$user instanceof User) {
+            throw new UserNotFoundException(sprintf('User "%s" not found.', $identifier));
+        }
+
+        $request = $this->requestStack->getCurrentRequest();
+        if (
+            !$this->bypassedRegistrationCheck &&
+            $request &&
+            $request->getPathInfo() === '/webauthn/register'
+        ) {
+            $currentUser = $this->security->getUser();
+            $isOwnLoggedInAccount = $currentUser instanceof User && $currentUser->getId() === $user->getId();
+            $isInvitedOrInactive = $user->getInvitationToken() !== null || !$user->isActive();
+            $isRecovery = $this->findActiveRecoveryUser()?->getId() === $user->getId();
+            $isInviteSession = $this->findActiveInvitedUser()?->getId() === $user->getId();
+
+            if ($isOwnLoggedInAccount || $isInvitedOrInactive || $isRecovery || $isInviteSession) {
+                $this->bypassedRegistrationCheck = true;
+                throw new UserNotFoundException('Allowing passkey registration for onboarding, recovery, or current user.');
+            }
+        }
+
+        return $user;
     }
 
     public function hasAnyUser(): bool
@@ -65,4 +104,3 @@ class UserRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 }
-

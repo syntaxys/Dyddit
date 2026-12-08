@@ -41,6 +41,29 @@
             {% endif %}
         </div>
 
+        {% if tasks is not empty %}
+            <div class="list-toolbar">
+                <div class="list-toolbar__controls" role="tablist">
+                    <button type="button" class="btn btn--xs" data-filter-tab="active">
+                        {{ 'tt.filter.tab_open'|trans({}, 'timetracking') }} (<span data-count-active>0</span>)
+                    </button>
+                    <button type="button" class="btn btn--secondary btn--xs" data-filter-tab="archive">
+                        {{ 'tt.filter.tab_archive'|trans({}, 'timetracking') }} (<span data-count-archive>0</span>)
+                    </button>
+                </div>
+
+                <div class="list-toolbar__controls">
+                    <input type="search" id="entity-search-input" class="input--compact list-toolbar__search" placeholder="{{ 'tt.filter.search_placeholder'|trans({}, 'timetracking') }}" aria-label="{{ 'tt.filter.search_placeholder'|trans({}, 'timetracking') }}">
+                    <select id="entity-sort-select" class="select--compact" aria-label="Sort">
+                        <option value="newest">{{ 'tt.filter.sort_newest'|trans({}, 'timetracking') }}</option>
+                        <option value="oldest">{{ 'tt.filter.sort_oldest'|trans({}, 'timetracking') }}</option>
+                        <option value="name_asc">{{ 'tt.filter.sort_name_asc'|trans({}, 'timetracking') }}</option>
+                        <option value="name_desc">{{ 'tt.filter.sort_name_desc'|trans({}, 'timetracking') }}</option>
+                    </select>
+                </div>
+            </div>
+        {% endif %}
+
         {% if tasks is empty %}
             <p class="hint hint--flush">
                 {{ is_admin_view
@@ -56,7 +79,14 @@
                     {% set budget = budget_map[t.id] ?? {'has_budget': false} %}
                     {% set entry_count = entry_counts[t.id] ?? 0 %}
 
-                    <div class="entity-item {{ t.isCompleted ? 'entity-item--muted' : '' }}">
+                    <div
+                        class="entity-item {{ t.isCompleted ? 'entity-item--muted' : '' }}"
+                        data-filter-item
+                        data-archived="{{ t.isCompleted ? '1' : '0' }}"
+                        data-name="{{ t.name|lower }}"
+                        data-created="{{ t.createdAt.timestamp }}"
+                        data-search="{{ (t.name ~ ' ' ~ t.project.customer.name ~ ' ' ~ t.project.name ~ ' ' ~ (t.description ?? ''))|lower }}"
+                    >
                         <div class="entity-item__header">
                             <div class="entity-item__main">
                                 <div class="entity-item__title-row">
@@ -73,6 +103,7 @@
                                 </div>
 
                                 <div class="entity-item__meta">
+									{{ 'tt.created_at_label'|trans({'%date%': t.createdAt|date('d.m.Y')}, 'timetracking') }} ·
                                     {% if is_admin_view %}
                                         {% if cond.rate is not null %}
                                             {{ cond.rate|number_format(2, ',', '.') }} {{ cond.currency }}/h

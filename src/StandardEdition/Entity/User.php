@@ -9,8 +9,9 @@ use Symfony\Component\Uid\Uuid;
 use Syntaxys\Dyddit\StandardEdition\Entity\Traits\UserAuthenticationTrait;
 use Syntaxys\Dyddit\StandardEdition\Entity\Traits\UserEmailTrait;
 use Syntaxys\Dyddit\StandardEdition\Entity\Traits\UserProfileTrait;
+use Syntaxys\Dyddit\StandardEdition\Repository\UserRepository;
 
-#[ORM\Entity]
+#[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: 'dyddit_user')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {

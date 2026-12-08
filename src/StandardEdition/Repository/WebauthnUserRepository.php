@@ -23,19 +23,31 @@ class WebauthnUserRepository implements PublicKeyCredentialUserEntityRepositoryI
 
     public function findOneByUsername(string $username): ?PublicKeyCredentialUserEntity
     {
+        $normalizedEmail = mb_strtolower(trim($username));
+
         $currentUser = $this->security->getUser();
-        if ($currentUser instanceof User && $currentUser->getEmail() === mb_strtolower(trim($username))) {
+        if ($currentUser instanceof User && $currentUser->getEmail() === $normalizedEmail) {
             return null;
         }
         if ($this->userRepository->findActiveRecoveryUser() instanceof User) {
             return null;
         }
-
         if ($this->userRepository->findActiveInvitedUser() instanceof User) {
             return null;
         }
 
-        $user = $this->userRepository->findOneBy(['email' => mb_strtolower(trim($username))]);
+        $user = $this->userRepository->findOneBy(['email' => $normalizedEmail]);
+
+        if ($user instanceof User) {
+            // Einladung, unvollständige Registrierung oder noch kein Passkey vorhanden -> erlauben
+            $hasPasskey = $this->entityManager
+                ->getRepository(WebauthnCredential::class)
+                ->count(['userHandle' => $user->getUuid()]) > 0;
+
+            if (!$hasPasskey || $user->getInvitationToken() !== null || !$user->isActive()) {
+                return null;
+            }
+        }
 
         return $user ? $this->toPublicKeyCredentialUserEntity($user) : null;
     }
@@ -89,6 +101,13 @@ class WebauthnUserRepository implements PublicKeyCredentialUserEntityRepositoryI
 
             // Check if this registration completes an invited user onboarding
             $invitedUser = $this->userRepository->findActiveInvitedUser();
+            if (!$invitedUser instanceof User) {
+                $candidate = $this->userRepository->findOneBy(['email' => mb_strtolower(trim($userEntity->name))]);
+                if ($candidate instanceof User && ($candidate->getInvitationToken() !== null || !$candidate->isActive())) {
+                    $invitedUser = $candidate;
+                }
+            }
+
             if ($invitedUser instanceof User && $invitedUser->getEmail() === mb_strtolower(trim($userEntity->name))) {
                 $invitedUser->setUuid($userEntity->id);
                 if ($userEntity->displayName !== '') {

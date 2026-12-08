@@ -120,6 +120,19 @@ tt:
         member_description: 'View all %label_plural% assigned to you and log your time.'
         member_empty: 'No %label_plural% have been assigned to you yet.'
         assigned_by_label: 'Assigned by: %name%'
+    created_at_label: 'Created on %date%'
+    tasks_open_ratio: '%open% / %total% %level3% open'
+    tasks_all_done: 'All %total% %level3% completed'
+    filter:
+        tab_active: 'Active'
+        tab_open: 'Open'
+        tab_archive: 'Archive'
+        search_placeholder: 'Search by name, customer, or description…'
+        sort_newest: 'Created: Newest first'
+        sort_oldest: 'Created: Oldest first'
+        sort_name_asc: 'Name: A → Z'
+        sort_name_desc: 'Name: Z → A'
+        no_matches: 'No entries match the current filter.'
     entries:
         add_plus_btn: '+ Time'
         date_label: Date

@@ -18,7 +18,6 @@
         {% endif %}
     </div>
 
-    <div class="card">
         <div class="card-header-row">
             <h2 class="section-title section-title--flush">
                 {{ 'tt.projects.list_title'|trans({'%label_plural%': dyddit_labels.level2_plural}, 'timetracking') }}
@@ -38,6 +37,52 @@
             {% endif %}
         </div>
 
+        {% if projects is not empty %}
+            <div class="list-toolbar">
+                <div class="list-toolbar__controls" role="tablist">
+                    <button type="button" class="btn btn--xs" data-filter-tab="active">
+                        {{ 'tt.filter.tab_active'|trans({}, 'timetracking') }} (<span data-count-active>0</span>)
+                    </button>
+                    <button type="button" class="btn btn--secondary btn--xs" data-filter-tab="archive">
+                        {{ 'tt.filter.tab_archive'|trans({}, 'timetracking') }} (<span data-count-archive>0</span>)
+                    </button>
+                </div>
+
+                <div class="list-toolbar__controls">
+                    <input type="search" id="entity-search-input" class="input--compact list-toolbar__search" placeholder="{{ 'tt.filter.search_placeholder'|trans({}, 'timetracking') }}" aria-label="{{ 'tt.filter.search_placeholder'|trans({}, 'timetracking') }}">
+                    <select id="entity-sort-select" class="select--compact" aria-label="Sort">
+                        <option value="newest">{{ 'tt.filter.sort_newest'|trans({}, 'timetracking') }}</option>
+                        <option value="oldest">{{ 'tt.filter.sort_oldest'|trans({}, 'timetracking') }}</option>
+                        <option value="name_asc">{{ 'tt.filter.sort_name_asc'|trans({}, 'timetracking') }}</option>
+                        <option value="name_desc">{{ 'tt.filter.sort_name_desc'|trans({}, 'timetracking') }}</option>
+                    </select>
+                </div>
+            </div>
+        {% endif %}
+
+        {% if projects is empty %}
+			 <div class="list-toolbar" style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; margin:0.75rem 0 1rem;">
+				 <div class="btn-group" role="tablist">
+					 <button type="button" class="btn btn--xs" data-filter-tab="active">
+						 {{ 'tt.filter.tab_active'|trans({}, 'timetracking') }} (<span data-count-active>0</span>)
+					 </button>
+					 <button type="button" class="btn btn--secondary btn--xs" data-filter-tab="archive">
+						 {{ 'tt.filter.tab_archive'|trans({}, 'timetracking') }} (<span data-count-archive>0</span>)
+					 </button>
+				 </div>
+	
+				 <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+					 
+					 
+						 <option value="newest">{{ 'tt.filter.sort_newest'|trans({}, 'timetracking') }}</option>
+						 <option value="oldest">{{ 'tt.filter.sort_oldest'|trans({}, 'timetracking') }}</option>
+						 <option value="name_asc">{{ 'tt.filter.sort_name_asc'|trans({}, 'timetracking') }}</option>
+						 <option value="name_desc">{{ 'tt.filter.sort_name_desc'|trans({}, 'timetracking') }}</option>
+					 </select>
+				 </div>
+			 </div>
+		 {% endif %}
+
         {% if projects is empty %}
             <p class="hint hint--flush">{{ 'tt.projects.empty'|trans({'%label_plural%': dyddit_labels.level2_plural}, 'timetracking') }}</p>
         {% else %}
@@ -46,9 +91,18 @@
                     {% set can_write = can_write_map[p.id] ?? false %}
                     {% set eff = effective_rates[p.id] %}
                     {% set budget = budget_map[p.id] %}
-                    {% set open_task_count = open_tasks_by_project[p.id] ?? 0 %}
+					{% set open_task_count = open_tasks_by_project[p.id] ?? 0 %}
+					{% set total_task_count = total_tasks_by_project[p.id] ?? 0 %}
+                    {% set is_archived_item = (p.isArchived or p.status == 'completed') ? '1' : '0' %}
 
-                    <div class="entity-item {{ p.isArchived ? 'entity-item--muted' : '' }}">
+                    <div
+                        class="entity-item {{ p.isArchived ? 'entity-item--muted' : '' }}"
+                        data-filter-item
+                        data-archived="{{ is_archived_item }}"
+                        data-name="{{ p.name|lower }}"
+                        data-created="{{ p.createdAt.timestamp }}"
+                        data-search="{{ (p.name ~ ' ' ~ (p.projectNumber ?? '') ~ ' ' ~ p.customer.name ~ ' ' ~ (p.description ?? ''))|lower }}"
+                    >
                         <div class="entity-item__header">
                             <div class="entity-item__main">
                                 <div class="entity-item__title-row">
@@ -70,6 +124,7 @@
                                 </div>
 
                                 <div class="entity-item__meta">
+									{{ 'tt.created_at_label'|trans({'%date%': p.createdAt|date('d.m.Y')}, 'timetracking') }} ·
                                     {% if eff.rate is not null %}
                                         {{ eff.rate|number_format(2, ',', '.') }} {{ eff.currency }}/h
                                         {% if eff.inherited %}({{ 'tt.inherited_label'|trans({}, 'timetracking') }}){% endif %}
@@ -185,7 +240,6 @@
                         {% endif %}
                     </div>
                 {% endfor %}
-            </div>
         {% endif %}
     </div>
     {% if writable_customers is not empty %}

@@ -106,7 +106,7 @@ class CustomerController extends AbstractController
                 $this->addFlash('success', $translator->trans(
                     $customer->isArchived() ? 'tt.customers.archived' : 'tt.customers.unarchived',
                     ['%label%' => $level1Singular],
-                    timetracking,
+                    'timetracking',
                     $locale
                 ));
 

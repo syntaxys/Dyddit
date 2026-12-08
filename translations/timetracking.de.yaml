@@ -120,6 +120,19 @@ tt:
         member_description: 'Hier siehst du alle dir zugewiesenen %label_plural% und kannst deine Zeiten erfassen.'
         member_empty: 'Dir sind aktuell noch keine %label_plural% zugewiesen.'
         assigned_by_label: 'Zugewiesen von: %name%'
+    created_at_label: 'Erstellt am %date%'
+    tasks_open_ratio: '%open% / %total% %level3% offen'
+    tasks_all_done: 'Alle %total% %level3% abgeschlossen'
+    filter:
+        tab_active: 'Aktiv'
+        tab_open: 'Offen'
+        tab_archive: 'Archiv'
+        search_placeholder: 'Suchen nach Name, Kunde oder Beschreibung …'
+        sort_newest: 'Erstellt: Neueste zuerst'
+        sort_oldest: 'Erstellt: Älteste zuerst'
+        sort_name_asc: 'Name: A → Z'
+        sort_name_desc: 'Name: Z → A'
+        no_matches: 'Keine Einträge für den gewählten Filter gefunden.'
     entries:
         add_plus_btn: '+ Zeit'
         date_label: Datum

@@ -10,7 +10,6 @@ security:
         app_user_provider:
             entity:
                 class: Syntaxys\Dyddit\StandardEdition\Entity\User
-                property: email
 
     firewalls:
         dev:

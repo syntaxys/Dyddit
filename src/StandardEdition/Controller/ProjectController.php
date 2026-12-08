@@ -199,6 +199,7 @@ class ProjectController extends AbstractController
             'writable_customers' => $writableCustomers,
             'open_tasks' => $openTasks,
             'open_tasks_by_project' => $openTasksByProject,
+            'total_tasks_by_project' => $totalTasksByProject,
             'task_rounding_map' => $taskRoundingMap,
             'can_write_map' => $canWriteMap,
             'effective_rates' => $effectiveRates,

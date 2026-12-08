@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.12-3 – (2026-12-08)
+
+### Security
+* **Fixed DOM-based XSS vulnerability in modals (`js/xss-through-dom`):** Validated form target URLs read from `data-form-action` in `public/js/modal.js` using the `URL` API (enforcing `http:`/`https:` protocols and matching `window.location.origin`) before assigning the `action` attribute to prevent XSS and open redirects.
+* **Resolved 70 dependency security advisories:** Addressed all open Dependabot and `composer audit` alerts, including high-severity memory exhaustion (DoS) and certificate validation vulnerabilities in `spomky-labs/cbor-php` and `spomky-labs/pki-framework`.
+
+### Dependencies & System Requirements
+* **Upgraded framework to Symfony 7.4 (LTS):** Updated all `symfony/*` components and Symfony Flex recipes (`config/packages/property_info.yaml`) from `7.2.*` to `7.4.*`.
+* **Updated WebAuthn and third-party packages:** Upgraded `web-auth/webauthn-lib` and `web-auth/webauthn-symfony-bundle` to `5.3.18`, `spomky-labs/cbor-php` to `3.5.0`, `spomky-labs/pki-framework` to `1.6.4`, `web-auth/cose-lib` to `4.9.0`, `doctrine/migrations` to `3.10.0`, and `phpstan/phpdoc-parser` to `2.6.1`.
+* **Raised PHP platform target to 8.4:** Updated `config.platform.php` in `composer.json` from `8.3.99` to `8.4.99`.
+
+### Bug Fixes
+* **Fixed passkey registration for invited, existing, and recovery users:** Adapted to the stricter `isKnownToUserProvider()` validation introduced in `web-auth/webauthn-symfony-bundle` `5.3.18` by implementing `UserLoaderInterface` in `UserRepository`, linking it to the `User` entity, and updating `config/packages/security.yaml`. Added a single-pass check bypass during `POST /webauthn/register` so user invitation onboarding, admin recovery, and adding additional passkeys to existing accounts work seamlessly.
+
+### Functionality
+Archiving entries in customers, projects and tasks section, search and sort function.
+
 ## 2026.12-2 – (2026-12-07)
 Multi-passkey registration for logged-in users, doctrine.yaml and webauthn.yaml cleanup, required php-curl extension in the installation documentation, and modular language files
 

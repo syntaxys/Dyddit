@@ -132,6 +132,13 @@ class Customer
         return $this->createdAt;
     }
 
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
     /** @return Collection<int, CustomerShare> */
     public function getShares(): Collection
     {
