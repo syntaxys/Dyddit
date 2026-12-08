@@ -90,7 +90,17 @@ document.addEventListener('DOMContentLoaded', () => {
             if (formAction) {
                 const form = dialog.querySelector('form');
                 if (form) {
-                    form.setAttribute('action', formAction);
+                    try {
+                        const parsedUrl = new URL(formAction, window.location.origin);
+                        if (
+                            parsedUrl.origin === window.location.origin &&
+                            (parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:')
+                        ) {
+                            form.setAttribute('action', parsedUrl.pathname + parsedUrl.search);
+                        }
+                    } catch (e) {
+                        // Ungültige URL ignorieren
+                    }
                 }
             }
             const presetProject = trigger.getAttribute('data-preset-project');
