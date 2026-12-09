@@ -4,6 +4,7 @@ namespace Syntaxys\Dyddit\StandardEdition\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 use Syntaxys\Dyddit\StandardEdition\Entity\Project;
 use Syntaxys\Dyddit\StandardEdition\Entity\Task;
 use Syntaxys\Dyddit\StandardEdition\Entity\TimeEntry;
@@ -48,8 +49,8 @@ class TimeEntryRepository extends ServiceEntityRepository
         $qb = $this->createQueryBuilder('e')
             ->where('e.task IN (:taskIds)')
             ->setParameter('taskIds', $taskIds)
-            ->orderBy('e.workDate', 'DESC')
-            ->addOrderBy('e.id', 'DESC');
+            ->orderBy('e.workDate', SortDirection::Descending)
+            ->addOrderBy('e.id', SortDirection::Descending);
 
         if ($onlyUser instanceof User) {
             $qb->andWhere('e.user = :user')

@@ -4,6 +4,7 @@ namespace Syntaxys\Dyddit\StandardEdition\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 use Syntaxys\Dyddit\StandardEdition\Entity\Customer;
 use Syntaxys\Dyddit\StandardEdition\Entity\CustomerShare;
 use Syntaxys\Dyddit\StandardEdition\Entity\User;
@@ -46,8 +47,8 @@ class CustomerRepository extends ServiceEntityRepository
             ->where('c.owner = :admin OR s.sharedWith = :admin')
             ->setParameter('admin', $admin)
             ->distinct()
-            ->orderBy('c.isArchived', 'ASC')
-            ->addOrderBy('c.name', 'ASC');
+            ->orderBy('c.isArchived', SortDirection::Ascending)
+            ->addOrderBy('c.name', SortDirection::Ascending);
 
         if (!$includeArchived) {
             $qb->andWhere('c.isArchived = :archived')

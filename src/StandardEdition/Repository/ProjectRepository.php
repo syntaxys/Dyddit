@@ -4,6 +4,7 @@ namespace Syntaxys\Dyddit\StandardEdition\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 use Syntaxys\Dyddit\StandardEdition\Entity\Project;
 use Syntaxys\Dyddit\StandardEdition\Entity\User;
 
@@ -36,8 +37,8 @@ class ProjectRepository extends ServiceEntityRepository
             ->where('c.owner = :admin OR s.sharedWith = :admin')
             ->setParameter('admin', $admin)
             ->distinct()
-            ->orderBy('c.name', 'ASC')
-            ->addOrderBy('p.name', 'ASC');
+            ->orderBy('c.name', SortDirection::Ascending)
+            ->addOrderBy('p.name', SortDirection::Ascending);
 
         if ($filterCustomerId !== null && $filterCustomerId > 0) {
             $qb->andWhere('c.id = :customerId')

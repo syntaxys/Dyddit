@@ -7,6 +7,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use SortDirection;
 use Syntaxys\Dyddit\StandardEdition\Entity\Customer;
 use Syntaxys\Dyddit\StandardEdition\Entity\TimeEntry;
 use Syntaxys\Dyddit\StandardEdition\Entity\User;
@@ -56,9 +57,9 @@ class CustomerReportController extends AbstractController
             ->innerJoin('t.project', 'p')
             ->where('p.customer = :customer')
             ->setParameter('customer', $customer)
-            ->orderBy('e.workDate', 'ASC')
-            ->addOrderBy('e.startTime', 'ASC')
-            ->addOrderBy('e.id', 'ASC');
+            ->orderBy('e.workDate', SortDirection::Ascending)
+            ->addOrderBy('e.startTime', SortDirection::Ascending)
+            ->addOrderBy('e.id', SortDirection::Ascending);
 
         if ($fromDate instanceof \DateTimeImmutable) {
             $qb->andWhere('e.workDate >= :fromDate')->setParameter('fromDate', $fromDate);

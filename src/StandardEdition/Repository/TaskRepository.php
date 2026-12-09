@@ -4,6 +4,7 @@ namespace Syntaxys\Dyddit\StandardEdition\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 use Syntaxys\Dyddit\StandardEdition\Entity\Task;
 use Syntaxys\Dyddit\StandardEdition\Entity\User;
 
@@ -37,9 +38,9 @@ class TaskRepository extends ServiceEntityRepository
             ->where('c.owner = :admin OR s.sharedWith = :admin')
             ->setParameter('admin', $admin)
             ->distinct()
-            ->orderBy('c.name', 'ASC')
-            ->addOrderBy('p.name', 'ASC')
-            ->addOrderBy('t.name', 'ASC');
+            ->orderBy('c.name', SortDirection::Ascending)
+            ->addOrderBy('p.name', SortDirection::Ascending)
+            ->addOrderBy('t.name', SortDirection::Ascending);
 
         if ($filterProjectId !== null && $filterProjectId > 0) {
             $qb->andWhere('p.id = :projectId')
@@ -62,9 +63,9 @@ class TaskRepository extends ServiceEntityRepository
             ->innerJoin('p.customer', 'c')
             ->where('a.member = :member')
             ->setParameter('member', $member)
-            ->orderBy('c.name', 'ASC')
-            ->addOrderBy('p.name', 'ASC')
-            ->addOrderBy('t.name', 'ASC')
+            ->orderBy('c.name', SortDirection::Ascending)
+            ->addOrderBy('p.name', SortDirection::Ascending)
+            ->addOrderBy('t.name', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

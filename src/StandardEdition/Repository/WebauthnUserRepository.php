@@ -3,8 +3,9 @@
 namespace Syntaxys\Dyddit\StandardEdition\Repository;
 
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\Uid\Uuid;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\Uid\Uuid;
 use Syntaxys\Dyddit\StandardEdition\Entity\User;
 use Syntaxys\Dyddit\StandardEdition\Entity\WebauthnCredential;
 use Webauthn\Bundle\Repository\CanGenerateUserEntity;
@@ -18,6 +19,7 @@ class WebauthnUserRepository implements PublicKeyCredentialUserEntityRepositoryI
         private readonly UserRepository $userRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly Security $security,
+        private readonly RequestStack $requestStack,
     ) {
     }
 
@@ -39,7 +41,6 @@ class WebauthnUserRepository implements PublicKeyCredentialUserEntityRepositoryI
         $user = $this->userRepository->findOneBy(['email' => $normalizedEmail]);
 
         if ($user instanceof User) {
-            // Einladung, unvollständige Registrierung oder noch kein Passkey vorhanden -> erlauben
             $hasPasskey = $this->entityManager
                 ->getRepository(WebauthnCredential::class)
                 ->count(['userHandle' => $user->getUuid()]) > 0;
@@ -56,86 +57,84 @@ class WebauthnUserRepository implements PublicKeyCredentialUserEntityRepositoryI
     {
         $user = $this->userRepository->findOneBy(['uuid' => $userHandle]);
 
-        return $user ? $this->toPublicKeyCredentialUserEntity($user) : null;
+        if (!$user instanceof User) {
+            return null;
+        }
+
+        $request = $this->requestStack->getCurrentRequest();
+        if ($request && $request->getPathInfo() === '/webauthn/register/options') {
+            $currentUser = $this->security->getUser();
+            $isOwnLoggedInAccount = $currentUser instanceof User && $currentUser->getId() === $user->getId();
+            $isInvitedOrInactive = $user->getInvitationToken() !== null || !$user->isActive();
+            $isRecovery = $this->userRepository->findActiveRecoveryUser()?->getId() === $user->getId();
+            $isInviteSession = $this->userRepository->findActiveInvitedUser()?->getId() === $user->getId();
+
+            if ($isOwnLoggedInAccount || $isInvitedOrInactive || $isRecovery || $isInviteSession) {
+                return null;
+            }
+        }
+
+        return $this->toPublicKeyCredentialUserEntity($user);
     }
 
-	public function generateUserEntity(?string $username, ?string $displayName): PublicKeyCredentialUserEntity
-	{
-		return new PublicKeyCredentialUserEntity(
-			name: mb_strtolower(trim((string) $username)),
-			id: Uuid::v4()->toRfc4122(),
-			displayName: trim((string) $displayName),
-		);
-	}
+    public function generateUserEntity(?string $username, ?string $displayName): PublicKeyCredentialUserEntity
+    {
+        $normalizedEmail = mb_strtolower(trim((string) $username));
+        $baseName = trim((string) $displayName) !== '' ? trim((string) $displayName) : $normalizedEmail;
+        $labelWithTimestamp = sprintf('%s (%s)', $baseName, (new \DateTimeImmutable())->format('d.m.Y H:i'));
+
+        $currentUser = $this->security->getUser();
+        if ($currentUser instanceof User && $currentUser->getEmail() === $normalizedEmail) {
+            return new PublicKeyCredentialUserEntity(
+                name: $normalizedEmail,
+                id: $currentUser->getUuid(),
+                displayName: $labelWithTimestamp,
+            );
+        }
+
+        $existingUser = $this->userRepository->findOneBy(['email' => $normalizedEmail]);
+        if ($existingUser instanceof User) {
+            return new PublicKeyCredentialUserEntity(
+                name: $normalizedEmail,
+                id: $existingUser->getUuid(),
+                displayName: $labelWithTimestamp,
+            );
+        }
+
+        return new PublicKeyCredentialUserEntity(
+            name: $normalizedEmail,
+            id: Uuid::v4()->toRfc4122(),
+            displayName: $labelWithTimestamp,
+        );
+    }
 
     public function saveUserEntity(PublicKeyCredentialUserEntity $userEntity): void
     {
         $user = $this->userRepository->findOneBy(['uuid' => $userEntity->id]);
 
-        if (!$user) {
-			 $currentUser = $this->security->getUser();
-			 if ($currentUser instanceof User) {
-				 return;
-			 }
-            // Check if this registration completes an active CLI admin recovery
-            $recoveryUser = $this->userRepository->findActiveRecoveryUser();
-            if ($recoveryUser instanceof User) {
-                $oldUuid = $recoveryUser->getUuid();
-                $recoveryUser->setUuid($userEntity->id);
-                if ($userEntity->name !== '' && filter_var($userEntity->name, FILTER_VALIDATE_EMAIL)) {
-                    $recoveryUser->setEmail($userEntity->name);
-                }
-                $recoveryUser->setRecoveryToken(null);
-                $recoveryUser->setRecoveryExpiresAt(null);
-                $this->userRepository->save($recoveryUser);
-
-                // Re-link any existing passkeys of this user to the updated user handle
-                $existingCreds = $this->entityManager->getRepository(WebauthnCredential::class)->findBy(['userHandle' => $oldUuid]);
-                foreach ($existingCreds as $cred) {
-                    $cred->setUserHandle($userEntity->id);
-                }
-                $this->entityManager->flush();
-
-                return;
+        if ($user instanceof User) {
+            if ($user->getInvitationToken() !== null || !$user->isActive()) {
+                $user->setInvitationToken(null);
+                $user->setInvitationExpiresAt(null);
+                $user->setEmailVerifiedAt(new \DateTimeImmutable());
+                $user->setIsActive(true);
             }
+            $user->setRecoveryToken(null);
+            $user->setRecoveryExpiresAt(null);
+            $this->userRepository->save($user);
 
-            // Check if this registration completes an invited user onboarding
-            $invitedUser = $this->userRepository->findActiveInvitedUser();
-            if (!$invitedUser instanceof User) {
-                $candidate = $this->userRepository->findOneBy(['email' => mb_strtolower(trim($userEntity->name))]);
-                if ($candidate instanceof User && ($candidate->getInvitationToken() !== null || !$candidate->isActive())) {
-                    $invitedUser = $candidate;
-                }
-            }
-
-            if ($invitedUser instanceof User && $invitedUser->getEmail() === mb_strtolower(trim($userEntity->name))) {
-                $invitedUser->setUuid($userEntity->id);
-                if ($userEntity->displayName !== '') {
-                    $invitedUser->setName($userEntity->displayName);
-                }
-                $invitedUser->setInvitationToken(null);
-                $invitedUser->setInvitationExpiresAt(null);
-                $invitedUser->setEmailVerifiedAt(new \DateTimeImmutable());
-                $invitedUser->setIsActive(true);
-                $this->userRepository->save($invitedUser);
-
-                return;
-            }
-
-            $user = new User($userEntity->id);
-            $user->setEmail($userEntity->name);
-            $user->setName($userEntity->displayName);
-
-            if (!$this->userRepository->hasAnyUser()) {
-                $user->setRoleId(User::ROLE_ID_SUPER_ADMIN);
-            }
+            return;
         }
 
-        $user->setRecoveryToken(null);
-        $user->setRecoveryExpiresAt(null);
+        $newUser = new User($userEntity->id);
+        $newUser->setEmail($userEntity->name);
+        $newUser->setName(preg_replace('/\s*\(\d{2}\.\d{2}\.\d{4}\s+\d{2}:\d{2}\)$/', '', $userEntity->displayName) ?: $userEntity->displayName);
 
-        $this->userRepository->save($user);
+        if (!$this->userRepository->hasAnyUser()) {
+            $newUser->setRoleId(User::ROLE_ID_SUPER_ADMIN);
+        }
 
+        $this->userRepository->save($newUser);
     }
 
     private function toPublicKeyCredentialUserEntity(User $user): PublicKeyCredentialUserEntity
@@ -147,3 +146,4 @@ class WebauthnUserRepository implements PublicKeyCredentialUserEntityRepositoryI
         );
     }
 }
+

@@ -3,6 +3,7 @@
 namespace Syntaxys\Dyddit\StandardEdition\Service;
 
 use Symfony\Bundle\SecurityBundle\Security;
+use SortDirection;
 use Syntaxys\Dyddit\StandardEdition\Entity\Task;
 use Syntaxys\Dyddit\StandardEdition\Entity\TimeEntry;
 use Syntaxys\Dyddit\StandardEdition\Entity\User;
@@ -131,7 +132,7 @@ class ActivityFeedProvider
                 $recent = $this->timeEntryRepository->createQueryBuilder('e')
                     ->where('e.task IN (:taskIds)')
                     ->setParameter('taskIds', $taskIds)
-                    ->orderBy('e.id', 'DESC')
+                    ->orderBy('e.id', SortDirection::Descending)
                     ->setMaxResults(5)
                     ->getQuery()
                     ->getResult();

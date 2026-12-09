@@ -7,6 +7,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use SortDirection;
 use Syntaxys\Dyddit\StandardEdition\Entity\Task;
 use Syntaxys\Dyddit\StandardEdition\Entity\TimeEntry;
 use Syntaxys\Dyddit\StandardEdition\Entity\User;
@@ -65,9 +66,9 @@ class TaskReportController extends AbstractController
         $qb = $timeEntryRepository->createQueryBuilder('e')
             ->where('e.task = :task')
             ->setParameter('task', $task)
-            ->orderBy('e.workDate', 'ASC')
-            ->addOrderBy('e.startTime', 'ASC')
-            ->addOrderBy('e.id', 'ASC');
+            ->orderBy('e.workDate', SortDirection::Ascending)
+            ->addOrderBy('e.startTime', SortDirection::Ascending)
+            ->addOrderBy('e.id', SortDirection::Ascending);
 
         if (!$isAdmin) {
             $qb->andWhere('e.user = :user')->setParameter('user', $user);

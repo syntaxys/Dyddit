@@ -4,6 +4,8 @@ namespace Syntaxys\Dyddit\StandardEdition\Repository;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\ORM\Mapping as ORM;
+use SortDirection;
 use Syntaxys\Dyddit\StandardEdition\Entity\ActivityLog;
 
 /**
@@ -37,7 +39,7 @@ class ActivityLogRepository extends ServiceEntityRepository
     public function findLatest(int $limit = 8): array
     {
         return $this->createQueryBuilder('a')
-            ->orderBy('a.id', 'DESC')
+            ->orderBy('a.id', SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
@@ -47,7 +49,7 @@ class ActivityLogRepository extends ServiceEntityRepository
     {
         $conn = $this->getEntityManager()->getConnection();
         $cutoffId = $conn->fetchOne(
-            'SELECT id FROM dyddit_activity_log ORDER BY id DESC LIMIT 1 OFFSET ' . (self::MAX_ENTRIES - 1)
+            'SELECT id FROM dyddit_activity_log ORDER BY id SortDirection::Descending LIMIT 1 OFFSET ' . (self::MAX_ENTRIES - 1)
         );
 
         if ($cutoffId !== false && $cutoffId !== null) {
