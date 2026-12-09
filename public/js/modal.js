@@ -87,20 +87,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const formAction = trigger.getAttribute('data-form-action');
-            if (formAction) {
+            if (formAction && /^\/[a-zA-Z0-9\-_\/.?=&%]+$/.test(formAction) && !formAction.startsWith('//')) {
                 const form = dialog.querySelector('form');
                 if (form) {
-                    try {
-                        const parsedUrl = new URL(formAction, window.location.origin);
-                        if (
-                            parsedUrl.origin === window.location.origin &&
-                            (parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:')
-                        ) {
-                            form.setAttribute('action', parsedUrl.pathname + parsedUrl.search);
-                        }
-                    } catch (e) {
-                        // Ungültige URL ignorieren
-                    }
+                    form.setAttribute('action', formAction);
                 }
             }
             const presetProject = trigger.getAttribute('data-preset-project');
