@@ -9,7 +9,7 @@
         "php": ">=8.2",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "doctrine/doctrine-bundle": "^2.19.4",
+        "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^3.7.1",
         "doctrine/orm": "^3.8",
         "dompdf/dompdf": "^3.1.6",
@@ -58,7 +58,7 @@
             "symfony/runtime": true
         },
         "platform": {
-            "php": "8.3.99"
+            "php": "8.5.99"
         },
         "bump-after-update": true,
         "sort-packages": true
