@@ -4,7 +4,7 @@
 To run **Dyddit! *Standard Edition***, all you need is a lightweight web server environment:
 
 * **Web Server:** Nginx or Apache with **HTTPS** enabled (SSL/TLS is mandatory for WebAuthn/Passkeys)
-* **PHP:** Version **8.3 oder 8.4** or newer with the extensions `curl`, `pdo_sqlite`, `sqlite3`, `intl`, `mbstring`, `zip`, `xml`, `gd`, `json`, and `openssl`
+* **PHP:** Version **8.5** or newer with the extensions `curl`, `pdo_sqlite`, `sqlite3`, `intl`, `mbstring`, `zip`, `xml`, `gd`, `json`, and `openssl`
 * **Database:** SQLite 3 (already bundled with PHP—no separate database server installation required)
 * **Browser:** Modern browser with WebAuthn/Passkey support (Safari, Firefox, Chrome, Edge)
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12-4 – (2026-12-09)
+
+### Dependencies & System Requirements
+* **Upgraded DoctrineBundle to 3.4 & modernized configuration:** Updated `doctrine/doctrine-bundle` to `3.4.2`, cleaned up deprecated proxy/mapping options in `config/packages/doctrine.yaml` and `config/packages/webauthn.yaml`, and migrated XML route imports (`framework.yaml`, `web_profiler.yaml`) to PHP format.
+
+### Code Quality & Deprecations
+* **Migrated query sorting to `SortDirection` enum:** Replaced deprecated `'ASC'`/`'DESC'` string arguments in `QueryBuilder::orderBy()` and `addOrderBy()` across all repositories, report controllers, and `ActivityFeedProvider` with the native `SortDirection` enum.
+
+### Bug Fixes & Improvements
+* **Extracted dedicated `backup` translation domain:** Moved database backup UI and email strings into `translations/backup.de.yaml` and `translations/backup.en.yaml` and updated `BackupController`, `EmailBackupService`, and `templates/admin/backup.html.twig` so page titles and email subjects resolve reliably in production.
+* **Improved CLI admin recovery UX:** Simplified `dyddit:admin:recovery` to accept numeric administrator IDs directly from the overview table with an explicit confirmation prompt instead of requiring manual UUID copying.
+
+---
+
 ## 2026.12-3 – (2026-12-08)
 
 ### Security
@@ -17,8 +31,12 @@
 ### Functionality
 Archiving entries in customers, projects and tasks section, search and sort function.
 
+---
+
 ## 2026.12-2 – (2026-12-07)
 Multi-passkey registration for logged-in users, doctrine.yaml and webauthn.yaml cleanup, required php-curl extension in the installation documentation, and modular language files
+
+---
 
 ## 2026.12-1 – *Scatterbrained Santa* (2026-12-06)
 Initial stable release of **Dyddit! Standard Edition** for production use.

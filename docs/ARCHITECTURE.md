@@ -1,7 +1,7 @@
 # Dyddit! Standard Edition – System Architecture
 
 ## 1. Overview & Core Principles
-**Dyddit! Standard Edition** is a lightweight, self-hosted web application for collaborative project time tracking built on **Symfony** and **PHP 8.3**.
+**Dyddit! Standard Edition** is a lightweight, self-hosted web application for collaborative project time tracking built on **Symfony 7.4** and **PHP 8.5**.
 
 The architecture follows four core principles:
 1. **Zero-Config Operation:** SQLite (`var/data.db` in WAL mode with `busy_timeout = 5000` and `foreign_keys = ON`) as an embedded database without an external database server; automatic schema initialization and incremental column updates on first request (`DatabaseInitializer`).

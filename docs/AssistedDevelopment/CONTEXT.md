@@ -3,7 +3,7 @@
 **Goal:** A lightweight, self-hosted web application built on the Symfony framework for collaborative project time tracking (freelancers, agencies, and development teams).
 
 ## Environment & Architecture
-- **Stack:** Symfony, PHP 8.3 or 8.4 (`php8.3`), SQLite (`var/data.db` in WAL mode with `busy_timeout = 5000` and `foreign_keys = ON`), WebAuthn (`web-auth/webauthn-symfony-bundle`), `symfony/mailer`, `league/commonmark`, `phpoffice/phpspreadsheet` (`.xlsx` / `.ods`), `dompdf/dompdf` (`.pdf`)
+- **Stack:** Symfony, PHP (`php8.5`), SQLite (`var/data.db` in WAL mode with `busy_timeout = 5000` and `foreign_keys = ON`), WebAuthn (`web-auth/webauthn-symfony-bundle`), `symfony/mailer`, `league/commonmark`, `phpoffice/phpspreadsheet` (`.xlsx` / `.ods`), `dompdf/dompdf` (`.pdf`)
 - **Paths & Subpath Support:** Deployable at root or under a subpath (e.g., `/dyddit/` via Nginx `SCRIPT_NAME /dyddit/index.php` and `alias .../public/`); file ownership `www-data:www-data`.
 - **Namespace:** `Syntaxys\Dyddit\StandardEdition\` (`src/StandardEdition/`)
 - **Core Services & Infrastructure:**
