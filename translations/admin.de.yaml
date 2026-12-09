@@ -104,3 +104,7 @@ admin:
         save_button: 'Alle Labels speichern'
         saved: 'Die Labels wurden erfolgreich gespeichert.'
         aside_help: 'Änderungen an den Labels wirken sich sofort auf alle Menüs, Überschriften und Formulare in Dyddit aus.'
+    backup:
+        email:
+            auto_subject: 'Automatisches Datenbank-Backup (%date%)'
+            manual_subject: 'Manuelles Datenbank-Backup (%date%)'

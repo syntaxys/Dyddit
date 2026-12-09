@@ -111,12 +111,12 @@ class EmailBackupService
 
             $email = $this->mailer->createEmail()
                 ->to($recipientEmail)
-                ->subject($this->translator->trans($subjectKey, ['%date%' => $nowFormatted], null, $locale))
+                ->subject($this->translator->trans($subjectKey, ['%date%' => $nowFormatted], 'backup', $locale))
                 ->text($this->translator->trans($bodyKey, [
                     '%date%' => $nowFormatted,
                     '%filename%' => $downloadName,
                     '%size%' => $sizeKb . ' KB',
-                ], 'settings', $locale))
+                ], 'backup', $locale))
                 ->attachFromPath($zipPath, $downloadName, 'application/zip');
 
             $this->mailer->send($email);

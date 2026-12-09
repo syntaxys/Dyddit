@@ -69,38 +69,3 @@ settings:
         passkey_last_used: 'Zuletzt genutzt: %date%'
         cannot_delete_last_auth: 'Der letzte Passkey kann nicht entfernt werden, solange kein Passwort hinterlegt ist.'
         passkey_unsupported: 'Dein Browser unterstützt die moderne Passkey-Verwaltung leider nicht.'
-backup:
-    title: Datensicherung
-    description: 'Erstelle eine konsistente Sicherungskopie der gesamten SQLite-Datenbank als komprimiertes ZIP-Archiv für deine lokale Ablage.'
-    db_size_label: 'Aktuelle Datenbankgröße'
-    download_button: 'Datenbank-Backup jetzt herunterladen (.zip)'
-    restore_title: 'Wiederherstellung im Notfall (Worst Case)'
-    restore_intro: 'Sollte die Installation beschädigt sein oder auf einen neuen Server umziehen, stellst du deine Daten so wieder her:'
-    restore_step_1: 'Entpacke die Datei data.db aus dem heruntergeladenen Backup-ZIP-Archiv.'
-    restore_step_2: 'Sichere vorsichtshalber eine eventuell noch vorhandene var/data.db auf dem Server.'
-    restore_step_3: 'Kopiere die entpackte data.db in das Verzeichnis var/data.db deiner Dyddit-Installation.'
-    restore_step_4: 'Stelle sicher, dass der Webserver-Benutzer (z. B. www-data) Schreibrechte sowohl auf den Ordner var/ als auch auf die Datei var/data.db besitzt.'
-    manual_title: 'Manuelle Sicherung'
-    send_email_button: 'Jetzt per E-Mail an %email% senden'
-    email:
-        smtp_not_configured_hint: 'Hinweis: Konfiguriere zuerst den E-Mail-Versand (SMTP), um Sicherungen manuell oder automatisch per E-Mail zu versenden.'
-        smtp_required: 'Der E-Mail-Versand (SMTP) ist noch nicht eingerichtet.'
-        sent_success: 'Die Datenbanksicherung wurde erfolgreich als ZIP-Anhang an %email% gesendet.'
-        sent_error: 'Fehler beim Versenden des Backups: %error%'
-        manual_subject: 'Dyddit – Manuelle Datenbanksicherung (%date%)'
-        manual_body: "Hallo,\n\nim Anhang befindet sich die angeforderte Datenbanksicherung von Dyddit.\n\nZeitpunkt: %date%\nDateiname: %filename%\nGröße: %size%\n\nViele Grüße"
-        auto_subject: 'Dyddit – Automatische Datenbanksicherung (%date%)'
-        auto_body: "Hallo,\n\nim Anhang befindet sich die turnusmäßige Datenbanksicherung von Dyddit.\n\nZeitpunkt: %date%\nDateiname: %filename%\nGröße: %size%\n\nViele Grüße"
-    auto:
-        title: 'Automatische Sicherung per E-Mail (ohne Cronjob)'
-        description: 'Dyddit prüft bei regulären Seitenaufrufen im Hintergrund (nach Auslieferung der Seite), ob eine Sicherung fällig ist, und versendet die komprimierte Datenbank automatisch per E-Mail.'
-        enabled_label: 'Automatischen Backup-Versand per E-Mail aktivieren'
-        interval_label: Sicherungs-Intervall
-        interval_daily: 'Täglich (alle 24 Stunden)'
-        interval_weekly: 'Wöchentlich (alle 7 Tage)'
-        interval_monthly: 'Monatlich (alle 30 Tage)'
-        recipient_label: Empfänger-E-Mail-Adresse
-        last_sent_label: 'Letzter automatischer Versand'
-        last_sent_never: 'Bisher noch kein automatischer Versand'
-        save_button: 'Automatik-Einstellungen speichern'
-        saved: 'Die Einstellungen für das automatische E-Mail-Backup wurden gespeichert.'

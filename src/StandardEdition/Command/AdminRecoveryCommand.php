@@ -37,16 +37,19 @@ class AdminRecoveryCommand extends Command
             $allUsers,
             static fn (User $user): bool => $user->isSuperAdmin() || $user->isAdmin()
         ));
-        
+
         if (empty($admins)) {
             $io->error('No administrator accounts found in the database. Open /setup in your browser to create the initial admin.');
             return Command::FAILURE;
         }
 
         $rows = [];
+        $adminsById = [];
         foreach ($admins as $admin) {
+            $id = (string) $admin->getId();
+            $adminsById[$id] = $admin;
             $rows[] = [
-                $admin->getId(),
+                $id,
                 $admin->getDisplayName(),
                 $admin->getEmail(),
                 $admin->isSuperAdmin() ? 'ROLE_SUPER_ADMIN (root)' : 'ROLE_ADMIN',
@@ -57,17 +60,34 @@ class AdminRecoveryCommand extends Command
 
         $targetAdmin = $admins[0];
         if (count($admins) > 1) {
-            $choices = [];
-            foreach ($admins as $admin) {
-                $choices[$admin->getUuid()] = sprintf('%s <%s>', $admin->getDisplayName(), $admin->getEmail());
-            }
-            $selectedUuid = $io->choice('Select the administrator account to recover', $choices);
-            foreach ($admins as $admin) {
-                if ($admin->getUuid() === $selectedUuid) {
-                    $targetAdmin = $admin;
-                    break;
+            $selectedId = $io->ask(
+                'Enter the ID of the administrator account to recover',
+                null,
+                static function (?string $value) use ($adminsById): string {
+                    $value = trim((string) $value);
+                    if ($value === '' || !isset($adminsById[$value])) {
+                        throw new \RuntimeException(sprintf(
+                            'Invalid ID "%s". Please enter one of: %s',
+                            $value,
+                            implode(', ', array_keys($adminsById))
+                        ));
+                    }
+
+                    return $value;
                 }
-            }
+            );
+
+            $targetAdmin = $adminsById[$selectedId];
+        }
+
+        if (!$io->confirm(sprintf(
+            'Generate 15-minute recovery link for %s <%s> (ID: %s)?',
+            $targetAdmin->getDisplayName(),
+            $targetAdmin->getEmail(),
+            $targetAdmin->getId()
+        ), false)) {
+            $io->warning('Recovery aborted.');
+            return Command::SUCCESS;
         }
 
         $token = bin2hex(random_bytes(24));
