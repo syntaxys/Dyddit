@@ -1,10 +1,8 @@
 # Dyddit! *Standard Edition*
 
-**Lightweight, self-hosted time tracking and project management built on Symfony, PHP 8.3, SQLite, and Passkeys (WebAuthn).**
+**Lightweight, self-hosted time tracking and project management built on Symfony 7.4 LTS, PHP 8.5, SQLite, and Passkeys (WebAuthn).**
 
 Dyddit! (*"Did it!"* / *"Geschafft!"*) is designed for freelancers, agencies, and small to medium-sized teams who want full control over their time logs, budgets, and backups—without external database servers, mandatory cloud services, or recurring SaaS subscriptions.
-
----
 
 ## Key Features
 
@@ -19,12 +17,18 @@ Dyddit! (*"Did it!"* / *"Geschafft!"*) is designed for freelancers, agencies, an
 * **Zero-Config SQLite & Cronless Backups:** Runs on embedded SQLite (`WAL` mode) with automatic schema initialization on first request, instant ZIP downloads (`VACUUM INTO`), and automated scheduled email backups without server cronjobs.
 * **Built-in Bilingual Manual (`DE` / `EN`):** Integrated Markdown documentation available directly inside the application under `/docs`.
 
+### Screenshots
+
+![Dyddit Frontend Overview](docs/images/Dyddit.png)
+
+[More Screenshots (Budgets, Passkeys, Reports & Settings)](docs/images/)
+
 ---
 
 ## Requirements
 
 * **Web Server:** Nginx or Apache with **HTTPS** enabled (SSL/TLS is mandatory for WebAuthn/Passkeys)
-* **PHP:** **8.3** or newer with `pdo_sqlite`, `sqlite3`, `intl`, `mbstring`, `zip`, `xml`, `gd`, `json`, and `openssl`
+* **PHP:** **8.5** or newer with `pdo_sqlite`, `sqlite3`, `intl`, `mbstring`, `zip`, `xml`, `gd`, `json`, and `openssl`
 * **Database:** SQLite 3 (bundled with PHP—no separate database server required)
 
 ---
@@ -32,18 +36,18 @@ Dyddit! (*"Did it!"* / *"Geschafft!"*) is designed for freelancers, agencies, an
 ## Quickstart Installation
 
 ### Option A: Pre-Packaged Release ZIP (No Console Required)
-1. Download `dyddit-standard-edition.zip` (including `vendor/`) from the [Releases](https://github.com) page and extract it on your server.
+1. Download `dyddit-standard-edition.zip` (including `vendor/`) from the [Releases](https://github.com/syntaxys/Dyddit) page and extract it on your server.
 2. Point your domain or subdomain's document root to the `public/` directory (or see *Subpath Hosting* below).
 3. Create a `.env.local` file in the project root (see *Configuration* below) and ensure the web server user (`www-data`) can write to `var/`.
 4. Open your URL in a browser—Dyddit! automatically initializes `var/data.db` and guides you through registering the initial Super-Admin at `/setup`.
 
 ### Option B: Via Git & Composer
 ```bash
-git clone https://github.com /PATH/TO/Dyddit
+git clone https://github.com/syntaxys/Dyddit /PATH/TO/Dyddit
 cd /PATH/TO/Dyddit
 composer install --no-dev --optimize-autoloader
 ```
-Create your `.env.local`, set ownership (`chown -R www-data:www-data .`), clear the cache (`sudo -u www-data php8.3 bin/console cache:clear`), and open `/setup` in your browser.
+Create your `.env.local`, set ownership (`chown -R www-data:www-data .`), clear the cache (`sudo -u www-data php bin/console cache:clear`), and open `/setup` in your browser.
 
 ---
 
@@ -84,7 +88,7 @@ location ^~ /dyddit/ {
 }
 
 location @dyddit_symfony {
-    fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    fastcgi_pass unix:/run/php/php8.5-fpm.sock;
     include fastcgi_params;
     fastcgi_param SCRIPT_FILENAME /PATH/TO/Dyddit/public/index.php;
     fastcgi_param SCRIPT_NAME /dyddit/index.php;
@@ -94,11 +98,30 @@ location @dyddit_symfony {
 
 ---
 
+### Option C: Via Docker & Docker Compose
+
+Dyddit! can be run in a single lightweight container powered by **FrankenPHP (PHP 8.5)** with embedded SQLite.
+
+1. Download `Dockerfile` and `docker-compose.yml` (or clone the repository) into a dedicated directory on your server.
+2. Adjust the environment variables in `docker-compose.yml`—especially `APP_SECRET`, `APP_URL`, `WEBAUTHN_RP_ID`, and `WEBAUTHN_ALLOWED_ORIGIN`.
+3. Start the container:
+
+```bash
+docker compose up -d
+```
+
+4. Open your configured HTTPS domain in a browser to complete the initial Super-Admin registration at `/setup`. All SQLite data, logs, and backups are persisted inside the `dyddit_data` Docker volume (`/app/var`).
+
+> **Important Note on HTTPS / SSL (Mandatory for Passkeys):**  
+> Because Dyddit! relies on **WebAuthn / Passkeys**, browsers strictly require a valid **HTTPS connection** (except on `localhost`). The default Docker setup exposes plain HTTP on port `8080` and is intended to be placed behind an SSL-terminating reverse proxy such as **Caddy**, **Traefik**, **Nginx**, or **Nginx Proxy Manager** that forwards traffic to `http://localhost:8080`.
+
+---
+
 ## CLI Commands
 
 * **Emergency Admin Recovery:** Generates a 15-minute one-time link to register a new passkey if an administrator loses access to their device:
   ```bash
-  sudo -u www-data php8.3 bin/console dyddit:admin:recovery
+  sudo -u www-data php bin/console dyddit:admin:recovery
   ```
 
 ---

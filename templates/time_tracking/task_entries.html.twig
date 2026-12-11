@@ -64,10 +64,10 @@
             </div>
 
             <div class="action-bar">
-                <button type="button" class="btn btn--secondary btn--xs" disabled title="{{ 'tt.coming_soon'|trans({}, 'timetracking') }}">
+                <button type="button" class="btn btn--secondary btn--xs" data-open-modal="modal-export-entries">
                     {{ 'tt.entries.export_btn'|trans({}, 'timetracking') }}
                 </button>
-                <button type="button" class="btn btn--secondary btn--xs" disabled title="{{ 'tt.coming_soon'|trans({}, 'timetracking') }}">
+                <button type="button" class="btn btn--secondary btn--xs" data-open-modal="modal-report-entries">
                     {{ 'tt.entries.report_btn'|trans({}, 'timetracking') }}
                 </button>
             </div>
@@ -297,4 +297,29 @@
             </form>
         </div>
     </dialog>
+    {% if can_write and task.isOpen %}
+        <dialog id="modal-add-entry" class="dyddit-modal" data-default-rounding="{{ conditions.rounding_minutes }}">
+            <div class="dyddit-modal__inner">
+                <div class="dyddit-modal__header">
+                    <div>
+                        <h2 class="dyddit-modal__title">{{ 'tt.entries.modal_title'|trans({}, 'timetracking') }}</h2>
+                        <p class="modal-subtitle">{{ task.project.customer.name }} › {{ task.project.name }} › {{ task.name }}</p>
+                    </div>
+                    <button type="button" class="dyddit-modal__close" data-close-modal aria-label="{{ 'tt.cancel_btn'|trans({}, 'timetracking') }}">×</button>
+                </div>
+
+                <form method="post" class="dyddit-modal__body">
+                    <input type="hidden" name="_token" value="{{ csrf_token('tt_task_entries_' ~ task.id) }}">
+                    <input type="hidden" name="_action" value="add_entry">
+
+                    {% include 'time_tracking/_entry_modal_fields.html.twig' with {prefix: 'add_detail'} %}
+
+                    <div class="dyddit-modal__footer">
+                        <button type="button" class="btn btn--secondary btn--small" data-close-modal>{{ 'tt.cancel_btn'|trans({}, 'timetracking') }}</button>
+                        <button type="submit" class="btn btn--small">{{ 'tt.entries.save_btn'|trans({}, 'timetracking') }}</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+    {% endif %}
 {% endblock %}

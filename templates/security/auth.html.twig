@@ -35,6 +35,14 @@
     data-msg-login-failed="{{ 'auth.error.login_failed'|trans({}, 'auth') }}"
     data-msg-login-aborted="{{ 'auth.error.login_aborted'|trans({}, 'auth') }}"
 >
+<div class="auth-locale-switch" style="text-align: right; margin-bottom: 0; font-size: 0.85rem;">
+    <a class="muted-link" href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({'_locale': 'de'})) }}"
+       style="{{ app.request.locale == 'de' ? 'font-weight: 700;' : 'opacity: 0.7;' }}">DE</a>
+    <span>|</span>
+    <a class="muted-link" href="{{ path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params')|merge({'_locale': 'en'})) }}"
+       style="{{ app.request.locale == 'en' ? 'font-weight: 700;' : 'opacity: 0.7;' }}">EN</a>
+</div>
+
     <h1 class="brand">{{ 'app.name'|trans }}<sup><em>{{ 'app.edition'|trans }}</em></sup></h1>
 
     {% for message in app.flashes('success') %}

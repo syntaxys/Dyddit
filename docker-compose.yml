@@ -1,0 +1,16 @@
+services:
+  dyddit:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      APP_SECRET: "bitte-durch-32-zeichen-hex-string-ersetzen"
+      APP_URL: "https://example.com"
+      WEBAUTHN_RP_ID: "example.com"
+      WEBAUTHN_ALLOWED_ORIGIN: "https://example.com"
+    volumes:
+      - dyddit_data:/Dyddit/var
+
+volumes:
+  dyddit_data:

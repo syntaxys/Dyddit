@@ -12,6 +12,9 @@ use Syntaxys\Dyddit\StandardEdition\Entity\User;
 
 class UserLocaleSubscriber implements EventSubscriberInterface
 {
+    private const SUPPORTED_LOCALES = ['de', 'en'];
+    private const DEFAULT_LOCALE = 'de';
+
     public function __construct(
         private readonly Security $security,
         private readonly LocaleAwareInterface $translator,
@@ -40,11 +43,40 @@ class UserLocaleSubscriber implements EventSubscriberInterface
             return;
         }
 
+        $request = $event->getRequest();
         $user = $this->security->getUser();
+
         if ($user instanceof User) {
             $locale = $user->getPreferredLocale();
-            $event->getRequest()->setLocale($locale);
+            $request->setLocale($locale);
             $this->translator->setLocale($locale);
+            return;
         }
+
+        // 1. Manueller Sprachwechsel für Gäste (z. B. ?_locale=en auf Login/Setup/Invite/Recovery)
+        $queryLocale = $request->query->get('_locale');
+        if (is_string($queryLocale) && in_array($queryLocale, self::SUPPORTED_LOCALES, true)) {
+            if ($request->hasSession()) {
+                $request->getSession()->set('_locale', $queryLocale);
+            }
+            $request->setLocale($queryLocale);
+            $this->translator->setLocale($queryLocale);
+            return;
+        }
+
+        // 2. Bereits in der Session gespeicherte Wahl des Gastes
+        if ($request->hasPreviousSession()) {
+            $sessionLocale = $request->getSession()->get('_locale');
+            if (is_string($sessionLocale) && in_array($sessionLocale, self::SUPPORTED_LOCALES, true)) {
+                $request->setLocale($sessionLocale);
+                $this->translator->setLocale($sessionLocale);
+                return;
+            }
+        }
+
+        // 3. Automatische Erkennung aus dem Browser (Accept-Language)
+        $preferred = $request->getPreferredLanguage(self::SUPPORTED_LOCALES) ?? self::DEFAULT_LOCALE;
+        $request->setLocale($preferred);
+        $this->translator->setLocale($preferred);
     }
 }

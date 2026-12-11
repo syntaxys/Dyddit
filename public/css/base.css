@@ -34,6 +34,17 @@ h1 {
     padding-top: 0;
 }
 
+/* 1. Verhindert, dass der Hauptbereich in Flexbox/Grid breiter als der Viewport wird */
+main, .content, .docs-content {
+    min-width: 0;
+}
+
+/* 2. Zwingt lange Codeblöcke zu sauberem horizontalen Scrollen innerhalb der Box */
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
 /* Brand Logo */
 .brand {
     margin-top: 0;
