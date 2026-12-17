@@ -29,6 +29,15 @@ jobs:
       - name: Validate composer.json and composer.lock
         run: composer validate --strict
 
+      - name: Create CI .env file
+        run: |
+          cat << 'EOF' > .env
+          APP_ENV=test
+          APP_DEBUG=1
+          APP_SECRET=ci-dummy-secret-key-for-symfony-linting
+          DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_test.db"
+          EOF
+
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
