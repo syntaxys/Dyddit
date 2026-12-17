@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_sqlite, sqlite3, intl, mbstring, zip, xml, gd, curl, openssl
+          coverage: none
+
+      - name: Validate composer.json and composer.lock
+        run: composer validate --strict
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Security audit
+        run: composer audit --locked
+
+      - name: Lint YAML & Twig files
+        run: |
+          php bin/console lint:yaml config translations --parse-tags
+          php bin/console lint:twig templates
+
+      - name: Lint Symfony DI container
+        run: php bin/console lint:container
