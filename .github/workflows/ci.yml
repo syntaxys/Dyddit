@@ -26,9 +26,6 @@ jobs:
           extensions: pdo_sqlite, zip, intl, gd, mbstring, xml
           coverage: none
 
-      - name: Create CI .env file
-        run: printf "APP_ENV=test\nAPP_DEBUG=1\nAPP_SECRET=ci-dummy-secret-key-for-symfony-linting\nDATABASE_URL=sqlite:///%%kernel.project_dir%%/var/data_test.db\n" > .env
-
       - name: Validate composer.json and composer.lock
         run: composer validate --strict
 
