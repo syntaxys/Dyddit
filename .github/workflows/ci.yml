@@ -9,6 +9,12 @@ jobs:
   validate:
     runs-on: ubuntu-latest
 
+    env:
+      APP_ENV: test
+      APP_DEBUG: "1"
+      APP_SECRET: "ci-dummy-secret-key-for-symfony-linting"
+      DATABASE_URL: "sqlite:///%kernel.project_dir%/var/data_test.db"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -17,7 +23,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: "8.5"
-          extensions: pdo_sqlite, sqlite3, intl, mbstring, zip, xml, gd, curl, openssl
+          extensions: pdo_sqlite, zip, intl, gd, mbstring, xml
           coverage: none
 
       - name: Validate composer.json and composer.lock
