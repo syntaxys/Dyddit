@@ -13,19 +13,17 @@ fi
 
 # 2. WEBAUTHN_RP_ID & WEBAUTHN_ALLOWED_ORIGIN aus APP_URL ableiten
 if [ -n "$APP_URL" ]; then
-    if [ -z "$WEBAUTHN_RP_ID" ] || [ "$WEBAUTHN_RP_ID" = "example.com" ]; then
-        export WEBAUTHN_RP_ID=$(php -r '
-            echo parse_url(getenv("APP_URL"), PHP_URL_HOST) ?: "localhost";
-        ')
-    fi
+    case "$WEBAUTHN_RP_ID" in
+        ""|*example.com*)
+            export WEBAUTHN_RP_ID=$(php -r 'echo parse_url(getenv("APP_URL"), PHP_URL_HOST) ?: "localhost";')
+            ;;
+    esac
 
-    if [ -z "$WEBAUTHN_ALLOWED_ORIGIN" ] || [ "$WEBAUTHN_ALLOWED_ORIGIN" = "https://example.com" ]; then
-        export WEBAUTHN_ALLOWED_ORIGIN=$(php -r '
-            $u = parse_url(getenv("APP_URL"));
-            $port = isset($u["port"]) ? ":" . $u["port"] : "";
-            echo ($u["scheme"] ?? "http") . "://" . ($u["host"] ?? "localhost") . $port;
-        ')
-    fi
+    case "$WEBAUTHN_ALLOWED_ORIGIN" in
+        ""|*example.com*)
+            export WEBAUTHN_ALLOWED_ORIGIN=$(php -r '$u = parse_url(getenv("APP_URL")); $p = isset($u["port"]) ? ":" . $u["port"] : ""; echo ($u["scheme"] ?? "http") . "://" . ($u["host"] ?? "localhost") . $p;')
+            ;;
+    esac
 fi
 
 # 3. Berechtigungen für den Bind-Mount ./var sicherstellen
