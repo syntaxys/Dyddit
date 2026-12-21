@@ -22,6 +22,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist
 
 # Gesamten Anwendungscode kopieren
 COPY . .
+COPY Caddyfile /etc/caddy/Caddyfile
 
 # Autoloader optimieren und Symfony-Verzeichnisse vorbereiten
 RUN composer dump-autoload --optimize --no-dev \
