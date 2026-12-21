@@ -4,6 +4,7 @@ FROM dunglas/frankenphp:1-php8.5-alpine
 RUN install-php-extensions \
     pdo_sqlite \
     sqlite3 \
+    curl \
     intl \
     mbstring \
     zip \
