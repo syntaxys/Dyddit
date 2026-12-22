@@ -13,7 +13,7 @@
         "doctrine/doctrine-migrations-bundle": "^3.7.1",
         "doctrine/orm": "^3.8",
         "dompdf/dompdf": "^3.1.6",
-        "league/commonmark": "^2.10.15",
+        "league/commonmark": "^2.11.1",
         "phpdocumentor/reflection-docblock": "^6.0.3",
         "phpoffice/phpspreadsheet": "^5.13",
         "phpstan/phpdoc-parser": "^2.6.1",
@@ -48,7 +48,7 @@
         "symfony/web-link": "7.4.*",
         "symfony/yaml": "7.4.*",
         "twig/extra-bundle": "^2.12|^3.31",
-        "twig/twig": "^2.12|^3.31.1",
+        "twig/twig": "^2.12|^3.32.1",
         "web-auth/webauthn-symfony-bundle": "^5.3.19"
     },
     "config": {
