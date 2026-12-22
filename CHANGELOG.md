@@ -1,7 +1,7 @@
 # Changelog
 
 
-## 2026-12-6 - 2026-12-22
+## 2026-12-6 – (2026-12-22)
 
 ### Added
 - **Universal Docker Setup (Subdomain & Subpath):** Added `Caddyfile` with trusted proxy forwarding and `docker-entrypoint.sh` for automatic generation of `APP_SECRET` as well as automatic derivation of `WEBAUTHN_RP_ID` and `WEBAUTHN_ALLOWED_ORIGIN` from `APP_URL`.
