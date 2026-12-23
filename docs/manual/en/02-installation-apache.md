@@ -1,36 +1,36 @@
-### Web Server Configuration: Apache
+# Web Server Configuration for Apache
 
 If your web host uses **Apache**, two settings are required—here is an example configuration:
 
 ```apache
 <VirtualHost *:80>
-    ServerName example.com
-    Redirect permanent / https://example.com
+   ServerName example.com
+   Redirect permanent / https://example.com
 </VirtualHost>
 
 <VirtualHost *:443>
-    ServerName example.com
-    DocumentRoot /PATH/TO/Dyddit/public
-    DirectoryIndex index.php
+   ServerName example.com
+   DocumentRoot /PATH/TO/Dyddit/public
+   DirectoryIndex index.php
 
-    SSLEngine on
-	SSLCertificateFile    /etc/letsencrypt/live/example.com/fullchain.pem
-	SSLCertificateKeyFile /etc/letsencrypt/live/example.com/privkey.pem
-    SSLProtocol           all -SSLv3 -TLSv1 -TLSv1.1
+   SSLEngine on
+   SSLCertificateFile    /etc/letsencrypt/live/example.com/fullchain.pem
+   SSLCertificateKeyFile /etc/letsencrypt/live/example.com/privkey.pem
+   SSLProtocol           all -SSLv3 -TLSv1 -TLSv1.1
 
-    <Directory /PATH/TO/Dyddit/public>
-        AllowOverride All
-        Require all granted
-        FallbackResource /index.php
-    </Directory>
+   <Directory /PATH/TO/Dyddit/public>
+	   AllowOverride All
+	   Require all granted
+	   FallbackResource /index.php
+   </Directory>
 
-    <Directory /PATH/TO/Dyddit/var>
-        Require all denied
-    </Directory>
+   <Directory /PATH/TO/Dyddit/var>
+	   Require all denied
+   </Directory>
 
-    <FilesMatch \.php\$>
-        SetHandler "proxy:unix:/run/php/php8.5-fpm.sock|fcgi://localhost"
-    </FilesMatch>
+   <FilesMatch \.php\$>
+	   SetHandler "proxy:unix:/run/php/php8.5-fpm.sock|fcgi://localhost"
+   </FilesMatch>
 </VirtualHost>
 ```
 

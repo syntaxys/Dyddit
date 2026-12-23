@@ -1,20 +1,27 @@
 # Changelog
 
+## 2026.12-7 – (2026-12-23)
+
+### Changed
+Form and navigation in `docs` fixed, added FavIcons.
+
+### Security / Bug fixes
+Updated `sebastian/diff` to `7.0.2`, `staabm/side-effects-detector` to `1.0.6` and `twig/extra-bundle` to `3.32.0`.
 
 ## 2026.12-6 – (2026-12-22)
 
 ### Added
-- **Universal Docker Setup (Subdomain & Subpath):** Added `Caddyfile` with trusted proxy forwarding and `docker-entrypoint.sh` for automatic generation of `APP_SECRET` as well as automatic derivation of `WEBAUTHN_RP_ID` and `WEBAUTHN_ALLOWED_ORIGIN` from `APP_URL`.
-- **Native Subpath Prefix Support:** Added automatic proxy header trust in `public/index.php` when `X-Forwarded-Prefix` is present, allowing seamless operation behind reverse proxies under subpaths (e.g., `/dyddit`) without custom rewrite rules.
-- **Expanded Bilingual Installation Guides (`DE` / `EN`):** Split installation documentation into dedicated guides for Release ZIP, Git/Composer, Docker Compose, and standalone `systemd` (FrankenPHP) setups, including Nginx and Apache 2 reverse proxy examples as well as update instructions.
+* **Universal Docker Setup (Subdomain & Subpath):** Added `Caddyfile` with trusted proxy forwarding and `docker-entrypoint.sh` for automatic generation of `APP_SECRET` as well as automatic derivation of `WEBAUTHN_RP_ID` and `WEBAUTHN_ALLOWED_ORIGIN` from `APP_URL`.
+* **Native Subpath Prefix Support:** Added automatic proxy header trust in `public/index.php` when `X-Forwarded-Prefix` is present, allowing seamless operation behind reverse proxies under subpaths (e.g., `/dyddit`) without custom rewrite rules.
+* **Expanded Bilingual Installation Guides (`DE` / `EN`):** Split installation documentation into dedicated guides for Release ZIP, Git/Composer, Docker Compose, and standalone `systemd` (FrankenPHP) setups, including Nginx and Apache 2 reverse proxy examples as well as update instructions.
 
 ### Changed
-- **Consolidated Frontend JavaScript:** Merged `auth.js`, `assets.js`, `entity-list-filter.js`, and `modal.js` into a single, redundancy-free `public/js/dyddit.js` with `BASE_PATH` URL resolution (`<meta name="app-base">`).
-- **Streamlined `Dockerfile` & `docker-compose.yml`:** Renamed `Dockerfile.txt` to `Dockerfile`, configured persistent bind-mounting (`./var:/Dyddit/var`), and enabled `.env.local` support for zero-edit container deployments.
-- **Concise `README.md`:** Focused the main repository README on core features, technical requirements, and deployment options, linking directly to the detailed bilingual manual.
+* **Consolidated Frontend JavaScript:** Merged `auth.js`, `assets.js`, `entity-list-filter.js`, and `modal.js` into a single, redundancy-free `public/js/dyddit.js` with `BASE_PATH` URL resolution (`<meta name="app-base">`).
+* **Streamlined `Dockerfile` & `docker-compose.yml`:** Renamed `Dockerfile.txt` to `Dockerfile`, configured persistent bind-mounting (`./var:/Dyddit/var`), and enabled `.env.local` support for zero-edit container deployments.
+* **Concise `README.md`:** Focused the main repository README on core features, technical requirements, and deployment options, linking directly to the detailed bilingual manual.
 
 ### Security
-- Updated `twig/twig` to `3.32.1` (CVE-2026-156285, CVE-2026-156286, CVE-2026-156287, CVE-2026-156288) and `league/commonmark` to `2.11.1` (GHSA-3jp3-hwvj-8g9p).
+Updated `twig/twig` to `3.32.1` (CVE-2026-156285, CVE-2026-156286, CVE-2026-156287, CVE-2026-156288) and `league/commonmark` to `2.11.1` (GHSA-3jp3-hwvj-8g9p).
 
 ## 2026.12-5 – (2026-12-11)
 * Added: pre-configured **.htaccess** and **docker-compose.yml**, a [SECURITY.md](SECURITY.md) and a language switch to the login mask. Configuration recommendations have been added to the documentation.
@@ -23,10 +30,10 @@
 ## 2026.12-4 – (2026-12-09)
 
 ### Dependencies & System Requirements
-* **Upgraded DoctrineBundle to 3.4 & modernized configuration:** Updated `doctrine/doctrine-bundle` to `3.4.2`, cleaned up deprecated proxy/mapping options in `config/packages/doctrine.yaml` and `config/packages/webauthn.yaml`, and migrated XML route imports (`framework.yaml`, `web_profiler.yaml`) to PHP format.
+**Upgraded DoctrineBundle to 3.4 & modernized configuration:** Updated `doctrine/doctrine-bundle` to `3.4.2`, cleaned up deprecated proxy/mapping options in `config/packages/doctrine.yaml` and `config/packages/webauthn.yaml`, and migrated XML route imports (`framework.yaml`, `web_profiler.yaml`) to PHP format.
 
 ### Code Quality & Deprecations
-* **Migrated query sorting to `SortDirection` enum:** Replaced deprecated `'ASC'`/`'DESC'` string arguments in `QueryBuilder::orderBy()` and `addOrderBy()` across all repositories, report controllers, and `ActivityFeedProvider` with the native `SortDirection` enum.
+**Migrated query sorting to `SortDirection` enum:** Replaced deprecated `'ASC'`/`'DESC'` string arguments in `QueryBuilder::orderBy()` and `addOrderBy()` across all repositories, report controllers, and `ActivityFeedProvider` with the native `SortDirection` enum.
 
 ### Bug Fixes & Improvements
 * **Extracted dedicated `backup` translation domain:** Moved database backup UI and email strings into `translations/backup.de.yaml` and `translations/backup.en.yaml` and updated `BackupController`, `EmailBackupService`, and `templates/admin/backup.html.twig` so page titles and email subjects resolve reliably in production.
@@ -49,7 +56,7 @@
 * **Fixed passkey registration for invited, existing, and recovery users:** Adapted to the stricter `isKnownToUserProvider()` validation introduced in `web-auth/webauthn-symfony-bundle` `5.3.18` by implementing `UserLoaderInterface` in `UserRepository`, linking it to the `User` entity, and updating `config/packages/security.yaml`. Added a single-pass check bypass during `POST /webauthn/register` so user invitation onboarding, admin recovery, and adding additional passkeys to existing accounts work seamlessly.
 
 ### Functionality
-Archiving entries in customers, projects and tasks section, search and sort function.
+* Archiving entries in customers, projects and tasks section, search and sort function.
 
 ---
 

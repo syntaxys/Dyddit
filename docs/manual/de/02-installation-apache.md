@@ -1,4 +1,4 @@
-### Webserver-Konfiguration: Apache
+# Webserver-Konfiguration für Apache
 
 Wenn dein Webhoster **Apache** einsetzt, sind zwei Einstellungen erforderlich, hier eine Beispielkonfiguration:
 ```bash

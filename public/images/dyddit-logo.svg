@@ -1,0 +1,46 @@
+<!--
+Logo source / author: Wikimedia Commons / Creative Tail
+URL: https://commons.wikimedia.org/wiki/File:Creative-Tail-Halloween-monster.svg
+License: CC-BY 4.0
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Dyddit Logo">
+  <defs>
+    <clipPath id="dyddit-body-clip">
+      <path d="M128 56c-25.5 0-46 19.8-46 44.5 0 7.4 1.8 14.3 5.1 20.4C70.6 130.6 60 147.8 60 167.5 60 198.7 90.4 222 128 222s68-23.3 68-54.5c0-19.7-10.6-36.9-27.1-46.6 3.3-6.1 5.1-13 5.1-20.4C174 75.8 153.5 56 128 56z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Äußerer Badge-Kreis -->
+  <circle cx="128" cy="128" r="120" fill="#2e444e" stroke="#ffffff" stroke-width="6"/>
+
+  <!-- Fühler / Hörner -->
+  <path d="M95 75 C83 68, 79 56, 80 42" fill="none" stroke="#d98a2b" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M161 75 C173 68, 177 56, 176 42" fill="none" stroke="#d98a2b" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Körper (Hellgrün links, etwas dunkleres Grün rechts) -->
+  <g clip-path="url(#dyddit-body-clip)">
+    <rect x="56" y="52" width="72" height="174" fill="#82e09b"/>
+    <rect x="128" y="52" width="72" height="174" fill="#63cf82"/>
+  </g>
+
+  <!-- Zyklopen-Auge -->
+  <circle cx="128" cy="103" r="24" fill="#9fb0b8"/>
+  <circle cx="128" cy="103" r="20.5" fill="#ffffff"/>
+  <circle cx="128" cy="103" r="9.5" fill="#0d5c63"/>
+
+  <!-- Mund / Tasten-Raster (2 Reihen × 5 Felder) -->
+  <rect x="86" y="147" width="84" height="34" rx="3" fill="#8c9ba5"/>
+  <g fill="#ffffff">
+    <rect x="90" y="151" width="13.6" height="11.5"/>
+    <rect x="105.6" y="151" width="13.6" height="11.5"/>
+    <rect x="121.2" y="151" width="13.6" height="11.5"/>
+    <rect x="136.8" y="151" width="13.6" height="11.5"/>
+    <rect x="152.4" y="151" width="13.6" height="11.5"/>
+
+    <rect x="90" y="165.5" width="13.6" height="11.5"/>
+    <rect x="105.6" y="165.5" width="13.6" height="11.5"/>
+    <rect x="121.2" y="165.5" width="13.6" height="11.5"/>
+    <rect x="136.8" y="165.5" width="13.6" height="11.5"/>
+    <rect x="152.4" y="165.5" width="13.6" height="11.5"/>
+  </g>
+</svg>
