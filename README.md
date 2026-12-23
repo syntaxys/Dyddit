@@ -1,5 +1,7 @@
 # Dyddit! *Standard Edition*
 
+![Dyddit! SE Banner](public/images/Dyddit_Banner.jpg)
+
 **Lightweight, self-hosted time tracking and project management built on Symfony 7.4 LTS, PHP 8.5, SQLite, and Passkeys (WebAuthn).**
 
 Dyddit! (*"Did it!"* / *"Geschafft!"*) is designed for freelancers, agencies, and small to medium-sized teams who want full control over their time logs, budgets, and backups—without external database servers, mandatory cloud services, or recurring SaaS subscriptions.

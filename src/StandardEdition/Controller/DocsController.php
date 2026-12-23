@@ -27,8 +27,20 @@ class DocsController extends AbstractController
             $baseDir = $this->getParameter('kernel.project_dir') . '/docs/manual/de';
         }
 
-        $files = glob($baseDir . '/*.md') ?: array();
-        sort($files);
+        # $files = glob($baseDir . '/*.md') ?: array();
+        # sort($files);
+        $files = array($baseDir . '/01-about-dyddit.md',
+        	$baseDir . '/02-installation.md',
+        	$baseDir . '/02-installation-1-zip.md',
+        	$baseDir . '/02-installation-2-clone.md',
+        	$baseDir . '/02-installation-3-docker.md',
+        	$baseDir . '/02-installation-4-systemd.md',
+        	$baseDir . '/02-installation-apache.md',
+        	$baseDir . '/02-installation-nginx.md',
+        	$baseDir . '/03-backend.md',
+        	$baseDir . '/04-timetracking.md',
+        	);
+         # print_r($files);
 
         $chapters = array();
         $activeSlug = basename($slug, '.md');
