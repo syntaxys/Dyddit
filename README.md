@@ -6,6 +6,13 @@
 
 Dyddit! (*"Did it!"* / *"Geschafft!"*) is designed for freelancers, agencies, and small to medium-sized teams who want full control over their time logs, budgets, and backups—without external database servers, mandatory cloud services, or recurring SaaS subscriptions.
 
+### Background
+* [I developed](https://github.com/syntaxys) this Symfony app for my own use. It is both an exploration of ‘vibe coding’ and, above all, a project driven by my personal enjoyment of programming since more than 30 years.
+* I published it at some point to share it with anyone who might be interested. I’d be very grateful for any constructive feedback, and I hope you find this app useful too.
+* The source code is by no means in perfect condition, but I take great care to keep the design separate from the functionality. The source code is largely undocumented in order to keep it lean. However, the development process is documented as precisely as possible in the CONTEXT_*.md files.
+
+---
+
 ## Key Features
 
 * **Passkey-First Authentication (WebAuthn / FIDO2):** Passwordless sign-in via Touch ID, Face ID, Windows Hello, 1Password, Bitwarden, or hardware security keys—with multi-passkey management, provider detection (`AAGUID`), optional fallback password, and a CLI emergency recovery command.

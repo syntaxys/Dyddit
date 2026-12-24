@@ -1,12 +1,20 @@
 # Changelog
 
+## 2026.12-7.1 – (2026-12-24)
+This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
+
+### Security / Bug fixes
+Dependencies and Symfony framework: Updated `league/commonmark` to `2.11.2` and `spomky-labs/pki-framework` to `1.6.5`.
+
 ## 2026.12-7 – (2026-12-23)
 
 ### Changed
 Form and navigation in `docs` fixed, added FavIcons.
 
 ### Security / Bug fixes
-Updated `sebastian/diff` to `7.0.2`, `staabm/side-effects-detector` to `1.0.6` and `twig/extra-bundle` to `3.32.0`.
+Dependencies and Symfony framework: Updated `sebastian/diff` to `7.0.2`, `staabm/side-effects-detector` to `1.0.6` and `twig/extra-bundle` to `3.32.0`.
+
+---
 
 ## 2026.12-6 – (2026-12-22)
 
@@ -21,11 +29,15 @@ Updated `sebastian/diff` to `7.0.2`, `staabm/side-effects-detector` to `1.0.6` a
 * **Concise `README.md`:** Focused the main repository README on core features, technical requirements, and deployment options, linking directly to the detailed bilingual manual.
 
 ### Security
-Updated `twig/twig` to `3.32.1` (CVE-2026-156285, CVE-2026-156286, CVE-2026-156287, CVE-2026-156288) and `league/commonmark` to `2.11.1` (GHSA-3jp3-hwvj-8g9p).
+Dependencies and Symfony framework: Updated `twig/twig` to `3.32.1` (CVE-2026-156285, CVE-2026-156286, CVE-2026-156287, CVE-2026-156288) and `league/commonmark` to `2.11.1` (GHSA-3jp3-hwvj-8g9p).
+
+---
 
 ## 2026.12-5 – (2026-12-11)
 * Added: pre-configured **.htaccess** and **docker-compose.yml**, a [SECURITY.md](SECURITY.md) and a language switch to the login mask. Configuration recommendations have been added to the documentation.
 * Screenshots providing a preview of the application without the need for installation.
+
+---
 
 ## 2026.12-4 – (2026-12-09)
 
