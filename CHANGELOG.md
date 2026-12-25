@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12-7.2 – (2026-12-25)
+This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
+
+### Security / Bug fixes
+Dependencies and Symfony framework updated:
+* `league/commonmark` to `2.11.4`
+* `spomky-labs/aes-key-wrap` to `7.0.2`
+* `spomky-labs/cbor-php` to `3.5.1`
+* `spomky-labs/pki-framework` to `1.7.0`
+* `web-auth/cose-lib` to `4.9.1`
+* `web-auth/webauthn-lib` to `5.4.0`
+* `web-auth/webauthn-symfony-bundle` to `5.4.0`
+
 ## 2026.12-7.1 – (2026-12-24)
 This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
 
