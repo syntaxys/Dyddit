@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026.12-7.3 – (2026-12-27)
+This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
+
+### Security / Bug fixes
+Dependencies and Symfony framework updated:
+* `league/commonmark` to `2.11.5`
+* `nette/utils` to `4.1.7`
+* `phpdocumentor/type-resolver` to `2.1.1`
+* `phpunit/php-code-coverage` to `12.5.11`
+* `phpunit/phpunit` to `12.5.51`
+* `sebastian/global-state` to `8.0.5`
+* `web-auth/webauthn-lib` to `5.4.1`
+* `web-auth/webauthn-symfony-bundle` to `5.4.1`
+* cleaned up deprecations due to updates
+
 ## 2026.12-7.2 – (2026-12-25)
 This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
 
