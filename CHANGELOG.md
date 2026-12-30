@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12-7.4 – (2026-12-30)
+This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
+
+### Security / Bug fixes
+Dependencies and Symfony framework updated:
+* `league/commonmark` to `2.12.2`
+* `egulias/email-validator` to `4.0.7`
+* `masterminds/html5` to `2.15.1`
+* `phpoffice/phpspreadsheet` to `5.14.0`
+* `phpunit/php-code-coverage` to `12.5.12`
+* `phpunit/phpunit` to `12.5.52`
+* `web-auth/webauthn-lib` to `5.4.4`
+* `web-auth/webauthn-symfony-bundle` to `5.4.4`
+
 ## 2026.12-7.3 – (2026-12-27)
 This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
 
@@ -13,7 +27,6 @@ Dependencies and Symfony framework updated:
 * `sebastian/global-state` to `8.0.5`
 * `web-auth/webauthn-lib` to `5.4.1`
 * `web-auth/webauthn-symfony-bundle` to `5.4.1`
-* cleaned up deprecations due to updates
 
 ## 2026.12-7.2 – (2026-12-25)
 This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
