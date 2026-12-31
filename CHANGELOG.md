@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12-7.5 – (2026-12-31)
+This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
+
+### Security / Bug fixes
+* Symfony framework and dependencies updated.
+
 ## 2026.12-7.4 – (2026-12-30)
 This minor version has not been published as a release file; please download the ZIP file directly from the `main` branch if required. In a running installation, using `composer update --with-all-dependencies` is sufficient to update the dependencies.
 
